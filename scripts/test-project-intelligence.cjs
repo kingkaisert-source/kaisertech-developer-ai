@@ -1,5 +1,6 @@
 "use strict";
 const assert = require("node:assert/strict");
+const { analyzeProjectFiles } = require("../web/repository-intelligence.js");
 const { analyzeRequirements, planArchitecture, buildProjectBlueprint } = require("../web/project-intelligence.js");
 
 const simple = analyzeRequirements("Nataka website ya kampuni yenye huduma na mawasiliano.");
@@ -39,3 +40,20 @@ assert.match(blueprint.costPolicy, /bila idhini/);
 const incompleteBlueprint = buildProjectBlueprint({ requirements: "Website ya kampuni" });
 assert.equal(incompleteBlueprint.status, "needs-clarification");
 assert.ok(incompleteBlueprint.openQuestions.length > 0);
+
+const scan = analyzeProjectFiles([
+  { path: "package.json", content: JSON.stringify({ dependencies: { react: "^18", vite: "^5" } }) },
+  { path: "src/main.jsx", content: "console.log('hello'); // TODO: improve" },
+  { path: "README.md", content: "# Demo" },
+  { path: "src/config.js", content: 'const api_key = "12345678901234567890";' },
+  { path: ".gitignore", content: "node_modules" }
+]);
+assert.equal(scan.fileCount, 5);
+assert.ok(scan.stacks.includes("React"));
+assert.ok(scan.stacks.includes("Vite"));
+assert.ok(scan.entryPoints.includes("src/main.jsx"));
+assert.ok(scan.findings.some((finding) => finding.level === "hatari"));
+assert.ok(scan.findings.some((finding) => finding.level === "ushauri"));
+assert.match(scan.privacy, /ndani ya kivinjari/);
+const unsafePath = analyzeProjectFiles([{ path: "../secret.txt", content: "x" }]);
+assert.equal(unsafePath.fileCount, 0);
