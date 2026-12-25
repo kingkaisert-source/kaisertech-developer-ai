@@ -20,6 +20,7 @@
       <p class="nav-label">ENEO LA KAZI</p>
       <nav aria-label="Urambazaji mkuu">
         <a class="nav-item active" href="#overview">Muhtasari</a>
+        <a class="nav-item" href="#agent-workspace">AI Agent</a>
         <a class="nav-item" href="#tasks">Kazi</a>
         <a class="nav-item" href="#safety">Usalama na ruhusa</a>
         <a class="nav-item" href="#about">Kuhusu KTS</a>
@@ -43,6 +44,37 @@
           <p class="subtext">Mazingira ya kupanga kazi za programu, kupitia mabadiliko ya code na kuthibitisha ubora kwa usalama.</p>
         </div>
         <div class="welcome-symbol" aria-hidden="true">KTS<span>AI</span></div>
+      </section>
+
+
+      <section class="agent-workspace card" id="agent-workspace">
+        <div class="agent-heading">
+          <div><p class="eyebrow">KAISERTECH DEVELOPER AGENT</p><h2>AI Developer Workspace</h2><p class="subtext">Andika kazi unayotaka agent ikusaidie kuipanga na kuijenga.</p></div>
+          <span class="runtime-state"><i></i> Runtime haijaunganishwa</span>
+        </div>
+        <div class="agent-layout">
+          <aside class="agent-projects">
+            <span class="mini-label">WORKSPACE</span>
+            <button class="project-chip active" type="button">＋ Mradi mpya</button>
+            <div class="project-hint">Miradi yako itaonekana hapa baada ya kuifungua.</div>
+            <span class="mini-label">ZANA</span>
+            <a href="#project-builder">Project Builder</a>
+            <a href="#repository-scanner">Repository Scanner</a>
+            <a href="#workbench">Code Editor</a>
+          </aside>
+          <div class="agent-main">
+            <div class="agent-chat-head"><div class="agent-avatar">K</div><div><strong>KTS Developer</strong><small>Msanidi msaidizi · Kiswahili</small></div><span class="tag planned">Local AI: haipo</span></div>
+            <div class="agent-messages" id="agent-messages" aria-live="polite">
+              <div class="agent-message assistant"><strong>KTS Developer</strong><p>Karibu. Eleza website au programu unayotaka kujenga. Kwa sasa ninaweza kukupeleka kwenye Project Builder na zana za uchambuzi; modeli ya AI ya ndani bado haijaunganishwa, kwa hiyo sitajifanya kuwa nimezalisha majibu ya AI.</p></div>
+            </div>
+            <form class="agent-composer" id="agent-form">
+              <label class="sr-only" for="agent-prompt">Maelekezo kwa Developer Agent</label>
+              <textarea id="agent-prompt" rows="3" placeholder="Mfano: Nijengee website ya duka la nguo yenye bidhaa na WhatsApp..." required></textarea>
+              <div class="composer-footer"><span>Enter kutuma · Shift+Enter mstari mpya</span><button id="agent-send" type="submit">Tuma kazi ↗</button></div>
+            </form>
+            <p class="agent-disclaimer">Hali ya sasa: kiolesura na zana za rule-based. Uzalishaji wa code kwa AI, uhariri wa repository na utekelezaji wa agent vitawashwa baada ya kuunganisha local model runtime salama.</p>
+          </div>
+        </div>
       </section>
 
       <section class="metrics" aria-label="Hali ya mradi">
