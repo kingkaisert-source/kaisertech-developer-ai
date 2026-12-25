@@ -1,37 +1,37 @@
-# Initial Architecture
+# Usanifu wa Awali wa Mfumo
 
-## Logical components
+## Vipengele vikuu
 
 ```text
-Browser UI
-  ├── Project and task workspace
-  ├── Diff and approval interface
-  └── Audit timeline
+Kiolesura cha Kivinjari
+  ├── Eneo la miradi na kazi
+  ├── Ukaguzi na idhini ya mabadiliko
+  └── Rekodi ya hatua
           |
           v
-Agent Orchestrator
-  ├── Task planner
-  ├── Permission policy
-  └── Tool dispatcher
+Mratibu wa Wakala
+  ├── Mpangaji wa kazi
+  ├── Sera ya ruhusa
+  └── Msambazaji wa zana
           |
           v
-Local Runtime Adapter
-  ├── Local model endpoint (optional, not yet implemented)
-  └── Sandboxed validation runtime (not yet implemented)
+Kiunganishi cha Runtime ya Ndani
+  ├── Sehemu ya modeli ya ndani (bado haijajengwa)
+  └── Mazingira salama ya majaribio (bado hayajajengwa)
 ```
 
-## Component boundaries
+## Mipaka ya kila kipengele
 
-- The web client presents tasks and proposed changes. It is not a trusted execution environment.
-- The orchestrator validates every requested action against a narrow permission policy.
-- The model adapter hides model-specific request/response formats and must support local endpoints only.
-- Workspace operations are restricted to an explicitly selected project root.
-- Validation runs in an isolated environment with resource and time limits.
+- Kiolesura cha wavuti huonyesha kazi na mabadiliko yanayopendekezwa. Si mazingira salama ya kutekeleza code.
+- Mratibu hukagua kila kitendo kulingana na sera yenye ruhusa chache.
+- Kiunganishi cha modeli huficha tofauti za modeli na lazima kiunge mkono modeli za ndani pekee.
+- Vitendo kwenye mafaili vizuiliwe ndani ya folda ya mradi iliyochaguliwa wazi.
+- Majaribio ya code yaendeshwe kwenye mazingira yaliyotengwa yenye mipaka ya muda na rasilimali.
 
-## Device constraints
+## Mipaka ya kifaa
 
-The OPPO A92 is the primary test device, not a guaranteed inference server. Before selecting a model, measure available memory, model footprint, token generation speed, thermal behavior, and battery impact. The web shell must remain useful when no model runtime is connected.
+OPPO A92 ndiyo kifaa kikuu cha majaribio, lakini haimaanishi kuwa kinaweza kuwa seva ya AI yenye uwezo mkubwa. Kabla ya kuchagua modeli, pima RAM inayopatikana, ukubwa wa modeli, kasi ya kutoa tokeni, joto la kifaa na matumizi ya betri. Kiolesura lazima kiendelee kufanya kazi hata kama hakuna runtime ya modeli iliyounganishwa.
 
-## Current implementation
+## Hali ya utekelezaji
 
-Only the static web interface and project documentation are implemented. No model inference, backend, file mutation agent, or code execution sandbox is present yet.
+Kwa sasa, kiolesura tuli cha wavuti na nyaraka za mradi ndizo zilizopo. Uendeshaji wa modeli, backend, wakala wa kubadilisha mafaili na sandbox ya kuendesha code bado havipo.
