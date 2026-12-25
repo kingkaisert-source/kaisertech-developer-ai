@@ -49,7 +49,7 @@ Ukurasa wa kawaida wa kivinjari hauwezi kuendesha kwa usalama amri yoyote ya mfu
 - [x] Kuweka dhamira, usanifu na masharti ya usalama.
 - [x] Kuweka Kiswahili kuwa lugha kuu ya bidhaa.
 - [ ] Kujenga kiolesura chepesi cha wavuti.
-- [x] Kuongeza uchambuzi wa mahitaji na Project Blueprint Builder ya kanuni.\n- [ ] Kuongeza eneo la kazi za repository na ukaguzi wa diff.
+- [x] Kuongeza uchambuzi wa mahitaji na Project Blueprint Builder ya kanuni.\n- [x] Kuongeza kichunguzi cha repository kinachofanya uchambuzi wa mafaili ndani ya kivinjari bila kuyapakia au kuyaendesha.\n- [ ] Kuongeza ukaguzi wa diff kabla ya mabadiliko ya repository.
 - [ ] Kueleza mkataba wa kiunganishi cha modeli za ndani.
 - [ ] Kujenga upangaji wa kazi na udhibiti wa ruhusa.
 - [ ] Kuongeza uthibitishaji na majaribio.
