@@ -288,6 +288,57 @@ document.addEventListener("DOMContentLoaded", () => {
     siteStatus.textContent = "Upakuaji wa website umeanzishwa.";
   });
 
+
+  // User dashboard settings are stored locally; this is not an authenticated account.
+  const settingsKey = "kts-user-settings";
+  const settingName = document.getElementById("setting-name");
+  const settingLanguage = document.getElementById("setting-language");
+  const settingTheme = document.getElementById("setting-theme");
+  const settingCompact = document.getElementById("setting-compact");
+  const settingsStatus = document.getElementById("settings-status");
+  const applyUserSettings = (settings) => {
+    const name = (settings.name || "").trim();
+    document.documentElement.dataset.theme = settings.theme === "light" ? "light" : "dark";
+    document.documentElement.classList.toggle("compact-mode", Boolean(settings.compact));
+    const greeting = document.getElementById("user-greeting");
+    const summaryName = document.getElementById("user-summary-name");
+    const avatar = document.getElementById("user-avatar");
+    if (greeting) greeting.textContent = name ? "Karibu, " + name : "Karibu";
+    if (summaryName) summaryName.textContent = name || "Mtumiaji wa KTS";
+    if (avatar) avatar.textContent = (name || "U").charAt(0).toUpperCase();
+  };
+  const loadUserSettings = () => {
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(settingsKey) || "{}"); } catch (_) {}
+    if (settingName) settingName.value = saved.name || "";
+    if (settingLanguage) settingLanguage.value = "sw";
+    if (settingTheme) settingTheme.value = saved.theme === "light" ? "light" : "dark";
+    if (settingCompact) settingCompact.checked = Boolean(saved.compact);
+    applyUserSettings(saved);
+  };
+  loadUserSettings();
+  const saveSettingsButton = document.getElementById("save-settings");
+  if (saveSettingsButton) saveSettingsButton.addEventListener("click", () => {
+    const settings = {
+      name: settingName ? settingName.value.trim() : "",
+      theme: settingTheme ? settingTheme.value : "dark",
+      compact: Boolean(settingCompact && settingCompact.checked)
+    };
+    try {
+      localStorage.setItem(settingsKey, JSON.stringify(settings));
+      applyUserSettings(settings);
+      if (settingsStatus) settingsStatus.textContent = "Settings zimehifadhiwa kwenye kifaa hiki.";
+    } catch (_) {
+      if (settingsStatus) settingsStatus.textContent = "Imeshindikana kuhifadhi settings kwenye browser.";
+    }
+  });
+  const resetSettingsButton = document.getElementById("reset-settings");
+  if (resetSettingsButton) resetSettingsButton.addEventListener("click", () => {
+    try { localStorage.removeItem(settingsKey); } catch (_) {}
+    loadUserSettings();
+    if (settingsStatus) settingsStatus.textContent = "Settings za mwanzo zimerejeshwa.";
+  });
+
   const agentForm = document.getElementById("agent-form");
   const agentPrompt = document.getElementById("agent-prompt");
   const agentMessages = document.getElementById("agent-messages");
