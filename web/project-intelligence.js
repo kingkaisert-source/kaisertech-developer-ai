@@ -62,7 +62,47 @@
     };
   }
 
-  const api = { analyzeRequirements, planArchitecture };
+
+  function buildProjectBlueprint(input) {
+    const data = input || {};
+    const projectName = String(data.projectName || "Mradi mpya").trim();
+    const projectType = String(data.projectType || "website").trim();
+    const audience = String(data.audience || "").trim();
+    const requirements = analyzeRequirements(data.requirements || "");
+    const architecture = planArchitecture(requirements);
+    const questions = [];
+    if (!audience) questions.push("Watumiaji wakuu wa mfumo ni nani, na wanatumia simu au kompyuta zaidi?");
+    if (!requirements.features.length && !requirements.pages.some((page) => page === "Huduma / Bidhaa")) {
+      questions.push("Ni hatua gani muhimu mtumiaji anatakiwa kufanya kwenye website (kwa mfano kuomba huduma, kuweka nafasi au kununua)?");
+    }
+    if (requirements.needsBackend && !/data|taarifa|rekodi|order|oda|booking|malipo|akaunti/i.test(requirements.request)) {
+      questions.push("Ni taarifa zipi hasa zinapaswa kuhifadhiwa, na nani ataziona?");
+    }
+    const phases = [
+      "Thibitisha mahitaji, watumiaji, kurasa na vigezo vya kukubali kazi.",
+      "Tengeneza muundo wa kurasa na mfano wa muonekano wa simu.",
+      requirements.needsBackend
+        ? "Buni API, uthibitishaji na muundo wa data kabla ya kuandika backend."
+        : "Jenga kurasa za static na uhakiki ufikivu, kasi na muonekano wa simu.",
+      "Fanya majaribio ya matumizi, usalama na hali za hitilafu.",
+      "Pitia gharama za domain na hosting; pata idhini kabla ya kuchapisha."
+    ];
+    return {
+      schemaVersion: 1,
+      projectName,
+      projectType,
+      audience: audience || "Haijafafanuliwa — thibitisha kabla ya utekelezaji.",
+      source: "Rule-based Project Intelligence Engine; si matokeo ya modeli ya AI.",
+      requirements,
+      architecture,
+      deliveryPhases: phases,
+      openQuestions: questions,
+      costPolicy: "Makadirio ya gharama hayajatolewa bila kuchagua hosting, domain na huduma za nje. Kipaumbele ni TSh 0 na hakuna huduma ya kulipia itakayoanzishwa bila idhini.",
+      status: questions.length ? "needs-clarification" : "draft"
+    };
+  }
+
+  const api = { analyzeRequirements, planArchitecture, buildProjectBlueprint };
   root.KTSProjectIntelligence = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);
