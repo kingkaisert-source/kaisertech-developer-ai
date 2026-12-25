@@ -1,52 +1,60 @@
 # KaiserTech Developer AI
 
-**KaiserTechSolution (KTS)** — a local-first AI software engineering workspace designed for practical development workflows in Tanzania.
+**KaiserTechSolution (KTS)** ni mazingira ya uhandisi wa programu yanayotumia akili bandia ya ndani (local-first), yaliyoundwa kusaidia kazi halisi za kutengeneza programu nchini Tanzania.
 
-## Mission
+## Lugha kuu ya mradi
 
-Build a web-based developer assistant that helps users understand repositories, plan engineering tasks, propose code changes, review diffs, and run safe checks. The system must be useful on constrained devices and transparent about what it can and cannot execute.
+**Kiswahili ndiyo lugha kuu na chaguomsingi ya bidhaa.** Kiolesura, nyaraka, maelekezo, ujumbe wa mfumo, taarifa za hitilafu na uzoefu wa mtumiaji vitaandikwa kwa Kiswahili sanifu na rahisi kueleweka.
 
-## Confirmed project constraints
+Majina ya lugha za programu, API, maktaba, amri, majina ya mafaili na istilahi za kiufundi zinaweza kubaki kwa Kiingereza pale ambapo kutafsiri kutapunguza usahihi. Pale inapofaa, istilahi itaelezwa kwa Kiswahili mara ya kwanza.
 
-- **Budget:** TSh 0; avoid mandatory paid APIs and services.
-- **Primary device:** OPPO A92, Android, 8 GB RAM, 128 GB storage.
-- **Development workflow:** GitHub and ChatGPT-connected capabilities; no Termux requirement.
-- **Product:** responsive web application.
-- **AI strategy:** local models only. No cloud-model dependency in the product architecture.
-- **Market:** Tanzania first, with Kiswahili-friendly UX.
+## Dhamira
 
-## Architecture direction
+Kujenga msaidizi wa kutengeneza programu kupitia wavuti anayeweza kusaidia kuelewa repository, kupanga kazi, kupendekeza mabadiliko ya code, kuonyesha tofauti za mafaili (diff), na kufanya ukaguzi salama. Mfumo utazingatia vifaa vyenye uwezo mdogo na kueleza wazi mambo unayoweza au usiyoweza kutekeleza.
 
-1. **Web client:** lightweight, responsive interface for project tasks and review.
-2. **Agent orchestrator:** explicit task planning and bounded tool permissions.
-3. **Model adapter:** provider-neutral interface for locally hosted/in-browser inference.
-4. **Workspace layer:** scoped file reads and proposed file writes.
-5. **Validation layer:** formatting, static checks, tests, and review reports.
-6. **Audit layer:** record actions, approvals, and outcomes without storing secrets.
+## Masharti yaliyothibitishwa
 
-A browser-only page cannot safely or reliably run arbitrary shell commands or a large language model. Local inference and code execution therefore require a separately installed runtime or supported local service. Hardware performance must be measured before choosing a model.
+- **Bajeti:** TSh 0; kuepuka API na huduma zinazohitaji malipo ya lazima.
+- **Kifaa kikuu:** OPPO A92, Android, RAM GB 8, hifadhi GB 128.
+- **Mazingira ya maendeleo:** GitHub na uwezo uliounganishwa na ChatGPT; hakuna sharti la kutumia Termux.
+- **Bidhaa:** programu ya wavuti inayojirekebisha kulingana na ukubwa wa skrini.
+- **Mkakati wa AI:** modeli za ndani pekee; usanifu hautategemea modeli za wingu.
+- **Soko:** Tanzania kwanza.
+- **Lugha ya bidhaa:** Kiswahili kwanza.
 
-## Safety requirements
+## Mwelekeo wa usanifu
 
-- Never execute model-generated shell commands automatically.
-- Display proposed changes as reviewable diffs before applying them.
-- Keep backups and support rollback for file modifications.
-- Treat repository files, user input, and model output as untrusted data.
-- Require explicit approval for destructive actions, publishing, and operations outside the project workspace.
-- Never commit API keys, passwords, access tokens, or other secrets.
-- Report failed operations honestly; do not mark incomplete features as implemented.
+1. **Kiolesura cha wavuti:** ukurasa mwepesi wa kazi za mradi na ukaguzi.
+2. **Mratibu wa mawakala:** upangaji wa kazi na ruhusa zenye mipaka.
+3. **Kiunganishi cha modeli:** njia ya kutumia modeli zinazoendeshwa ndani au kwenye kifaa.
+4. **Tabaka la mradi:** kusoma mafaili yaliyoruhusiwa na kupendekeza mabadiliko.
+5. **Tabaka la uthibitishaji:** ukaguzi wa muundo, code na majaribio.
+6. **Rekodi ya ukaguzi:** kuhifadhi hatua, idhini na matokeo bila kuhifadhi siri.
 
-## Roadmap
+Ukurasa wa kawaida wa kivinjari hauwezi kuendesha kwa usalama amri yoyote ya mfumo au modeli kubwa ya AI peke yake. Uendeshaji wa modeli na code utahitaji runtime tofauti inayoungwa mkono. Uwezo wa kifaa lazima upimwe kabla ya kuchagua modeli.
 
-- [x] Confirm repository access and project constraints.
-- [x] Establish project mission, architecture direction, and safety requirements.
-- [ ] Build the lightweight web application shell.
-- [ ] Add project/task workspace and diff review.
-- [ ] Define local model adapter contract.
-- [ ] Implement bounded planning and tool permissions.
-- [ ] Add validation workflow and tests.
-- [ ] Benchmark small quantized local models on target hardware.
+## Masharti ya usalama
 
-## Current status
+- Usitumie matokeo ya modeli kuendesha amri za shell moja kwa moja.
+- Onyesha mabadiliko yanayopendekezwa kama diff kabla ya kuyatumia.
+- Tengeneza nakala za akiba na ruhusu kurejesha mabadiliko.
+- Chukulia mafaili ya repository, maelekezo ya mtumiaji na majibu ya modeli kama data isiyoaminika.
+- Omba idhini ya wazi kabla ya kufuta, kuchapisha au kufanya jambo nje ya eneo la mradi.
+- Usiweke funguo za API, nywila au tokeni kwenye repository.
+- Eleza hitilafu kwa ukweli; usidai kipengele kimekamilika kabla ya kujengwa na kuthibitishwa.
 
-Foundation documentation is in progress. The autonomous coding agent, local inference runtime, and execution sandbox are **not yet implemented**.
+## Mpango wa maendeleo
+
+- [x] Kuthibitisha ufikiaji wa repository na masharti ya mradi.
+- [x] Kuweka dhamira, usanifu na masharti ya usalama.
+- [x] Kuweka Kiswahili kuwa lugha kuu ya bidhaa.
+- [ ] Kujenga kiolesura chepesi cha wavuti.
+- [ ] Kuongeza eneo la kazi za mradi na ukaguzi wa diff.
+- [ ] Kueleza mkataba wa kiunganishi cha modeli za ndani.
+- [ ] Kujenga upangaji wa kazi na udhibiti wa ruhusa.
+- [ ] Kuongeza uthibitishaji na majaribio.
+- [ ] Kupima modeli ndogo kwenye kifaa lengwa.
+
+## Hali ya sasa
+
+Nyaraka za msingi na kiolesura cha mwanzo vinaendelea kujengwa. Wakala wa kuandika code, runtime ya modeli za ndani na sandbox ya kuendesha code bado **havijatekelezwa**.
