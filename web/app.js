@@ -22,19 +22,27 @@ document.addEventListener("DOMContentLoaded", () => {
       taskInput.focus();
       return;
     }
-    const steps = [
-      "Fafanua lengo, watumiaji na matokeo yanayotakiwa.",
-      "Tambua mafaili na vipengele vitakavyohusika.",
-      "Panga utekelezaji katika mabadiliko madogo yanayoweza kukaguliwa.",
-      "Andaa vipimo vya kuthibitisha kuwa kazi imekamilika.",
-      "Kagua usalama, makosa na athari kabla ya kuidhinisha mabadiliko."
+    const engine = window.KTSProjectIntelligence;
+    if (!engine) {
+      planStatus.textContent = "Injini ya uchambuzi haijapakiwa. Pakia upya ukurasa.";
+      return;
+    }
+    const requirements = engine.analyzeRequirements(request);
+    const architecture = engine.planArchitecture(requirements);
+    const lines = [
+      "Kurasa zinazopendekezwa: " + architecture.pages.join(", "),
+      "Vipengele: " + (architecture.features.length ? architecture.features.join(", ") : "Tovuti ya taarifa ya msingi"),
+      architecture.backend,
+      architecture.database,
+      "Hatua inayofuata: " + architecture.nextStep,
+      ...architecture.safety.map((risk) => "Tahadhari: " + risk)
     ];
-    steps.forEach((step) => {
+    lines.forEach((line) => {
       const item = document.createElement("li");
-      item.textContent = step;
+      item.textContent = line;
       taskPlan.appendChild(item);
     });
-    planStatus.textContent = "Mpango wa msingi umetengenezwa. Huu ni mwongozo wa kanuni, si majibu ya AI.";
+    planStatus.textContent = "Mahitaji yamechambuliwa na usanifu wa awali umetengenezwa. Huu ni uchambuzi wa kanuni, si AI ya modeli ya ndani.";
   });
 
   const editor = document.getElementById("code-editor");
