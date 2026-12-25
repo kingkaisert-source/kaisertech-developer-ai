@@ -1,0 +1,23 @@
+name: Ukaguzi wa ubora wa KTS
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pakua repository
+        uses: actions/checkout@v4
+      - name: Weka Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Kagua syntax ya JavaScript
+        run: node --check web/app.js
+      - name: Kagua muundo wa mradi
+        run: node scripts/validate.mjs
