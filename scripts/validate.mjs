@@ -10,6 +10,7 @@ assert.match(html, /<html[^>]*lang="sw"/i, "HTML lazima itangaze Kiswahili.");
 assert.match(html, /name="viewport"/i, "Viewport ya simu inahitajika.");
 assert.match(html, /<title>[^<]+<\/title>/i, "Ukurasa lazima uwe na title.");
 assert.match(html, /src="\.\/app\.js"/, "JavaScript ya app lazima iunganishwe.");
+assert.match(html, /src="\.\/repository-intelligence\.js"/, "Repository Intelligence lazima iunganishwe.");
 assert.match(html, /href="\.\/styles\.css"/, "CSS ya app lazima iunganishwe.");
 
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
