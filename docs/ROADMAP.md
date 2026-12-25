@@ -1,33 +1,35 @@
-# Engineering Roadmap
+# Mpango wa Maendeleo ya Uhandisi
 
-## Milestone 1 — Foundation
-- Define product scope, constraints, and safety requirements.
-- Establish a lightweight responsive web shell.
-- Document the local model and runtime boundary.
+## Hatua ya 1 — Msingi wa mradi
+- Kuweka upeo wa bidhaa, masharti na kanuni za usalama.
+- Kujenga kiolesura chepesi cha wavuti kinachojirekebisha kwenye simu.
+- Kueleza mipaka ya modeli na runtime ya ndani.
+- Kutumia Kiswahili kama lugha kuu ya bidhaa na nyaraka.
 
-## Milestone 2 — Developer workspace
-- Project overview and task queue.
-- Read-only file explorer.
-- Proposed patch and diff review.
-- Approval and rollback workflow.
+## Hatua ya 2 — Eneo la kazi za msanidi
+- Muhtasari wa mradi na orodha ya kazi.
+- Kichunguzi cha mafaili cha kusoma pekee.
+- Kuonyesha mabadiliko yanayopendekezwa na diff.
+- Mchakato wa kuidhinisha na kurejesha mabadiliko.
 
-## Milestone 3 — Local AI
-- Model adapter interface.
-- Hardware benchmark on the OPPO A92.
-- Support only models that fit measured memory and performance limits.
-- No mandatory hosted inference.
+## Hatua ya 3 — Akili bandia ya ndani
+- Kiolesura cha kuunganisha modeli tofauti.
+- Kupima uwezo wa OPPO A92.
+- Kutumia modeli zinazolingana na kiwango cha kumbukumbu na kasi iliyopimwa.
+- Kuepuka utegemezi wa lazima wa AI inayotolewa kwenye seva za nje.
 
-## Milestone 4 — Bounded agent
-- Task planner with explicit steps.
-- Allowlisted workspace operations.
-- Human approval for writes and risky actions.
-- Audit log and test results.
+## Hatua ya 4 — Wakala mwenye mipaka
+- Mpangaji wa kazi unaoonyesha hatua wazi.
+- Ruhusu vitendo vilivyoidhinishwa ndani ya eneo la mradi pekee.
+- Omba idhini ya mtumiaji kabla ya kuandika mafaili au kufanya vitendo hatarishi.
+- Rekodi hatua na matokeo ya majaribio.
 
-## Milestone 5 — Quality and release
-- Unit and integration tests.
-- Accessibility and low-bandwidth checks.
-- Security review.
-- Deployment guide with free-tier limitations clearly stated.
+## Hatua ya 5 — Ubora na utoaji wa bidhaa
+- Majaribio ya vipengele na muunganiko.
+- Ukaguzi wa upatikanaji na matumizi ya data kidogo.
+- Ukaguzi wa usalama.
+- Mwongozo wa kusambaza bidhaa unaoeleza wazi mipaka ya huduma za bure.
 
-## Definition of done
-A feature is complete only when implementation exists, its behavior is verified, and limitations are documented.
+## Kigezo cha kukamilika
+
+Kipengele kitahesabika kuwa kimekamilika tu pale utekelezaji wake upo, tabia yake imethibitishwa kwa majaribio, na mipaka yake imeelezwa.
