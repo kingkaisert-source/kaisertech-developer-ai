@@ -76,3 +76,28 @@ footer{padding-top:14px}
  .workbench,.site-studio,.project-builder,.repository-scanner{padding:13px}
  .site-preview-wrap iframe{height:360px}
 }
+
+/* User dashboard and local preferences */
+.user-dashboard,.user-settings{margin:10px 0;padding:16px}
+.user-summary{display:flex;align-items:center;gap:12px;padding:16px 0}
+.user-avatar{width:44px;height:44px;border-radius:14px;background:var(--accent);color:#07151a;display:grid;place-items:center;font-size:20px;font-weight:900}
+.user-summary strong{font-size:14px}.user-summary p{margin:2px 0;color:var(--muted);font-size:11px}
+.user-summary .text-link{margin-left:auto;font-size:12px}
+.user-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.user-shortcuts a{padding:13px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--text);display:grid;gap:4px}
+.user-shortcuts a strong{font-size:12px}.user-shortcuts a span{font-size:10px;color:var(--muted)}
+.settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.settings-grid label{display:grid;gap:6px;font-size:11px;color:var(--muted);font-weight:700}
+.settings-grid input:not([type=checkbox]),.settings-grid select{width:100%;border:1px solid var(--line);border-radius:9px;background:#091321;color:var(--text);padding:10px;font:inherit;font-size:12px}
+.settings-grid .setting-toggle{display:flex;align-items:center;gap:9px}
+:root[data-theme="light"]{color-scheme:light;--bg:#f2f5f8;--panel:#fff;--panel2:#e9eff5;--line:#d7e0e9;--text:#172033;--muted:#607086;--accent:#087f68;--blue:#315fba}
+:root[data-theme="light"] body{background:var(--bg);color:var(--text)}
+:root[data-theme="light"] .sidebar{background:#fff}
+:root[data-theme="light"] .welcome{background:linear-gradient(115deg,#e4f0f2,#f8fafc)}
+:root[data-theme="light"] textarea,:root[data-theme="light"] .settings-grid input:not([type=checkbox]),:root[data-theme="light"] .settings-grid select,:root[data-theme="light"] .studio-fields input,:root[data-theme="light"] .studio-fields textarea,:root[data-theme="light"] .studio-fields select{background:#f8fafc;color:#172033}
+:root[data-theme="light"] .agent-message,:root[data-theme="light"] .agent-composer,:root[data-theme="light"] .finding{background:#f6f8fb}
+:root[data-theme="light"] .agent-message.user{background:#e7f5ef}
+:root[data-theme="light"] .agent-avatar,:root[data-theme="light"] .user-avatar{color:#fff}
+.compact-mode .card{padding:13px}
+.compact-mode .user-dashboard,.compact-mode .user-settings{padding:12px}
+@media(max-width:520px){.user-shortcuts{grid-template-columns:1fr}.settings-grid{grid-template-columns:1fr}.user-summary{padding:12px 0}}
