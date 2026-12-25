@@ -23,10 +23,20 @@ document.addEventListener("DOMContentLoaded", () => {
       if (icon) icon.textContent = isOpen ? "×" : "☰";
     });
     sidebar.querySelectorAll("nav a").forEach((link) => link.addEventListener("click", closeMenu));
+    document.addEventListener("click", (event) => { if (document.body.classList.contains("menu-open") && !sidebar.contains(event.target) && !menuToggle.contains(event.target)) closeMenu(); });
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape") closeMenu();
     });
   }
+
+  const demoLogin = document.getElementById("demo-login");
+  const demoLogout = document.getElementById("demo-logout");
+  const accountStatus = document.getElementById("account-status");
+  const demoKey = "kts-demo-session";
+  const refreshDemoStatus = () => { if (accountStatus) accountStatus.textContent = localStorage.getItem(demoKey) === "active" ? "Hali: Umeingia kwenye demo ya kifaa hiki." : "Hali: Demo haijaingiwa."; };
+  if (demoLogin) demoLogin.addEventListener("click", () => { localStorage.setItem(demoKey, "active"); refreshDemoStatus(); });
+  if (demoLogout) demoLogout.addEventListener("click", () => { localStorage.removeItem(demoKey); refreshDemoStatus(); });
+  refreshDemoStatus();
 
   const year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
