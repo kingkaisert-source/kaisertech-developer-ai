@@ -1,6 +1,33 @@
 "use strict";
 
 document.addEventListener("DOMContentLoaded", () => {
+
+  // Hamburger navigation: accessible, mobile-first, and keyboard friendly.
+  const menuToggle = document.querySelector(".menu-toggle");
+  const sidebar = document.querySelector(".sidebar");
+  const closeMenu = () => {
+    document.body.classList.remove("menu-open");
+    if (menuToggle) {
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Fungua menyu");
+      const icon = menuToggle.querySelector('[aria-hidden="true"]');
+      if (icon) icon.textContent = "☰";
+    }
+  };
+  if (menuToggle && sidebar) {
+    menuToggle.addEventListener("click", () => {
+      const isOpen = document.body.classList.toggle("menu-open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Funga menyu" : "Fungua menyu");
+      const icon = menuToggle.querySelector('[aria-hidden="true"]');
+      if (icon) icon.textContent = isOpen ? "×" : "☰";
+    });
+    sidebar.querySelectorAll("nav a").forEach((link) => link.addEventListener("click", closeMenu));
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeMenu();
+    });
+  }
+
   const year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
 
