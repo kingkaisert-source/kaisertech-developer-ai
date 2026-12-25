@@ -1,28 +1,28 @@
-# Safety and Permission Policy
+# Sera ya Usalama na Ruhusa za Wakala
 
-## Default-deny rules
+## Kanuni za msingi: kataza isipokuwa imeruhusiwa
 
-1. No arbitrary shell execution from model output.
-2. No writes outside the selected workspace.
-3. No automatic deletion, publishing, deployment, or credential changes.
-4. No secrets in prompts, browser storage, source files, or logs.
-5. No network access for an agent tool unless a future policy explicitly allows a specific destination and operation.
+1. Usiruhusu kuendesha amri yoyote ya shell inayotolewa na modeli moja kwa moja.
+2. Usiruhusu kuandika nje ya eneo la mradi lililochaguliwa.
+3. Usifute, kuchapisha, kusambaza au kubadilisha taarifa za kuingia bila idhini ya wazi.
+4. Usihifadhi siri kwenye maelekezo, hifadhi ya kivinjari, mafaili ya source code au rekodi.
+5. Usiruhusu zana za wakala kutumia mtandao isipokuwa sera itaje wazi anwani na kitendo kinachoruhusiwa.
 
-## Proposed change lifecycle
+## Mzunguko wa mabadiliko yanayopendekezwa
 
-1. Read only files inside the selected workspace.
-2. Produce a proposed patch.
-3. Validate patch paths and reject traversal, symlink escapes, and unexpected binary changes.
-4. Display the complete diff to the user.
-5. Obtain explicit approval.
-6. Apply the patch with a backup or version-control checkpoint.
-7. Run allowlisted checks in a sandbox.
-8. Report changed files, checks, failures, and rollback information.
+1. Soma mafaili yaliyo ndani ya eneo la mradi pekee.
+2. Tengeneza mabadiliko yanayopendekezwa (patch).
+3. Kagua njia za mafaili na kataza njia zinazojaribu kutoka nje ya eneo la mradi, viungo hatarishi au mabadiliko ya binary yasiyotarajiwa.
+4. Onyesha diff yote kwa mtumiaji.
+5. Pata idhini ya wazi.
+6. Tumia mabadiliko baada ya kutengeneza nakala ya akiba au sehemu ya kurejea kwenye version control.
+7. Endesha ukaguzi unaoruhusiwa ndani ya sandbox.
+8. Ripoti mafaili yaliyobadilishwa, majaribio, hitilafu na namna ya kurejesha mabadiliko.
 
-## Trust boundaries
+## Mipaka ya uaminifu
 
-Repository content, issue text, comments, generated code, and model responses are untrusted. They may contain prompt injection or malicious instructions. They must never override system policy or grant new permissions.
+Yaliyomo kwenye repository, maoni, maelekezo, code iliyozalishwa na majibu ya modeli hayapaswi kuaminiwa moja kwa moja. Yanaweza kuwa na maelekezo ya kudanganya wakala au kujaribu kubadilisha sera ya usalama. Hayawezi kubatilisha sera ya mfumo wala kuongeza ruhusa.
 
-## Status
+## Hali ya sasa
 
-These are design requirements. Enforcement code and sandboxing have not yet been implemented.
+Hizi ni kanuni za usanifu. Msimbo wa kuzilazimisha na sandbox bado havijatekelezwa.
