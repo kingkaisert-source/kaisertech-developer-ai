@@ -19,3 +19,60 @@
 .repository-scanner{margin-top:16px}.folder-picker{display:inline-block;margin-top:16px}.repository-scanner .editor-meta{margin-top:10px}.repository-scanner .blueprint-grid>div{min-height:100px}
 
 .agent-workspace{margin:16px 0;padding:0;overflow:hidden}.agent-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:22px 22px 17px;border-bottom:1px solid var(--line)}.agent-heading h2{font-size:22px}.runtime-state{display:flex;align-items:center;gap:8px;border:1px solid #654b35;border-radius:99px;padding:7px 11px;color:#e8bd85;font-size:11px;white-space:nowrap}.runtime-state i{width:7px;height:7px;border-radius:50%;background:#e8a45d}.agent-layout{display:grid;grid-template-columns:190px minmax(0,1fr);min-height:430px}.agent-projects{padding:18px 14px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:11px}.mini-label{font-size:9px;letter-spacing:.16em;color:var(--muted);font-weight:800}.agent-projects a,.project-chip{display:block;text-align:left;padding:9px 10px;border-radius:8px;color:var(--muted);text-decoration:none;font-size:11px;border:1px solid transparent;background:transparent}.agent-projects a:hover,.project-chip.active{background:var(--panel2);border-color:var(--line);color:var(--text)}.project-chip{cursor:pointer}.project-hint{font-size:10px;color:var(--muted);line-height:1.5;padding:0 8px 14px}.agent-main{min-width:0;display:flex;flex-direction:column}.agent-chat-head{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}.agent-avatar{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:var(--accent);color:#07151a;font-weight:900}.agent-chat-head strong,.agent-chat-head small{display:block}.agent-chat-head strong{font-size:12px}.agent-chat-head small{font-size:10px;color:var(--muted)}.agent-chat-head .tag{margin-left:auto}.agent-messages{padding:20px;display:flex;flex-direction:column;gap:12px;min-height:230px;max-height:360px;overflow:auto}.agent-message{max-width:90%;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:#0c1726;font-size:12px}.agent-message.user{align-self:flex-end;background:#153329;border-color:#285846}.agent-message strong{font-size:10px;color:var(--accent)}.agent-message p{margin:5px 0 0;color:var(--text);white-space:pre-wrap}.agent-composer{margin:0 18px 12px;border:1px solid var(--line);border-radius:12px;padding:10px;background:#0b1524}.agent-composer textarea{border:0;background:transparent;min-height:62px;resize:vertical}.composer-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 2px 0;color:var(--muted);font-size:10px}.agent-disclaimer{margin:0 18px 16px;color:var(--muted);font-size:10px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media(max-width:650px){.agent-heading{flex-direction:column}.agent-layout{grid-template-columns:1fr}.agent-projects{border-right:0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}.agent-projects .mini-label{grid-column:1/-1}.project-hint{display:none}.agent-chat-head{flex-wrap:wrap}.agent-chat-head .tag{margin-left:0}.agent-messages{padding:14px}.agent-composer{margin:0 12px 12px}.agent-disclaimer{margin:0 12px 14px}}
+
+
+/* KTS compact interface: prioritize the agent and reduce visual noise */
+.main-content{max-width:1180px;padding-top:22px}
+.topbar{margin-bottom:14px}
+.topbar h1{font-size:20px}
+.welcome{min-height:132px;padding:20px 24px}
+.welcome h2{font-size:clamp(22px,2.5vw,30px);margin-bottom:0}
+.welcome .subtext{display:none}
+.welcome-symbol{width:76px;height:76px;font-size:32px;border-radius:20px}
+.metrics{margin:10px 0;gap:10px}
+.metric{padding:12px 15px}
+.metric small{display:none}
+.content-grid,.about{display:none}
+.agent-workspace{margin:10px 0}
+.agent-heading{padding:15px 18px 12px}
+.agent-heading h2{font-size:18px;margin-bottom:2px}
+.agent-heading .subtext{display:none}
+.agent-layout{min-height:0}
+.agent-projects{padding:12px}
+.project-hint,.agent-disclaimer{display:none}
+.agent-messages{min-height:150px;max-height:230px;padding:14px}
+.agent-message{padding:10px 12px}
+.agent-composer{margin:0 12px 12px;padding:8px}
+.agent-composer textarea{min-height:48px}
+.workbench,.site-studio,.project-builder,.repository-scanner{margin-top:10px;padding:16px}
+.workbench>.subtext,.site-studio>.subtext,.project-builder>.subtext,.repository-scanner>.subtext{display:none}
+.section-heading h2{font-size:16px;margin-bottom:4px}
+.section-heading .eyebrow{margin-bottom:3px}
+.field-label{margin-top:12px}
+.editor-warning{font-size:10px}
+.editor-heading{margin-top:16px}
+.analyzer-panel{margin-top:14px}
+.studio-fields{margin-top:12px;gap:9px}
+.site-preview-wrap{margin-top:12px}
+.site-preview-wrap iframe{height:420px}
+.blueprint-grid{margin-top:12px;gap:9px}
+.repository-scanner .blueprint-grid>div{min-height:70px}
+footer{padding-top:14px}
+@media(max-width:650px){
+ .main-content{padding:14px 12px}
+ .topbar{margin-bottom:10px}
+ .topbar h1{font-size:18px}
+ .welcome{min-height:0;padding:17px}
+ .welcome h2{font-size:24px}
+ .metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .metric{padding:10px 8px}
+ .metric strong{font-size:12px}
+ .metric-label{font-size:9px}
+ .agent-heading{gap:8px}
+ .runtime-state{font-size:10px;padding:5px 8px}
+ .agent-layout{grid-template-columns:1fr}
+ .agent-projects{display:none}
+ .agent-messages{min-height:120px;max-height:190px}
+ .workbench,.site-studio,.project-builder,.repository-scanner{padding:13px}
+ .site-preview-wrap iframe{height:360px}
+}
