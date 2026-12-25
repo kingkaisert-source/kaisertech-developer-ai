@@ -26,6 +26,7 @@ jobs:
         run: |
           node --check web/app.js
           node --check web/project-intelligence.js
+          node --check web/repository-intelligence.js
       - name: Jaribu Project Intelligence Engine
         run: node scripts/test-project-intelligence.cjs
       - name: Kagua muundo wa mradi
