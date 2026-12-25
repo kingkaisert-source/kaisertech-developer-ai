@@ -108,6 +108,25 @@
         <div class="site-preview-wrap"><div class="preview-label">MUONEKANO WA WEBSITE</div><iframe id="site-preview" title="Preview ya website inayotengenezwa" sandbox="" loading="lazy"></iframe></div>
         <p class="editor-warning">Website inayotengenezwa ni mwanzo wa static HTML. Haina backend, mfumo wa malipo, database, au fomu inayotuma taarifa. Hakikisha taarifa za mawasiliano ni sahihi kabla ya kuchapisha.</p>
       </section>
+
+      <section class="card project-builder" id="project-builder">
+        <div class="section-heading"><div><p class="eyebrow">KTS PROJECT BUILDER · HATUA YA 2</p><h2>Mjenzi wa usanifu wa website</h2></div><span class="tag planned">Rasimu ya mradi</span></div>
+        <p class="subtext">Badilisha wazo kuwa blueprint yenye mahitaji, usanifu, awamu za kazi na maswali yanayohitaji majibu. Injini hii inatumia kanuni zilizowekwa; si modeli ya AI.</p>
+        <div class="studio-fields">
+          <label>Jina la mradi<input id="project-name" value="Mradi wangu wa website"></label>
+          <label>Aina ya mradi<select id="project-type"><option value="website">Website ya kampuni/huduma</option><option value="duka la mtandaoni">Duka la mtandaoni</option><option value="mfumo wa booking">Mfumo wa booking/miadi</option><option value="mfumo wa biashara">Mfumo wa biashara</option><option value="blog">Blogu/uchapishaji</option></select></label>
+          <label>Watumiaji wakuu<input id="project-audience" placeholder="Mfano: Wateja wa Tanzania"></label>
+          <label>Eleza unachotaka mfumo ufanye<textarea id="project-requirements" rows="4" placeholder="Mfano: Nataka website ya hoteli yenye vyumba, bei, booking, mawasiliano na malipo..."></textarea></label>
+        </div>
+        <div class="button-row"><button id="generate-blueprint" type="button">Tengeneza blueprint</button><button id="download-blueprint" class="secondary-button" type="button" disabled>Pakua blueprint JSON</button><span id="blueprint-status" role="status" aria-live="polite">Jaza maelezo ya mradi kuanza.</span></div>
+        <div id="blueprint-summary" class="analysis-summary" aria-live="polite">Blueprint itaonekana hapa baada ya uchambuzi.</div>
+        <div class="blueprint-grid">
+          <div><h3>Usanifu uliopendekezwa</h3><ul id="blueprint-architecture" class="generated-plan"></ul></div>
+          <div><h3>Awamu za utekelezaji</h3><ol id="blueprint-phases" class="generated-plan"></ol></div>
+          <div><h3>Maswali yanayosubiri majibu</h3><ul id="blueprint-questions" class="generated-plan"></ul></div>
+        </div>
+        <p class="editor-warning">Blueprint ni mpango wa awali, si code iliyojengwa. Usanifu, data, usalama na gharama lazima vipitiwe kabla ya utekelezaji.</p>
+      </section>
       <footer>KAISERTECHSOLUTION · <span id="year"></span> · Kiolesura cha majaribio; injini ya AI bado haijaunganishwa.</footer>
     </main>
   </div>
