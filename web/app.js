@@ -60,6 +60,60 @@ document.addEventListener("DOMContentLoaded", () => {
       editorStatus.textContent = "Imeshindikana kuhifadhi. Pakua faili badala yake.";
     }
   });
+
+  const analyzeButton = document.getElementById("analyze-code");
+  const analysisSummary = document.getElementById("analysis-summary");
+  const analysisResults = document.getElementById("analysis-results");
+  if (analyzeButton) analyzeButton.addEventListener("click", () => {
+    const source = editor ? editor.value : "";
+    const name = currentName.toLowerCase();
+    const findings = [];
+    const add = (level, title, detail) => findings.push({ level, title, detail });
+    if (!source.trim()) {
+      analysisSummary.textContent = "Hakuna code ya kuchunguza. Chagua faili au bandika code kwenye kihariri.";
+      analysisResults.replaceChildren();
+      return;
+    }
+    const isHtml = /\.html?$/i.test(name) || /<\s*!doctype|<\s*html/i.test(source);
+    const isCss = /\.css$/i.test(name) || /(^|})\s*[^{}]+\{/m.test(source);
+    const isJs = /\.m?js$/i.test(name) || /\b(const|let|var|function|=>)\b/.test(source);
+    if (isHtml) {
+      if (!/<!doctype\s+html>/i.test(source)) add("onyo", "DOCTYPE haipo", "Ongeza <!doctype html> mwanzoni ili kivinjari kitumie viwango vya kisasa.");
+      if (!/<html[^>]*\blang\s*=/i.test(source)) add("onyo", "Lugha ya ukurasa haijaainishwa", "Weka lang=\"sw\" kwenye tag ya html kwa ufikivu.");
+      if (!/<meta[^>]*name=["']viewport["']/i.test(source)) add("onyo", "Viewport haipo", "Ongeza meta viewport ili ukurasa ujipange vizuri kwenye simu.");
+      if (/<img\b(?![^>]*\balt\s*=)[^>]*>/i.test(source)) add("onyo", "Picha haina alt", "Ongeza maelezo ya alt kwenye picha kwa ufikivu.");
+    }
+    if (isCss) {
+      const opens = (source.match(/\{/g) || []).length;
+      const closes = (source.match(/\}/g) || []).length;
+      if (opens !== closes) add("kosa", "Mabano ya CSS hayalingani", "Mabano ya kufungua: " + opens + "; ya kufunga: " + closes + ".");
+      if (/!important\b/.test(source)) add("ushauri", "Matumizi ya !important", "Kagua kama unaweza kutumia specificity au mpangilio wa CSS badala yake.");
+    }
+    if (isJs) {
+      if (/\bdebugger\s*;?/.test(source)) add("onyo", "debugger imeachwa", "Ondoa debugger kabla ya kuchapisha toleo la matumizi.");
+      if (/\beval\s*\(/.test(source)) add("kosa", "eval() imepatikana", "Epuka eval(); inaweza kufungua hatari ya kutekeleza code isiyoaminika.");
+      if (/\bdocument\.write\s*\(/.test(source)) add("ushauri", "document.write() imetumika", "Tumia DOM APIs badala yake.");
+      if (/\.innerHTML\s*=/.test(source)) add("ushauri", "innerHTML imekabidhiwa thamani", "Hakikisha thamani si ingizo lisiloaminika; fikiria textContent inapowezekana.");
+    }
+    if (/[ \t]+$/m.test(source)) add("ushauri", "Nafasi za mwisho wa mstari", "Baadhi ya mistari ina nafasi zisizohitajika mwisho.");
+    if (/\bTODO\b|\bFIXME\b/i.test(source)) add("ushauri", "Alama za kazi ambazo hazijakamilika", "Kuna TODO au FIXME zinazoweza kuhitaji kufuatiliwa.");
+    if (!findings.length) add("sawa", "Hakuna tatizo la kawaida lililogunduliwa", "Ukaguzi huu ni wa kanuni chache tu; bado fanya majaribio ya mradi.");
+    analysisResults.replaceChildren();
+    findings.forEach((finding) => {
+      const item = document.createElement("li");
+      item.className = "finding " + finding.level;
+      const heading = document.createElement("strong");
+      heading.textContent = finding.title;
+      const detail = document.createElement("p");
+      detail.textContent = finding.detail;
+      item.append(heading, detail);
+      analysisResults.appendChild(item);
+    });
+    const errors = findings.filter((item) => item.level === "kosa").length;
+    const warnings = findings.filter((item) => item.level === "onyo").length;
+    analysisSummary.textContent = "Ukaguzi umekamilika: " + errors + " kosa, " + warnings + " onyo, jumla ya matokeo " + findings.length + ".";
+  });
+
   if (downloadButton) downloadButton.addEventListener("click", () => {
     const blob = new Blob([editor.value], { type: "text/plain;charset=utf-8" });
     const url = URL.createObjectURL(blob);
