@@ -126,4 +126,45 @@ document.addEventListener("DOMContentLoaded", () => {
     URL.revokeObjectURL(url);
     editorStatus.textContent = "Upakuaji wa faili umeanzishwa.";
   });
+
+  const buildSiteButton = document.getElementById("build-site");
+  const downloadSiteButton = document.getElementById("download-site");
+  const sitePreview = document.getElementById("site-preview");
+  const siteStatus = document.getElementById("site-status");
+  let generatedSite = "";
+  const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[char]);
+  if (buildSiteButton) buildSiteButton.addEventListener("click", () => {
+    const company = document.getElementById("site-company").value.trim();
+    const tagline = document.getElementById("site-tagline").value.trim();
+    const description = document.getElementById("site-description").value.trim();
+    const services = document.getElementById("site-services").value.split(",").map((item) => item.trim()).filter(Boolean);
+    const phone = document.getElementById("site-whatsapp").value.replace(/\D/g, "");
+    if (!company || !tagline || !description || services.length === 0) {
+      siteStatus.textContent = "Jaza jina, kauli mbiu, maelezo na angalau huduma moja.";
+      return;
+    }
+    const serviceCards = services.map((service) => '<article class="service"><h3>' + escapeHtml(service) + '</h3><p>Tunakusaidia kupata suluhisho linalolingana na mahitaji ya biashara yako.</p></article>').join("");
+    const contact = /^255\d{9}$/.test(phone)
+      ? '<a class="cta" href="https://wa.me/' + phone + '">Wasiliana nasi WhatsApp</a>'
+      : '<a class="cta" href="mailto:info@example.com">Wasiliana nasi</a>';
+    generatedSite = '<!doctype html><html lang="sw"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="' + escapeHtml(description) + '"><title>' + escapeHtml(company) + '</title><style>*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui, sans-serif;color:#172033;background:#f7f8fa}header{padding:22px max(6%,calc((100% - 1100px)/2));display:flex;justify-content:space-between;align-items:center;background:#101827;color:#fff}header strong{font-size:20px}.hero{padding:90px 7%;text-align:center;background:linear-gradient(130deg,#10253a,#1c4960);color:#fff}.hero h1{font-size:clamp(34px,6vw,62px);line-height:1.1;max-width:850px;margin:0 auto 18px}.hero p{max-width:700px;margin:0 auto 28px;color:#d6e3ec}.cta{display:inline-block;padding:13px 22px;border-radius:9px;background:#72e0c1;color:#07151a;text-decoration:none;font-weight:800}.section{max-width:1100px;margin:auto;padding:65px 24px}.section h2{text-align:center;font-size:30px}.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin-top:28px}.service{padding:24px;border:1px solid #e0e5eb;border-radius:14px;background:#fff}.service h3{margin-top:0;color:#17334a}.service p{color:#5b6675}footer{text-align:center;padding:25px;background:#101827;color:#c5d0dc;font-size:13px}</style></head><body><header><strong>' + escapeHtml(company) + '</strong><span>Huduma za kitaalamu</span></header><main><section class="hero"><h1>' + escapeHtml(tagline) + '</h1><p>' + escapeHtml(description) + '</p>' + contact + '</section><section class="section"><h2>Huduma zetu</h2><div class="services">' + serviceCards + '</div></section></main><footer>© ' + new Date().getFullYear() + ' ' + escapeHtml(company) + '. Haki zote zimehifadhiwa.</footer></body></html>';
+    sitePreview.srcdoc = generatedSite;
+    downloadSiteButton.disabled = false;
+    siteStatus.textContent = "Website ya mwanzo imetengenezwa. Kagua preview kabla ya kupakua.";
+  });
+  if (downloadSiteButton) downloadSiteButton.addEventListener("click", () => {
+    if (!generatedSite) return;
+    const blob = new Blob([generatedSite], { type: "text/html;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = "website-kampuni.html";
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    URL.revokeObjectURL(url);
+    siteStatus.textContent = "Upakuaji wa website umeanzishwa.";
+  });
 });
