@@ -287,4 +287,42 @@ document.addEventListener("DOMContentLoaded", () => {
     URL.revokeObjectURL(url);
     siteStatus.textContent = "Upakuaji wa website umeanzishwa.";
   });
+
+  const agentForm = document.getElementById("agent-form");
+  const agentPrompt = document.getElementById("agent-prompt");
+  const agentMessages = document.getElementById("agent-messages");
+  if (agentForm && agentPrompt && agentMessages) {
+    const addAgentMessage = (role, name, message) => {
+      const bubble = document.createElement("div");
+      bubble.className = "agent-message " + role;
+      const heading = document.createElement("strong");
+      heading.textContent = name;
+      const body = document.createElement("p");
+      body.textContent = message;
+      bubble.append(heading, body);
+      agentMessages.appendChild(bubble);
+      agentMessages.scrollTop = agentMessages.scrollHeight;
+    };
+    agentForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const request = agentPrompt.value.trim();
+      if (!request) return;
+      addAgentMessage("user", "Wewe", request);
+      agentPrompt.value = "";
+      const projectInput = document.getElementById("project-requirements");
+      if (projectInput) projectInput.value = request;
+      const projectName = document.getElementById("project-name");
+      if (projectName && projectName.value === "Mradi wangu wa website") projectName.value = "Mradi mpya wa KTS";
+      addAgentMessage("assistant", "KTS Developer", "Nimepokea maelekezo yako kwenye kiolesura hiki. Hata hivyo, local AI runtime bado haijaunganishwa, kwa hiyo siwezi kutengeneza au kurekebisha code kwa kutumia AI bado. Nimehamisha maelezo yako kwenye Project Builder. Fungua sehemu ya Mjenzi wa usanifu wa website kisha bonyeza “Tengeneza blueprint” ili kupata mpango wa awali unaotumia kanuni zilizowekwa.");
+      const builder = document.getElementById("project-builder");
+      if (builder) builder.scrollIntoView({behavior:"smooth", block:"start"});
+    });
+    agentPrompt.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" && !event.shiftKey) {
+        event.preventDefault();
+        agentForm.requestSubmit();
+      }
+    });
+  }
+
 });
