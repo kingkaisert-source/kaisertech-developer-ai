@@ -19,14 +19,16 @@
       </a>
       <button class="menu-toggle" type="button" aria-label="Fungua menyu" aria-controls="kts-navigation" aria-expanded="false"><span aria-hidden="true">☰</span><span class="menu-toggle-label">Menyu</span></button>
       <p class="nav-label">ENEO LA KAZI</p>
-      <nav id="kts-navigation" aria-label="Urambazaji mkuu">
-        <a class="nav-item active" href="#overview">Muhtasari</a>
-        <a class="nav-item" href="./dashboard.html">Dashibodi</a>
-        <a class="nav-item" href="./settings.html">Settings</a>
-        <a class="nav-item" href="#agent-workspace">AI Agent</a>
-        <a class="nav-item" href="#tasks">Kazi</a>
-        <a class="nav-item" href="#safety">Usalama na ruhusa</a>
+      <nav id="kts-navigation" aria-label="Menyu kuu">
+        <a class="nav-item active" href="#home">Home</a>
+        <a class="nav-item" href="#agent-workspace">AI Developer</a>
+        <a class="nav-item" href="#user-dashboard">Dashboard</a>
+        <a class="nav-item" href="#profile">Profile</a>
+        <a class="nav-item" href="#user-settings">Settings</a>
+        <a class="nav-item" href="#examples">Mifano ya kazi</a>
         <a class="nav-item" href="#about">Kuhusu KTS</a>
+        <a class="nav-item account-action" href="#account-access">Ingia</a>
+        <a class="nav-item account-action" href="#account-access">Toka</a>
       </nav>
       <div class="sidebar-note">
         <span class="status-dot"></span> Mfumo wa AI ya ndani
@@ -35,18 +37,34 @@
     </aside>
 
     <main class="main-content" id="overview">
-      <header class="topbar">
-        <div><p class="eyebrow">KAISERTECHSOLUTION / MAABARA</p><h1>Eneo la msanidi programu</h1></div>
-        <span class="pill">Msingi · v0.1</span>
+      <header class="topbar" id="home">
+        <div><p class="eyebrow">KAISERTECHSOLUTION</p><h1>Home</h1></div>
+        <span class="pill">Website kwa kila Mtanzania</span>
       </header>
 
-      <section class="welcome card">
-        <div>
-          <p class="eyebrow">KARIBU KWENYE KTS</p>
-          <h2>Jenga kwa mpango.<br><span class="accent">Kagua kabla ya kutekeleza.</span></h2>
-          <p class="subtext">Mazingira ya kupanga kazi za programu, kupitia mabadiliko ya code na kuthibitisha ubora kwa usalama.</p>
+      <section class="welcome card home-hero">
+        <div class="hero-copy">
+          <p class="eyebrow">KARIBU KWENYE KAISERTECH DEVELOPER AI</p>
+          <h2>Wazo lako. <span class="accent">Website yako.</span><br>Teknolojia kwa kila mtu.</h2>
+          <p class="subtext">Jenga, panga na boresha uwepo wako wa kidijitali kwa zana nyepesi zilizoundwa kwa mahitaji ya Tanzania.</p>
+          <div class="hero-actions"><a class="hero-cta" href="#agent-workspace">Anza kujenga</a><a class="hero-secondary" href="#examples">Tazama mifano</a></div>
         </div>
-        <div class="welcome-symbol" aria-hidden="true">KTS<span>AI</span></div>
+        <div class="kts-glow-mark" aria-label="Nembo ya KTS Glow"><span>KTS</span><small>GLOW</small></div>
+      </section>
+
+      <section class="card home-intro">
+        <p class="eyebrow">KTS GLOW IDENTITY</p>
+        <h2>Muonekano wa kisasa. Rahisi kutumia. Umejengwa kwa Tanzania.</h2>
+        <p class="subtext">KaiserTechSolution inalenga kuwasaidia watu binafsi, wabunifu na biashara kupata suluhisho za kidijitali bila ugumu usio wa lazima.</p>
+      </section>
+
+      <section class="card examples-section" id="examples">
+        <div class="section-heading"><div><p class="eyebrow">MIFANO YA MATUMIZI</p><h2>Unaweza kujenga nini?</h2></div></div>
+        <div class="example-grid">
+          <article class="example-card"><span class="example-icon">01</span><h3>Website ya biashara</h3><p>Huduma, mawasiliano, eneo na WhatsApp kwa wateja.</p></article>
+          <article class="example-card"><span class="example-icon">02</span><h3>Duka la mtandaoni</h3><p>Bidhaa, bei, picha na njia za kuwasiliana au kuagiza.</p></article>
+          <article class="example-card"><span class="example-icon">03</span><h3>Hoteli na booking</h3><p>Vyumba, huduma, upatikanaji na maombi ya nafasi.</p></article>
+        </div>
       </section>
 
 
@@ -65,7 +83,7 @@
         </div>
       </section>
 
-      <section class="card user-settings" id="user-settings">
+      <section class="card user-settings" id="user-settings"><div id="profile"></div>
         <div class="section-heading"><div><p class="eyebrow">PREFERENCES</p><h2>Settings</h2></div><span class="tag">Kwenye kifaa hiki</span></div>
         <div class="settings-grid">
           <label>Jina la kuonyesha<input id="setting-name" maxlength="40" placeholder="Andika jina lako"></label>
@@ -206,6 +224,7 @@
         </div>
         <p class="editor-warning">Tahadhari: kichunguzi hutoa dalili tu; hakithibitishi kuwa siri ni halisi au kuwa mradi hauna udhaifu. Usichague folder lenye mafaili binafsi usiyotaka kuchambuliwa.</p>
       </section>
+      <section class="card account-access" id="account-access"><p class="eyebrow">AKAUNTI</p><h2>Ingia / Toka</h2><p class="subtext">Kwa sasa KTS hutumia profile ya ndani ya browser. Hakuna akaunti ya mtandaoni au uthibitishaji wa nenosiri uliounganishwa.</p><div class="button-row"><button type="button" id="demo-login">Ingia kwenye demo</button><button type="button" class="secondary-button" id="demo-logout">Toka kwenye demo</button><span id="account-status" role="status">Hali: Demo haijaingiwa.</span></div></section>
       <footer>KAISERTECHSOLUTION · <span id="year"></span> · Kiolesura cha majaribio; injini ya AI bado haijaunganishwa.</footer>
     </main>
   </div>
