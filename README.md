@@ -49,7 +49,7 @@ Ukurasa wa kawaida wa kivinjari hauwezi kuendesha kwa usalama amri yoyote ya mfu
 - [x] Kuweka dhamira, usanifu na masharti ya usalama.
 - [x] Kuweka Kiswahili kuwa lugha kuu ya bidhaa.
 - [ ] Kujenga kiolesura chepesi cha wavuti.
-- [ ] Kuongeza eneo la kazi za mradi na ukaguzi wa diff.
+- [x] Kuongeza uchambuzi wa mahitaji na Project Blueprint Builder ya kanuni.\n- [ ] Kuongeza eneo la kazi za repository na ukaguzi wa diff.
 - [ ] Kueleza mkataba wa kiunganishi cha modeli za ndani.
 - [ ] Kujenga upangaji wa kazi na udhibiti wa ruhusa.
 - [ ] Kuongeza uthibitishaji na majaribio.
@@ -57,6 +57,6 @@ Ukurasa wa kawaida wa kivinjari hauwezi kuendesha kwa usalama amri yoyote ya mfu
 
 ## Hali ya sasa
 
-Kiolesura kina eneo la kazi la kivinjari, kihariri cha faili za ndani, kichunguzi cha kanuni chache za HTML/CSS/JavaScript, na mtengenezaji wa website tuli wa HTML unaoweza kuonyesha preview na kupakuliwa. Vipengele hivi havitekelezi code ya mtumiaji wala kuandika moja kwa moja kwenye GitHub.
+Kiolesura kina eneo la kazi la kivinjari, kihariri cha faili za ndani, kichunguzi cha kanuni chache za HTML/CSS/JavaScript, mtengenezaji wa website tuli wa HTML, na KTS Project Builder inayozalisha blueprint ya JSON yenye mahitaji, usanifu, awamu na maswali ya ufafanuzi. Project Builder ni rule-based; si modeli ya AI. Vipengele hivi havitekelezi code ya mtumiaji wala kuandika moja kwa moja kwenye GitHub.
 
 Wakala wa AI wa kuandika code, runtime ya modeli za ndani, backend salama, sandbox ya majaribio na muunganiko wa moja kwa moja wa repository bado **havijatekelezwa**. Kila kipengele kitaitwa kimekamilika baada ya majaribio yanayolingana kupita.
