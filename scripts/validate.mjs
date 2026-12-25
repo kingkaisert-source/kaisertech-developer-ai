@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 const html = await readFile("web/index.html", "utf8");
 const js = await readFile("web/app.js", "utf8");
 const css = await readFile("web/styles.css", "utf8");
+const repositoryEngine = await readFile("web/repository-intelligence.js", "utf8");
 
 assert.match(html, /<html[^>]*lang="sw"/i, "HTML lazima itangaze Kiswahili.");
 assert.match(html, /name="viewport"/i, "Viewport ya simu inahitajika.");
@@ -18,7 +19,8 @@ assert.deepEqual([...new Set(duplicates)], [], "HTML isiwe na ID zinazojirudia."
 const requiredIds = [
   "task-input", "plan-button", "code-editor", "analyze-code",
   "site-company", "site-tagline", "site-description", "site-services",
-  "site-whatsapp", "build-site", "download-site", "site-preview"
+  "site-whatsapp", "build-site", "download-site", "site-preview",
+  "repository-files", "repository-status", "repository-stacks", "repository-findings"
 ];
 for (const id of requiredIds) {
   assert.ok(ids.includes(id), "HTML inakosa kipengele #" + id);
@@ -35,4 +37,6 @@ assert.equal(depth, 0, "CSS ina mabano ya kufungua yasiyolingana.");
 
 await access("web/app.js");
 await access("web/styles.css");
+assert.match(repositoryEngine, /analyzeProjectFiles/, "Repository Intelligence API haipo.");
+await access("web/repository-intelligence.js");
 console.log("Mafanikio: ukaguzi wa muundo wa KTS Developer AI umepita.");
