@@ -57,4 +57,6 @@ Ukurasa wa kawaida wa kivinjari hauwezi kuendesha kwa usalama amri yoyote ya mfu
 
 ## Hali ya sasa
 
-Nyaraka za msingi na kiolesura cha mwanzo vinaendelea kujengwa. Wakala wa kuandika code, runtime ya modeli za ndani na sandbox ya kuendesha code bado **havijatekelezwa**.
+Kiolesura kina eneo la kazi la kivinjari, kihariri cha faili za ndani, kichunguzi cha kanuni chache za HTML/CSS/JavaScript, na mtengenezaji wa website tuli wa HTML unaoweza kuonyesha preview na kupakuliwa. Vipengele hivi havitekelezi code ya mtumiaji wala kuandika moja kwa moja kwenye GitHub.
+
+Wakala wa AI wa kuandika code, runtime ya modeli za ndani, backend salama, sandbox ya majaribio na muunganiko wa moja kwa moja wa repository bado **havijatekelezwa**. Kila kipengele kitaitwa kimekamilika baada ya majaribio yanayolingana kupita.
