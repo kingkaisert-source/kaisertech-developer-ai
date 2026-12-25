@@ -202,6 +202,51 @@ document.addEventListener("DOMContentLoaded", () => {
     blueprintStatus.textContent = "Upakuaji wa blueprint umeanzishwa.";
   });
 
+
+  const repositoryPicker = document.getElementById("repository-files");
+  const repositoryStatus = document.getElementById("repository-status");
+  const repositoryFileCount = document.getElementById("repository-file-count");
+  const renderRepositoryList = (id, values, emptyText) => {
+    const target = document.getElementById(id);
+    target.replaceChildren();
+    (values.length ? values : [emptyText]).forEach((value) => {
+      const item = document.createElement("li");
+      item.textContent = value;
+      target.appendChild(item);
+    });
+  };
+  if (repositoryPicker) repositoryPicker.addEventListener("change", async () => {
+    const selected = Array.from(repositoryPicker.files || []);
+    if (!selected.length) return;
+    const maxFiles = 1500;
+    const maxBytes = 2 * 1024 * 1024;
+    const files = [];
+    let skipped = 0;
+    for (const file of selected.slice(0, maxFiles)) {
+      if (file.size > maxBytes) { skipped++; continue; }
+      const path = file.webkitRelativePath || file.name;
+      if (/\.(png|jpe?g|gif|webp|ico|woff2?|ttf|mp4|zip|pdf|lock)$/i.test(path)) {
+        files.push({ path, content: "" });
+        continue;
+      }
+      try { files.push({ path, content: await file.text() }); }
+      catch (_) { skipped++; }
+    }
+    const engine = window.KTSRepositoryIntelligence;
+    if (!engine) {
+      repositoryStatus.textContent = "Kichunguzi hakijapakiwa. Pakia upya ukurasa.";
+      return;
+    }
+    const report = engine.analyzeProjectFiles(files);
+    repositoryFileCount.textContent = "Mafaili yaliyochunguzwa: " + report.fileCount +
+      " · Yaliyosalia nje: " + (skipped + Math.max(0, selected.length - maxFiles));
+    repositoryStatus.textContent = "Uchambuzi umekamilika. " + report.fileCount + " mafaili yamechunguzwa ndani ya kivinjari; hakuna kilichotekelezwa au kupakiwa.";
+    renderRepositoryList("repository-stacks", report.stacks, "Hakuna stack iliyotambuliwa.");
+    renderRepositoryList("repository-types", Object.entries(report.fileTypes).map(([name, count]) => name + ": " + count), "Hakuna aina iliyotambuliwa.");
+    renderRepositoryList("repository-findings", report.findings.map((finding) => finding.level.toUpperCase() + " · " + finding.path + " — " + finding.message), "Hakuna dalili za kawaida zilizopatikana kwenye mafaili yaliyokaguliwa.");
+    renderRepositoryList("repository-recommendations", report.recommendations, "Hakuna pendekezo la msingi.");
+  });
+
   const buildSiteButton = document.getElementById("build-site");
   const downloadSiteButton = document.getElementById("download-site");
   const sitePreview = document.getElementById("site-preview");
