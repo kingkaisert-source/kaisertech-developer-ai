@@ -84,6 +84,12 @@
         <div class="editor-meta"><span id="file-name">hakuna-faili-lililochaguliwa</span><span>Rasimu huhifadhiwa kwenye kifaa hiki pekee</span></div>
         <textarea id="code-editor" class="code-editor" spellcheck="false" aria-label="Sehemu ya kuhariri code" placeholder="Chagua faili kutoka kwenye kifaa chako au andika code hapa..."></textarea>
         <div class="button-row"><button id="save-draft" type="button">Hifadhi rasimu</button><button id="download-file" class="secondary-button" type="button">Pakua faili</button><span id="editor-status" role="status" aria-live="polite"></span></div>
+        <div class="analyzer-panel">
+          <div class="editor-heading"><div><p class="eyebrow">UKAGUZI WA MSINGI</p><h3>Kichunguzi cha code</h3></div><button id="analyze-code" type="button">Chunguza code</button></div>
+          <p class="subtext">Hukagua dalili za kawaida za matatizo kwenye HTML, CSS na JavaScript. Hakitekelezi code wala si mbadala wa vipimo kamili.</p>
+          <div id="analysis-summary" class="analysis-summary" role="status" aria-live="polite">Chagua au bandika faili, kisha bonyeza “Chunguza code”.</div>
+          <ul id="analysis-results" class="analysis-results"></ul>
+        </div>
         <p class="editor-warning">Kumbuka: hili ni eneo la kuhariri faili upande wa kivinjari. Halibadilishi moja kwa moja mafaili ya GitHub, haliendeshi code, wala halitumii AI kwa sasa.</p>
       </section>
       <footer>KAISERTECHSOLUTION · <span id="year"></span> · Kiolesura cha majaribio; injini ya AI bado haijaunganishwa.</footer>
