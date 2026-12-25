@@ -15,3 +15,5 @@
 
 
 .project-builder{margin-top:16px}.studio-fields select{width:100%;border:1px solid var(--line);border-radius:9px;background:#091321;color:var(--text);padding:10px;font:inherit;font-size:12px}.blueprint-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}.blueprint-grid>div{min-width:0;padding:13px;border:1px solid var(--line);border-radius:10px}.blueprint-grid>div:first-child{grid-column:1/-1}.blueprint-grid h3{margin:0;font-size:13px}.blueprint-grid .generated-plan{overflow-wrap:anywhere}.blueprint-grid .generated-plan:empty{display:block}@media(max-width:520px){.blueprint-grid{grid-template-columns:1fr}.blueprint-grid>div:first-child{grid-column:auto}}
+
+.repository-scanner{margin-top:16px}.folder-picker{display:inline-block;margin-top:16px}.repository-scanner .editor-meta{margin-top:10px}.repository-scanner .blueprint-grid>div{min-height:100px}
