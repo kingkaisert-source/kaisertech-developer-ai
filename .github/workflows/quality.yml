@@ -21,6 +21,10 @@ jobs:
         with:
           node-version: 20
       - name: Kagua syntax ya JavaScript
-        run: node --check web/app.js
+        run: |
+          node --check web/app.js
+          node --check web/project-intelligence.js
+      - name: Jaribu Project Intelligence Engine
+        run: node scripts/test-project-intelligence.cjs
       - name: Kagua muundo wa mradi
         run: node scripts/validate.mjs
