@@ -135,6 +135,73 @@ document.addEventListener("DOMContentLoaded", () => {
     editorStatus.textContent = "Upakuaji wa faili umeanzishwa.";
   });
 
+
+  const blueprintButton = document.getElementById("generate-blueprint");
+  const downloadBlueprintButton = document.getElementById("download-blueprint");
+  const blueprintSummary = document.getElementById("blueprint-summary");
+  const blueprintArchitecture = document.getElementById("blueprint-architecture");
+  const blueprintPhases = document.getElementById("blueprint-phases");
+  const blueprintQuestions = document.getElementById("blueprint-questions");
+  const blueprintStatus = document.getElementById("blueprint-status");
+  let latestBlueprint = null;
+  const renderList = (target, values, emptyText) => {
+    target.replaceChildren();
+    const items = values && values.length ? values : [emptyText];
+    items.forEach((value) => {
+      const item = document.createElement("li");
+      item.textContent = value;
+      target.appendChild(item);
+    });
+  };
+  if (blueprintButton) blueprintButton.addEventListener("click", () => {
+    const engine = window.KTSProjectIntelligence;
+    if (!engine || typeof engine.buildProjectBlueprint !== "function") {
+      blueprintStatus.textContent = "Project Builder haijapakiwa. Pakia upya ukurasa.";
+      return;
+    }
+    const requirements = document.getElementById("project-requirements").value.trim();
+    if (!requirements) {
+      blueprintStatus.textContent = "Eleza kwanza website au mfumo unaotaka kujenga.";
+      document.getElementById("project-requirements").focus();
+      return;
+    }
+    latestBlueprint = engine.buildProjectBlueprint({
+      projectName: document.getElementById("project-name").value,
+      projectType: document.getElementById("project-type").value,
+      audience: document.getElementById("project-audience").value,
+      requirements
+    });
+    const architecture = latestBlueprint.architecture;
+    blueprintSummary.textContent = "Mradi: " + latestBlueprint.projectName + " · Hali: " +
+      (latestBlueprint.status === "draft" ? "Rasimu ya usanifu" : "Unahitaji ufafanuzi") +
+      " · " + architecture.pages.length + " kurasa · " + architecture.features.length + " vipengele.";
+    renderList(blueprintArchitecture, [
+      "Frontend: " + architecture.frontend,
+      "Backend: " + architecture.backend,
+      "Database: " + architecture.database,
+      "Kurasa: " + architecture.pages.join(", "),
+      "Vipengele: " + (architecture.features.join(", ") || "Hakuna kilichotambuliwa bado"),
+      "Sera ya gharama: " + latestBlueprint.costPolicy
+    ], "Hakuna usanifu uliopatikana.");
+    renderList(blueprintPhases, latestBlueprint.deliveryPhases, "Hakuna awamu.");
+    renderList(blueprintQuestions, latestBlueprint.openQuestions, "Hakuna swali la lazima lililobainika kwa taarifa zilizopo.");
+    downloadBlueprintButton.disabled = false;
+    blueprintStatus.textContent = "Blueprint imetengenezwa. Kagua maswali na usanifu kabla ya kuanza code.";
+  });
+  if (downloadBlueprintButton) downloadBlueprintButton.addEventListener("click", () => {
+    if (!latestBlueprint) return;
+    const blob = new Blob([JSON.stringify(latestBlueprint, null, 2)], { type: "application/json;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = "kts-project-blueprint.json";
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    URL.revokeObjectURL(url);
+    blueprintStatus.textContent = "Upakuaji wa blueprint umeanzishwa.";
+  });
+
   const buildSiteButton = document.getElementById("build-site");
   const downloadSiteButton = document.getElementById("download-site");
   const sitePreview = document.getElementById("site-preview");
