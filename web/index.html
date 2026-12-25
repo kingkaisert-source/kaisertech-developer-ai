@@ -127,6 +127,22 @@
         </div>
         <p class="editor-warning">Blueprint ni mpango wa awali, si code iliyojengwa. Usanifu, data, usalama na gharama lazima vipitiwe kabla ya utekelezaji.</p>
       </section>
+
+      <section class="card repository-scanner" id="repository-scanner">
+        <div class="section-heading"><div><p class="eyebrow">KTS REPOSITORY INTELLIGENCE</p><h2>Kichunguzi cha repository</h2></div><span class="tag planned">Uchambuzi wa ndani</span></div>
+        <p class="subtext">Chagua folder la mradi kutoka kwenye kifaa chako. Kichunguzi kitatambua teknolojia, entry points, mafaili ya majaribio na dalili za siri zilizowekwa ndani ya code. Hakuna faili linalopakiwa GitHub wala kutekelezwa.</p>
+        <label class="file-button folder-picker" for="repository-files">Chagua folder la mradi</label>
+        <input id="repository-files" type="file" webkitdirectory directory multiple hidden>
+        <span id="repository-file-count" class="editor-meta">Hakuna folder lililochaguliwa.</span>
+        <div id="repository-status" role="status" aria-live="polite" class="analysis-summary">Uchambuzi unafanyika ndani ya kivinjari chako.</div>
+        <div class="blueprint-grid">
+          <div><h3>Teknolojia zilizotambuliwa</h3><ul id="repository-stacks" class="generated-plan"></ul></div>
+          <div><h3>Aina za mafaili</h3><ul id="repository-types" class="generated-plan"></ul></div>
+          <div><h3>Matokeo ya ukaguzi</h3><ul id="repository-findings" class="generated-plan"></ul></div>
+          <div><h3>Mapendekezo</h3><ul id="repository-recommendations" class="generated-plan"></ul></div>
+        </div>
+        <p class="editor-warning">Tahadhari: kichunguzi hutoa dalili tu; hakithibitishi kuwa siri ni halisi au kuwa mradi hauna udhaifu. Usichague folder lenye mafaili binafsi usiyotaka kuchambuliwa.</p>
+      </section>
       <footer>KAISERTECHSOLUTION · <span id="year"></span> · Kiolesura cha majaribio; injini ya AI bado haijaunganishwa.</footer>
     </main>
   </div>
