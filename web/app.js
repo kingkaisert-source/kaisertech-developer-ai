@@ -69,7 +69,13 @@ document.addEventListener("DOMContentLoaded", () => {
     return pageMap[key] ? key : "home";
   };
   const showPage = (key) => {
-    const route = pageMap[key] ? key : "home";
+    let route = pageMap[key] ? key : "home";
+    const auth = window.KTSAuth;
+    if (auth && auth.configured && auth.isReady() && !auth.canAccess(route)) {
+      try { sessionStorage.setItem("kts-auth-return-route", route); } catch (_) {}
+      history.replaceState(null, "", window.location.pathname + window.location.search + "#account-access");
+      route = "account-access";
+    }
     const [targetId, title] = pageMap[route];
     const target = document.getElementById(targetId);
     if (!mainContent || !target) return false;
