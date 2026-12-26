@@ -11,6 +11,9 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
+      # GitHub repository hii hutumia SHA-256 object format; weka format hiyo kabla ya actions/checkout kufanya git init.
+      - name: Sanidi Git SHA-256 kabla ya checkout
+        run: git config --global init.defaultObjectFormat sha256
       - name: Pakua repository
         uses: actions/checkout@v4
         with:
