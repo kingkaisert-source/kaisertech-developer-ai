@@ -29,8 +29,6 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Sanidi muundo wa Git wa SHA-256
-        run: git config --global init.defaultObjectFormat sha256
       - name: Checkout
         uses: actions/checkout@v4
       - name: Setup Pages
