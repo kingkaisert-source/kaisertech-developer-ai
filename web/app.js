@@ -589,10 +589,11 @@ document.addEventListener("DOMContentLoaded", () => {
         if (localAI && localAI.isReady()) {
           try {
             const answer = await localAI.chat(request);
+            pendingMessage.remove();
             addAgentMessage("assistant", "KTS Local AI · Mbadala", "Gemini API haikupatikana; nimetumia modeli ya ndani.\n\n" + answer);
           } catch (localError) {
             pendingMessage.remove();
-            addAgentMessage("assistant", "KTS Developer", error && error.message ? error.message : "Gemini API haikupatikana.");
+            addAgentMessage("assistant", "KTS Developer", localError && localError.message ? localError.message : (error && error.message ? error.message : "Gemini na Local AI hazikupatikana."));
           }
         } else {
           pendingMessage.remove();
