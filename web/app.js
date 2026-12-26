@@ -45,15 +45,6 @@ document.addEventListener("DOMContentLoaded", () => {
     syncMenuState();
   }
 
-  const demoLogin = document.getElementById("demo-login");
-  const demoLogout = document.getElementById("demo-logout");
-  const accountStatus = document.getElementById("account-status");
-  const demoKey = "kts-demo-session";
-  const refreshDemoStatus = () => { if (accountStatus) accountStatus.textContent = localStorage.getItem(demoKey) === "active" ? "Hali: Umeingia kwenye demo ya kifaa hiki." : "Hali: Demo haijaingiwa."; };
-  if (demoLogin) demoLogin.addEventListener("click", () => { localStorage.setItem(demoKey, "active"); refreshDemoStatus(); });
-  if (demoLogout) demoLogout.addEventListener("click", () => { localStorage.removeItem(demoKey); refreshDemoStatus(); });
-  refreshDemoStatus();
-
   const year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
 
@@ -498,7 +489,13 @@ document.addEventListener("DOMContentLoaded", () => {
       if (projectInput) projectInput.value = request;
       const projectName = document.getElementById("project-name");
       if (projectName && projectName.value === "Mradi wangu wa website") projectName.value = "Mradi mpya wa KTS";
-      addAgentMessage("assistant", "KTS Developer", "Nimepokea maelekezo yako kwenye kiolesura hiki. Hata hivyo, local AI runtime bado haijaunganishwa, kwa hiyo siwezi kutengeneza au kurekebisha code kwa kutumia AI bado. Nimehamisha maelezo yako kwenye Project Builder. Fungua sehemu ya Mjenzi wa usanifu wa website kisha bonyeza “Tengeneza blueprint” ili kupata mpango wa awali unaotumia kanuni zilizowekwa.");
+      const localAI = window.KTSLocalAI;
+      if (localAI && localAI.isReady()) {
+        addAgentMessage("assistant", "KTS Developer", "Ninafikiria...");
+        localAI.chat(request).then((answer) => addAgentMessage("assistant", "KTS Local AI", answer)).catch((error) => addAgentMessage("assistant", "KTS Local AI", "Hitilafu ya runtime: " + error.message));
+      } else {
+        addAgentMessage("assistant", "KTS Developer", "Runtime ya AI ya ndani bado haijapakiwa. Fungua sehemu ya Local AI Runtime, kagua uwezo wa kifaa na pakia modeli kwanza. Maelezo yako yamehifadhiwa kwenye Project Builder.");
+      }
       // Keep the conversation on Home; the user can open Project Builder from the menu.
     });
     agentPrompt.addEventListener("keydown", (event) => {
