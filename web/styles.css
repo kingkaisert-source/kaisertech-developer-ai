@@ -412,3 +412,18 @@ body.menu-open:after{pointer-events:auto}
   .sidebar .nav-item{min-height:44px;font-size:13px}
   .sidebar-bottom{padding-bottom:max(14px,env(safe-area-inset-bottom))}
 }
+
+/* Supabase Auth and Local AI runtime panels */
+.auth-status,.local-ai-progress{padding:12px 14px;border:1px solid var(--border,#303947);border-radius:10px;background:var(--surface-2,#151d28);color:var(--muted,#aab5c3);font-size:13px;margin:12px 0}
+.auth-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+.auth-form{display:grid;gap:12px;padding:16px;border:1px solid var(--border,#303947);border-radius:13px;background:var(--surface-2,#151d28)}
+.auth-form h3{margin:0 0 4px}.auth-form label,.settings-grid label{display:grid;gap:6px;font-size:13px;color:var(--muted,#aab5c3)}
+.auth-form input{width:100%;min-width:0;padding:11px 12px;border:1px solid var(--border,#303947);border-radius:9px;background:#0e141d;color:inherit;font:inherit}
+.auth-session{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px;border-top:1px solid var(--border,#303947)}
+.auth-session small{display:block;color:var(--muted,#aab5c3);margin-top:3px}
+.local-ai-panel{margin:16px 0;border-color:#315449}
+.local-ai-controls{display:flex;flex-wrap:wrap;gap:8px}
+.local-ai-progress{margin-bottom:7px}
+.local-ai-meter{height:7px;border-radius:9px;overflow:hidden;background:#222c38}
+.local-ai-meter span{display:block;width:0;height:100%;background:#79dfc1;transition:width .2s}
+@media(max-width:680px){.auth-grid{grid-template-columns:1fr}.auth-session{align-items:flex-start}.local-ai-controls>*{flex:1 1 100%}}
