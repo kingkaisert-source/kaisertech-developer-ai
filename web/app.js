@@ -439,6 +439,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const welcomeMessage = agentMessages.firstElementChild ? agentMessages.firstElementChild.cloneNode(true) : null;
     newChatButton.addEventListener("click", () => {
       agentMessages.replaceChildren();
+      document.body.classList.remove("conversation-started");
       if (welcomeMessage) agentMessages.appendChild(welcomeMessage.cloneNode(true));
       if (agentPrompt) {
         agentPrompt.value = "";
@@ -465,6 +466,7 @@ document.addEventListener("DOMContentLoaded", () => {
       event.preventDefault();
       const request = agentPrompt.value.trim();
       if (!request) return;
+      document.body.classList.add("conversation-started");
       addAgentMessage("user", "Wewe", request);
       agentPrompt.value = "";
       const projectInput = document.getElementById("project-requirements");
@@ -472,8 +474,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const projectName = document.getElementById("project-name");
       if (projectName && projectName.value === "Mradi wangu wa website") projectName.value = "Mradi mpya wa KTS";
       addAgentMessage("assistant", "KTS Developer", "Nimepokea maelekezo yako kwenye kiolesura hiki. Hata hivyo, local AI runtime bado haijaunganishwa, kwa hiyo siwezi kutengeneza au kurekebisha code kwa kutumia AI bado. Nimehamisha maelezo yako kwenye Project Builder. Fungua sehemu ya Mjenzi wa usanifu wa website kisha bonyeza “Tengeneza blueprint” ili kupata mpango wa awali unaotumia kanuni zilizowekwa.");
-      const builder = document.getElementById("project-builder");
-      if (builder) builder.scrollIntoView({behavior:"smooth", block:"start"});
+      // Keep the conversation on Home; the user can open Project Builder from the menu.
     });
     agentPrompt.addEventListener("keydown", (event) => {
       if (event.key === "Enter" && !event.shiftKey) {
