@@ -524,3 +524,38 @@ body.menu-open:after{pointer-events:auto}
   .home-mode{display:none!important}
   .account-entry-link{min-height:34px;padding:6px 9px;font-size:11px}
 }
+
+
+/* Professional login / registration experience */
+.auth-page{max-width:760px!important;margin-left:auto!important;margin-right:auto!important;padding:clamp(20px,4vw,38px)!important}
+.auth-brand-row{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.auth-brand-mark{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#a7f3d0,#36b995);color:#09251f;font-size:25px;font-weight:900;box-shadow:0 8px 24px #36b99530}
+.auth-brand-row .eyebrow{margin:0 0 3px}.auth-brand-row h2{margin:0;font-size:clamp(22px,4vw,29px)}
+.auth-intro{max-width:560px;color:var(--muted,#aab5c3);line-height:1.65;margin:10px 0 18px}
+.auth-card{max-width:490px;margin:18px auto 22px;padding:clamp(16px,3vw,26px);border:1px solid var(--border,#303947);border-radius:20px;background:linear-gradient(160deg,#18212d,#111923);box-shadow:0 18px 55px #0003}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px;margin-bottom:22px;border-radius:12px;background:#0d141d}
+.auth-tab{min-height:42px;border:0;border-radius:9px;background:transparent;color:#9eabb9;font:inherit;font-weight:700;cursor:pointer}
+.auth-tab.is-active{background:#263b3b;color:#a7f3d0;box-shadow:inset 0 0 0 1px #3c6b60}
+.auth-form{display:grid;gap:10px;padding:0;border:0;background:transparent}
+.auth-form h3{font-size:21px;margin:0}.auth-form-hint{margin:0 0 8px;color:#9eabb9;font-size:13px;line-height:1.5}
+.auth-form label{display:block;margin-top:3px;color:#d4dce5;font-size:12px;font-weight:650}
+.auth-form input{min-height:46px;padding:12px 13px;border-radius:10px;background:#0d141d;border:1px solid #344252;color:#f3f6fa;font:inherit;font-size:14px;outline:none}
+.auth-form input:focus{border-color:#79dfc1;box-shadow:0 0 0 3px #79dfc122}
+.auth-label-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.auth-text-button,.auth-forgot{border:0;background:none;color:#8ce2c6;font:inherit;font-size:12px;cursor:pointer}
+.auth-password-wrap{position:relative;display:flex;align-items:center}
+.auth-password-wrap input{width:100%;padding-right:82px}
+.password-visibility{position:absolute;right:9px;padding:6px 8px;border:0;border-radius:7px;background:#202d3a;color:#b8c8d7;font-size:11px;font-weight:700;cursor:pointer}
+.auth-submit{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;margin-top:8px;padding:0 16px;border:0;border-radius:10px;background:linear-gradient(110deg,#9cebd0,#5bc9aa);color:#08221c;font:inherit;font-weight:800;cursor:pointer;transition:filter .15s,transform .15s}
+.auth-submit:hover{filter:brightness(1.06);transform:translateY(-1px)}.auth-submit:disabled{opacity:.6;cursor:wait;transform:none}
+.auth-forgot{justify-self:center;padding:7px}
+.auth-terms{margin:4px 0;color:#8996a5;font-size:11px;line-height:1.55;text-align:center}
+.auth-session{max-width:490px;margin:0 auto;padding:14px;border:1px solid var(--border,#303947);border-radius:13px;background:#121b25}
+.auth-session-avatar{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:#1d3a34;color:#9cebd0;font-weight:800}
+.auth-session-copy{flex:1;min-width:0}.auth-session-copy strong{display:block;color:#edf3f7;font-size:13px}.auth-session-copy small{display:block;overflow-wrap:anywhere;color:#9eabb9;font-size:11px;margin-top:3px}
+.auth-security-note{display:flex;align-items:center;justify-content:center;gap:7px;margin:18px 0 0;color:#8f9ba9;font-size:11px;text-align:center}
+.auth-status[data-state="success"]{border-color:#28634f;color:#a7f3d0;background:#123026}
+.auth-status[data-state="error"]{border-color:#854545;color:#ffb5b5;background:#351d22}
+.auth-status[data-state="warning"]{border-color:#78613a;color:#f3d49a;background:#302819}
+.auth-panel[hidden]{display:none!important}
+@media(max-width:560px){.auth-page{padding:18px!important}.auth-card{border-radius:15px}.auth-session{gap:9px}.auth-session button{padding:8px 10px}}
