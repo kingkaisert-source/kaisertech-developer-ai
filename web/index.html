@@ -7,6 +7,10 @@
   <meta name="description" content="KaiserTech Developer AI — mazingira ya Kiswahili ya kutengeneza programu kwa kutumia AI ya ndani.">
   <title>KaiserTech Developer AI</title>
   <link rel="stylesheet" href="./styles.css?v=189e398">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="./supabase-config.js?v=1" defer></script>
+  <script src="./auth.js?v=1" defer></script>
+  <script src="./local-ai.js?v=1" defer></script>
   <script src="./project-intelligence.js?v=189e398" defer></script>
   <script src="./repository-intelligence.js?v=189e398" defer></script>
   <script src="./app.js?v=189e398" defer></script>
@@ -33,7 +37,6 @@
           <a class="nav-item" href="#user-dashboard"><span class="nav-icon" aria-hidden="true">◉</span><span>Dashibodi</span></a>
           <a class="nav-item" href="#profile"><span class="nav-icon" aria-hidden="true">♙</span><span>Wasifu</span></a>
           <a class="nav-item" href="#user-settings"><span class="nav-icon" aria-hidden="true">⚙</span><span>Mipangilio</span></a>
-          <a class="nav-item" href="#examples"><span class="nav-icon" aria-hidden="true">◇</span><span>Mifano ya kazi</span></a>
           <a class="nav-item" href="#examples"><span class="nav-icon" aria-hidden="true">◇</span><span>Mifano ya kazi</span></a>
           <a class="nav-item" href="#workbench"><span class="nav-icon" aria-hidden="true">⌨</span><span>Code Editor</span></a>
           <a class="nav-item" href="#account-access"><span class="nav-icon" aria-hidden="true">⇥</span><span>Akaunti / Ingia</span></a>
@@ -73,6 +76,14 @@
           <div><p class="eyebrow">KAISERTECH DEVELOPER AGENT</p><h2>AI Developer Workspace</h2><p class="subtext">Andika kazi unayotaka agent ikusaidie kuipanga na kuijenga.</p></div>
           <span class="runtime-state"><i></i> Runtime haijaunganishwa</span>
         </div>
+<section class="local-ai-panel card" id="local-ai-panel">
+          <div class="section-heading"><div><p class="eyebrow">AI YA NDANI · WEBGPU</p><h3>Local AI Runtime</h3></div><span class="tag planned" id="local-ai-badge">Haijapimwa</span></div>
+          <p class="subtext">Modeli inapakuliwa mara ya kwanza na kuendeshwa ndani ya kivinjari. Mazungumzo hayaendi kwa API ya AI ya cloud. WebGPU na hifadhi ya kutosha vinahitajika.</p>
+          <div class="local-ai-controls"><button type="button" id="local-ai-check" class="secondary-button">Kagua uwezo wa kifaa</button><button type="button" id="local-ai-load">Pakia modeli ya ndani (~945 MB)</button><button type="button" id="local-ai-stop" class="secondary-button" disabled simama>Simamisha modeli</button></div>
+          <div class="local-ai-progress" id="local-ai-status" role="status" aria-live="polite">Modeli: Qwen2.5-Coder 0.5B · Q4 · inasubiri ukaguzi wa kifaa.</div>
+          <div class="local-ai-meter"><span id="local-ai-progress-bar"></span></div>
+          <p class="editor-warning">Tahadhari: matumizi ya RAM, GPU, betri na joto yanaweza kuwa makubwa. Kifaa kisipounga mkono WebGPU, runtime itakataa kupakia modeli badala ya kutumia cloud.</p>
+        </section>
         <div class="agent-layout">
           <aside class="agent-projects">
             <span class="mini-label">WORKSPACE</span>
@@ -234,7 +245,27 @@
         </div>
         <p class="editor-warning">Tahadhari: kichunguzi hutoa dalili tu; hakithibitishi kuwa siri ni halisi au kuwa mradi hauna udhaifu. Usichague folder lenye mafaili binafsi usiyotaka kuchambuliwa.</p>
       </section>
-      <section class="card account-access" id="account-access"><p class="eyebrow">AKAUNTI</p><h2>Ingia / Toka</h2><p class="subtext">Kwa sasa KTS hutumia profile ya ndani ya browser. Hakuna akaunti ya mtandaoni au uthibitishaji wa nenosiri uliounganishwa.</p><div class="button-row"><button type="button" id="demo-login">Ingia kwenye demo</button><button type="button" class="secondary-button" id="demo-logout">Toka kwenye demo</button><span id="account-status" role="status">Hali: Demo haijaingiwa.</span></div></section>
+      <section class="card account-access" id="account-access">
+        <p class="eyebrow">AKAUNTI SALAMA · SUPABASE AUTH</p><h2>Akaunti ya KaiserTechSolution</h2>
+        <p class="subtext">Tumia barua pepe na nenosiri. Uthibitishaji unafanywa na Supabase; nenosiri halihifadhiwi na KTS.</p>
+        <div class="auth-status" id="account-status" role="status" aria-live="polite">Inakagua usanidi wa Supabase...</div>
+        <div class="auth-grid">
+          <form id="auth-signin" class="auth-form"><h3>Ingia</h3>
+            <label>Barua pepe<input id="auth-email" type="email" autocomplete="email" required placeholder="jina@example.com"></label>
+            <label>Nenosiri<input id="auth-password" type="password" autocomplete="current-password" minlength="8" required placeholder="Angalau herufi 8"></label>
+            <button type="submit">Ingia kwenye akaunti</button>
+            <button type="button" class="secondary-button" id="auth-reset">Sahau nenosiri?</button>
+          </form>
+          <form id="auth-signup" class="auth-form"><h3>Tengeneza akaunti</h3>
+            <label>Jina lako<input id="auth-name" type="text" autocomplete="name" maxlength="60" required placeholder="Jina la kuonyesha"></label>
+            <label>Barua pepe<input id="auth-new-email" type="email" autocomplete="email" required placeholder="jina@example.com"></label>
+            <label>Nenosiri jipya<input id="auth-new-password" type="password" autocomplete="new-password" minlength="8" required placeholder="Angalau herufi 8"></label>
+            <button type="submit">Jisajili</button>
+          </form>
+        </div>
+        <div class="auth-session"><div><strong id="auth-user-label">Hujaingia</strong><small id="auth-user-email">Hakuna session inayotumika.</small></div><button type="button" class="secondary-button" id="auth-signout" disabled>Toka</button></div>
+        <p class="editor-warning">Usalama: weka tu Supabase Project URL na publishable/anon key kwenye faili la usanidi wa umma. Kamwe usiweke service_role key hapa.</p>
+      </section>
       <footer>KAISERTECHSOLUTION · <span id="year"></span> · Kiolesura cha majaribio; injini ya AI bado haijaunganishwa.</footer>
     </main>
   </div>
