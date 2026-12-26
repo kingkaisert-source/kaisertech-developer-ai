@@ -54,18 +54,22 @@
       <section class="home-screen" id="home">
         <div class="home-top"><span class="home-brand"><span class="home-brand-mark">K</span>Kaiser Developer Agent</span><div class="home-account-actions"><span class="home-mode">KTS · Gemini API</span><a href="#account-access" class="account-entry-link account-entry-login">Ingia</a><a href="#account-access" class="account-entry-link account-entry-register" data-auth-open="signup">Jisajili</a></div></div>
         <div class="home-center" id="home-welcome">
-          <p class="home-eyebrow">KAISERTECHSOLUTION</p>
-          <h1>Karibu kwenye<br><span>Kaiser Developer Agent</span></h1>
-          <p class="home-subtitle">Tunaanza na wazo lako. Unataka kujenga nini leo?</p>
-          <div class="home-suggestion"><span class="suggestion-icon">✦</span><div><strong>Geuza wazo lako kuwa mradi</strong><small>Eleza website, app au mfumo unaotaka kujenga.</small></div><span class="suggestion-arrow">↗</span></div>
+          <p class="home-eyebrow"><span class="welcome-pulse"></span> KAISERTECHSOLUTION · AI DEVELOPER</p>
+          <h1>Habari!<br><span>Unataka kujenga nini leo?</span></h1>
+          <p class="home-subtitle">Eleza wazo lako kwa lugha ya kawaida. Tutaligeuza kuwa mpango na code.</p>
+          <div class="chat-starters" aria-label="Mifano ya maswali">
+            <button type="button" class="starter-card" data-prompt="Nisaidie kujenga website ya biashara yenye ukurasa wa mwanzo, huduma na mawasiliano."><span>✦</span><strong>Tengeneza website</strong><small>Jenga website ya biashara</small></button>
+            <button type="button" class="starter-card" data-prompt="Nisaidie kupanga na kuanza kutengeneza Android app."><span>▣</span><strong>Jenga app</strong><small>Anza Android app</small></button>
+            <button type="button" class="starter-card" data-prompt="Kagua code yangu na unieleze makosa na namna ya kuyarekebisha."><span>⌘</span><strong>Kagua code</strong><small>Tafuta na rekebisha hitilafu</small></button>
+          </div>
         </div>
         <div class="home-conversation" id="agent-messages" aria-live="polite">
           <div class="agent-message assistant"><strong>Kaiser Developer Agent</strong><p>Karibu! Eleza unachotaka kujenga. Gemini AI itakusaidia kupanga, kueleza na kuandika code. Ingia kwenye akaunti yako ili kuanza.</p></div>
         </div>
         <form class="home-composer" id="agent-form">
           <label class="sr-only" for="agent-prompt">Andika maelekezo kwa Kaiser Developer Agent</label>
-          <textarea id="agent-prompt" rows="1" placeholder="Uliza Kaiser Developer Agent..." required></textarea>
-          <div class="home-composer-bottom"><span>＋ <small>Enter kutuma · Shift+Enter mstari mpya</small></span><button id="agent-send" type="submit" aria-label="Tuma maelekezo">↑</button></div>
+          <textarea id="agent-prompt" rows="1" maxlength="12000" placeholder="Tuma ujumbe kwa Kaiser Developer Agent..." required></textarea>
+          <div class="home-composer-bottom"><span class="composer-hint"><span class="composer-plus">＋</span><small>Enter kutuma · Shift+Enter mstari mpya</small></span><button id="agent-send" type="submit" aria-label="Tuma ujumbe"><span aria-hidden="true">↑</span></button></div>
         </form>
         <p class="home-disclaimer">Kaiser Developer Agent · Gemini API hutumika kupitia backend salama; Local AI ni chaguo la ziada pale modeli inapopakiwa.</p>
       </section>

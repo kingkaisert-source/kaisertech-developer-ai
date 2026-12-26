@@ -463,6 +463,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const welcomeMessage = agentMessages.firstElementChild ? agentMessages.firstElementChild.cloneNode(true) : null;
     newChatButton.addEventListener("click", () => {
       agentMessages.replaceChildren();
+      try { localStorage.removeItem("kts-chat-history-v1"); } catch (_) {}
       document.body.classList.remove("conversation-started");
       if (welcomeMessage) agentMessages.appendChild(welcomeMessage.cloneNode(true));
       if (agentPrompt) {
@@ -474,18 +475,76 @@ document.addEventListener("DOMContentLoaded", () => {
       if (isMobileMenu()) closeMobileMenu();
     });
   }
+
+  document.querySelectorAll("[data-prompt]").forEach((button) => {
+    button.addEventListener("click", () => {
+      if (!agentPrompt) return;
+      agentPrompt.value = button.dataset.prompt || "";
+      agentPrompt.focus();
+      agentPrompt.style.height = "auto";
+      agentPrompt.style.height = Math.min(agentPrompt.scrollHeight, 180) + "px";
+      if (agentForm) agentForm.requestSubmit();
+    });
+  });
+  if (agentPrompt) agentPrompt.addEventListener("input", () => {
+    agentPrompt.style.height = "auto";
+    agentPrompt.style.height = Math.min(agentPrompt.scrollHeight, 180) + "px";
+  });
   if (agentForm && agentPrompt && agentMessages) {
-    const addAgentMessage = (role, name, message) => {
+    const historyKey = "kts-chat-history-v1";
+    const saveChatHistory = () => {
+      try {
+        const messages = Array.from(agentMessages.querySelectorAll(".agent-message"))
+          .filter(node => !node.dataset.transient)
+          .map(node => ({ role: node.classList.contains("user") ? "user" : "assistant",
+            name: node.querySelector("strong")?.textContent || "KTS Developer",
+            message: node.querySelector("p")?.textContent || "" }));
+        localStorage.setItem(historyKey, JSON.stringify(messages.slice(-80)));
+      } catch (_) {}
+    };
+    const addAgentMessage = (role, name, message, options = {}) => {
       const bubble = document.createElement("div");
       bubble.className = "agent-message " + role;
+      if (options.transient) bubble.dataset.transient = "true";
       const heading = document.createElement("strong");
       heading.textContent = name;
       const body = document.createElement("p");
       body.textContent = message;
       bubble.append(heading, body);
+      if (role === "assistant" && !options.transient) {
+        const copy = document.createElement("button");
+        copy.type = "button";
+        copy.className = "message-copy";
+        copy.textContent = "Nakili jibu";
+        copy.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(message);
+            copy.textContent = "Imenakiliwa";
+            setTimeout(() => { copy.textContent = "Nakili jibu"; }, 1400);
+          } catch (_) { copy.textContent = "Nakili hakukufaulu"; }
+        });
+        bubble.appendChild(copy);
+      }
       agentMessages.appendChild(bubble);
       agentMessages.scrollTop = agentMessages.scrollHeight;
+      if (!options.transient) saveChatHistory();
+      return bubble;
     };
+    try {
+      const saved = JSON.parse(localStorage.getItem(historyKey) || "[]");
+      if (Array.isArray(saved) && saved.length) {
+        const welcome = agentMessages.firstElementChild;
+        if (welcome) welcome.remove();
+        document.body.classList.add("conversation-started");
+        saved.slice(-80).forEach(item => {
+          if (item && typeof item.message === "string") addAgentMessage(
+            item.role === "user" ? "user" : "assistant",
+            typeof item.name === "string" ? item.name : "KTS Developer",
+            item.message
+          );
+        });
+      }
+    } catch (_) {}
     agentForm.addEventListener("submit", async (event) => {
       event.preventDefault();
       const request = agentPrompt.value.trim();
@@ -500,7 +559,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const sendButton = document.getElementById("agent-send");
       if (sendButton) sendButton.disabled = true;
-      addAgentMessage("assistant", "Kaiser Developer Agent", "Ninaandaa jibu...");
+      const pendingMessage = addAgentMessage("assistant", "Kaiser Developer Agent", "Ninaandaa jibu...", { transient: true });
       const localAI = window.KTSLocalAI;
       try {
         const auth = window.KTSAuth;
@@ -523,17 +582,21 @@ document.addEventListener("DOMContentLoaded", () => {
           body: JSON.stringify({ message: request })
         });
         const result = await response.json().catch(() => ({}));
-        if (!response.ok) throw new Error(result.error || "Ombi la AI halikufanikiwa.");
+        if (!response.ok) throw new Error(result.error || ("Ombi la AI halikufanikiwa (HTTP " + response.status + ")."));
+        pendingMessage.remove();
         addAgentMessage("assistant", "KTS Gemini AI", result.answer);
       } catch (error) {
         if (localAI && localAI.isReady()) {
           try {
             const answer = await localAI.chat(request);
+            pendingMessage.remove();
             addAgentMessage("assistant", "KTS Local AI · Mbadala", "Gemini API haikupatikana; nimetumia modeli ya ndani.\n\n" + answer);
           } catch (localError) {
-            addAgentMessage("assistant", "KTS Developer", error && error.message ? error.message : "Gemini API haikupatikana.");
+            pendingMessage.remove();
+            addAgentMessage("assistant", "KTS Developer", localError && localError.message ? localError.message : (error && error.message ? error.message : "Gemini na Local AI hazikupatikana."));
           }
         } else {
+          pendingMessage.remove();
           addAgentMessage("assistant", "KTS Developer", error && error.message ? error.message : "Hitilafu isiyotarajiwa imetokea.");
         }
       } finally {
