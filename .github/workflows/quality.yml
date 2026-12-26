@@ -1,7 +1,7 @@
 name: Ukaguzi wa ubora wa KTS
 on:
   push:
-    branches: [main]
+    branches: [main, feat/bounded-agent-core]
   pull_request:
     branches: [main]
   workflow_dispatch:
