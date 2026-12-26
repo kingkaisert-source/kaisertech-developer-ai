@@ -389,3 +389,6 @@ body.menu-open:after{content:"";position:fixed;inset:0;background:#000b;z-index:
  .home-suggestion small{font-size:10px}
  .home-composer{border-radius:25px}
 }
+
+.conversation-started .home-center{display:none}
+.conversation-started .home-conversation{flex:1;max-height:none;min-height:120px}
