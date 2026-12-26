@@ -66,41 +66,62 @@ document.addEventListener("DOMContentLoaded", () => {
     "repository-scanner": ["repository-scanner", "Repository Scanner"],
     "website-studio": ["website-studio", "Website Studio"],
     "user-dashboard": ["user-dashboard", "Dashibodi"],
-    profile: ["user-settings", "Wasifu"],
+    profile: ["profile", "Wasifu"],
     "user-settings": ["user-settings", "Mipangilio"],
     examples: ["examples", "Mifano ya kazi"],
     about: ["about", "Kuhusu KTS"],
     workbench: ["workbench", "Code Editor"],
     "account-access": ["account-access", "Akaunti"]
   };
+  const getRouteFromLocation = () => {
+    const key = (window.location.hash || "#home").slice(1);
+    return pageMap[key] ? key : "home";
+  };
   const showPage = (key) => {
-    const config = pageMap[key] || pageMap.home;
-    const target = document.getElementById(config[0]);
-    if (!mainContent || !target) return;
+    const route = pageMap[key] ? key : "home";
+    const [targetId, title] = pageMap[route];
+    const target = document.getElementById(targetId);
+    if (!mainContent || !target) return false;
     const page = target.closest("section, .metrics, .content-grid, footer") || target;
     Array.from(mainContent.children).forEach((child) => child.classList.remove("page-active"));
-    mainContent.classList.toggle("page-home", config[0] === "home");
-    mainContent.classList.toggle("page-section", config[0] !== "home");
-    if (config[0] !== "home") {
+    const isHome = route === "home";
+    mainContent.classList.toggle("page-home", isHome);
+    mainContent.classList.toggle("page-section", !isHome);
+    if (!isHome) {
       page.classList.add("page-active");
       const header = document.getElementById("page-topbar");
       if (header) header.classList.add("page-active");
-      if (pageTitle) pageTitle.textContent = config[1];
+      if (pageTitle) pageTitle.textContent = title;
     }
-    document.querySelectorAll(".nav-item").forEach((item) => item.classList.toggle("active", item.getAttribute("href") === "#" + key));
-    window.scrollTo({top:0,behavior:"auto"});
+    document.querySelectorAll(".nav-item").forEach((item) => {
+      const active = item.getAttribute("href") === "#" + route;
+      item.classList.toggle("active", active);
+      if (active) item.setAttribute("aria-current", "page");
+      else item.removeAttribute("aria-current");
+    });
+    document.title = isHome ? "Kaiser Developer Agent | KTS" : title + " | Kaiser Developer Agent";
+    window.scrollTo({top: 0, behavior: "auto"});
+    return true;
   };
-  const navLinks = document.querySelectorAll(".sidebar nav a.nav-item, .sidebar-search");
+  const navigateTo = (key) => {
+    const route = pageMap[key] ? key : "home";
+    const nextHash = route === "home" ? "" : "#" + route;
+    if (window.location.hash !== nextHash) history.pushState({route}, "", window.location.pathname + window.location.search + nextHash);
+    showPage(route);
+    if (isMobileMenu()) closeMobileMenu();
+  };
+  const navLinks = document.querySelectorAll(".sidebar nav a.nav-item, .sidebar-search, .sidebar .brand");
   navLinks.forEach((link) => link.addEventListener("click", (event) => {
-    const key = (link.getAttribute("href") || "#home").slice(1);
+    const href = link.getAttribute("href") || "#home";
+    if (!href.startsWith("#")) return;
+    const key = href.slice(1) || "home";
     if (!pageMap[key]) return;
     event.preventDefault();
-    showPage(key);
-    if (isMobileMenu()) closeMobileMenu();
-    if (key === "home") history.replaceState(null, "", location.pathname + location.search);
-    else history.replaceState(null, "", "#" + key);
+    navigateTo(key);
   }));
-  showPage("home");
+  window.addEventListener("hashchange", () => showPage(getRouteFromLocation()));
+  window.addEventListener("popstate", () => showPage(getRouteFromLocation()));
+  showPage(getRouteFromLocation());
 
   const taskInput = document.getElementById("task-input");
   const planButton = document.getElementById("plan-button");
