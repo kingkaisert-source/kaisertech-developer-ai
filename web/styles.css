@@ -559,3 +559,10 @@ body.menu-open:after{pointer-events:auto}
 .auth-status[data-state="warning"]{border-color:#78613a;color:#f3d49a;background:#302819}
 .auth-panel[hidden]{display:none!important}
 @media(max-width:560px){.auth-page{padding:18px!important}.auth-card{border-radius:15px}.auth-session{gap:9px}.auth-session button{padding:8px 10px}}
+
+/* KTS page visibility: exactly one routed page is visible at a time. */
+/* Hide every sibling page while a non-home route is active. The selected
+   route and the shared page header are the only visible main-content children. */
+.main-content.page-section > :not(.page-active) {
+  display: none !important;
+}
