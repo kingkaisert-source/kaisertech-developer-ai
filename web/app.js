@@ -395,6 +395,19 @@ document.addEventListener("DOMContentLoaded", () => {
   const agentForm = document.getElementById("agent-form");
   const agentPrompt = document.getElementById("agent-prompt");
   const agentMessages = document.getElementById("agent-messages");
+  const newChatButton = document.getElementById("new-chat");
+  if (agentMessages && newChatButton) {
+    const welcomeMessage = agentMessages.firstElementChild ? agentMessages.firstElementChild.cloneNode(true) : null;
+    newChatButton.addEventListener("click", () => {
+      agentMessages.replaceChildren();
+      if (welcomeMessage) agentMessages.appendChild(welcomeMessage.cloneNode(true));
+      if (agentPrompt) {
+        agentPrompt.value = "";
+        agentPrompt.focus();
+      }
+      agentMessages.scrollTop = 0;
+    });
+  }
   if (agentForm && agentPrompt && agentMessages) {
     const addAgentMessage = (role, name, message) => {
       const bubble = document.createElement("div");
