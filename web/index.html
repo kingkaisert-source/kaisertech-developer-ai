@@ -45,7 +45,7 @@
       </div>
       <div class="sidebar-bottom">
         <div class="sidebar-runtime"><span class="status-dot"></span><span><strong>Local-first</strong><small>Hakuna API ya AI ya kulipia</small></span></div>
-        <a class="sidebar-profile" href="#user-settings"><span class="profile-avatar" id="sidebar-avatar">U</span><span class="profile-copy"><strong id="sidebar-profile-name">Mtumiaji wa KTS</strong><small>Wasifu wa kifaa hiki</small></span><span class="profile-more" aria-hidden="true">•••</span></a>
+        <a class="sidebar-profile" href="#user-settings"><span class="profile-avatar" id="sidebar-avatar">U</span><span class="profile-copy"><strong id="sidebar-profile-name">Mtumiaji wa KTS</strong><small>Akaunti ya KTS</small></span><span class="profile-more" aria-hidden="true">•••</span></a>
       </div>
     </aside>
 
@@ -79,7 +79,7 @@
 <section class="local-ai-panel card" id="local-ai-panel">
           <div class="section-heading"><div><p class="eyebrow">AI YA NDANI · WEBGPU</p><h3>Local AI Runtime</h3></div><span class="tag planned" id="local-ai-badge">Haijapimwa</span></div>
           <p class="subtext">Modeli inapakuliwa mara ya kwanza na kuendeshwa ndani ya kivinjari. Mazungumzo hayaendi kwa API ya AI ya cloud. WebGPU na hifadhi ya kutosha vinahitajika.</p>
-          <div class="local-ai-controls"><button type="button" id="local-ai-check" class="secondary-button">Kagua uwezo wa kifaa</button><button type="button" id="local-ai-load">Pakia modeli ya ndani (~945 MB)</button><button type="button" id="local-ai-stop" class="secondary-button" disabled simama>Simamisha modeli</button></div>
+          <div class="local-ai-controls"><button type="button" id="local-ai-check" class="secondary-button">Kagua uwezo wa kifaa</button><button type="button" id="local-ai-load">Pakia modeli ya ndani (~945 MB)</button><button type="button" id="local-ai-stop" class="secondary-button" disabled>Simamisha modeli</button></div>
           <div class="local-ai-progress" id="local-ai-status" role="status" aria-live="polite">Modeli: Qwen2.5-Coder 0.5B · Q4 · inasubiri ukaguzi wa kifaa.</div>
           <div class="local-ai-meter"><span id="local-ai-progress-bar"></span></div>
           <p class="editor-warning">Tahadhari: matumizi ya RAM, GPU, betri na joto yanaweza kuwa makubwa. Kifaa kisipounga mkono WebGPU, runtime itakataa kupakia modeli badala ya kutumia cloud.</p>
@@ -113,7 +113,7 @@
 
 
       <section class="card user-dashboard" id="user-dashboard">
-        <div class="section-heading"><div><p class="eyebrow">AKAUNTI YAKO</p><h2>Dashibodi ya mtumiaji</h2></div><span class="tag">Local profile</span></div>
+        <div class="section-heading"><div><p class="eyebrow">AKAUNTI YAKO</p><h2>Dashibodi ya mtumiaji</h2></div><span class="tag">Akaunti ya KTS</span></div>
         <div class="user-summary">
           <div class="user-avatar" id="user-avatar">U</div>
           <div><strong id="user-greeting">Karibu</strong><p id="user-summary-name">Mtumiaji wa KTS</p></div>
@@ -128,7 +128,7 @@
 
       <section class="card profile-page" id="profile">
         <div class="section-heading"><div><p class="eyebrow">WASIFU WA KIFAA</p><h2>Wasifu wa mtumiaji</h2></div><span class="tag">Local profile</span></div>
-        <div class="user-summary"><div class="user-avatar" id="profile-page-avatar">U</div><div><strong id="profile-page-name">Mtumiaji wa KTS</strong><p>Wasifu huu unahifadhiwa kwenye browser ya kifaa hiki pekee.</p></div></div>
+        <div class="user-summary"><div class="user-avatar" id="profile-page-avatar">U</div><div><strong id="profile-page-name">Mtumiaji wa KTS</strong><p>Wasifu huu unaonyesha taarifa za akaunti iliyothibitishwa kupitia Supabase.</p></div></div>
         <div class="button-row"><a class="file-button" href="#user-settings">Hariri mipangilio</a><a class="text-link" href="#user-dashboard">Fungua dashibodi</a></div>
         <p class="editor-warning">Hakuna akaunti ya mtandaoni au usawazishaji wa cloud uliounganishwa kwa sasa.</p>
       </section>
@@ -142,7 +142,7 @@
           <label class="setting-toggle"><input id="setting-compact" type="checkbox"> Muonekano mfupi</label>
         </div>
         <div class="button-row"><button id="save-settings" type="button">Hifadhi settings</button><button id="reset-settings" class="secondary-button" type="button">Rejesha default</button><span id="settings-status" role="status" aria-live="polite">Settings huhifadhiwa kwenye browser yako.</span></div>
-        <p class="editor-warning">Hii ni profile ya ndani ya kifaa; bado hakuna usajili, login au akaunti ya mtandaoni.</p>
+        <p class="editor-warning">Jina la kuonyesha na mapendeleo haya bado huhifadhiwa kwenye kifaa hiki. Session ya kuingia inadhibitiwa na Supabase.</p>
       </section>
 
 
