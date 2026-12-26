@@ -314,3 +314,78 @@ body.menu-open:after{content:"";position:fixed;inset:0;background:#02060bc7;z-in
  .agent-workspace{margin-bottom:12px}
  .agent-heading{padding:15px 14px 12px}
 }
+
+
+/* Kaiser Developer Agent — ChatGPT-inspired home and page navigation */
+.menu-toggle{
+  display:grid!important;place-items:center;position:fixed;left:16px;top:16px;z-index:140;
+  width:42px;height:42px;border:1px solid #303640;border-radius:50%;
+  background:#20242b;color:#f4f6f8;font-size:21px;cursor:pointer;
+  box-shadow:0 4px 18px #0005
+}
+.sidebar{z-index:130;box-shadow:18px 0 55px #0005}
+.main-content{margin-left:0!important;max-width:none;min-height:100vh;padding:0!important}
+.page-topbar{display:none!important}
+.home-screen{
+  min-height:100svh;width:100%;padding:20px 22px 24px;
+  display:flex;flex-direction:column;align-items:center;position:relative;
+  background:#050505;color:#f5f5f5
+}
+.home-top{width:min(100%,1050px);display:flex;align-items:center;justify-content:center;min-height:56px;position:relative}
+.home-brand{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;letter-spacing:.01em}
+.home-brand-mark{width:29px;height:29px;border-radius:9px;background:#e9ecef;color:#111;display:grid;place-items:center;font-weight:900}
+.home-mode{position:absolute;right:0;color:#92969e;font-size:10px;border:1px solid #292929;border-radius:20px;padding:6px 10px}
+.home-center{width:min(100%,690px);margin:auto auto 26px;text-align:center;padding:28px 0 12px}
+.home-eyebrow{color:#7c8795;font-size:10px;letter-spacing:.18em;font-weight:800;margin:0 0 18px}
+.home-center h1{font-size:clamp(29px,5vw,43px);line-height:1.18;letter-spacing:-.04em;margin:0;font-weight:650}
+.home-center h1 span{color:#a9b7c9}
+.home-subtitle{font-size:15px;color:#9ca3ad;margin:16px 0 27px}
+.home-suggestion{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:14px;text-align:left;
+  background:#191919;border:1px solid #303030;border-radius:20px;padding:15px 17px}
+.suggestion-icon{font-size:23px;color:#a7c5ff}.home-suggestion strong,.home-suggestion small{display:block}
+.home-suggestion strong{font-size:13px}.home-suggestion small{font-size:11px;color:#9da3ad;margin-top:3px}
+.suggestion-arrow{margin-left:auto;color:#aeb9c8;font-size:18px}
+.home-conversation{width:min(100%,760px);max-height:36svh;overflow:auto;margin:0 auto 12px}
+.home-conversation:empty{display:none}
+.home-conversation .agent-message{background:#17191d;border:1px solid #292d33;border-radius:16px;padding:13px 16px;margin:8px 0}
+.home-conversation .agent-message p{margin:5px 0 0;color:#d4d7dc;font-size:13px}
+.home-conversation .agent-message strong{font-size:12px}
+.home-composer{width:min(100%,760px);margin:0 auto 0;background:#292929;border:1px solid #444;border-radius:28px;padding:10px 12px 9px 19px;box-shadow:0 8px 30px #0007}
+.home-composer textarea{display:block;width:100%;min-height:34px;max-height:130px;resize:vertical;border:0;outline:0;background:transparent;color:#fff;font:inherit;font-size:14px;padding:4px 2px}
+.home-composer textarea::placeholder{color:#a7a7a7}
+.home-composer-bottom{display:flex;align-items:center;justify-content:space-between;color:#aeb5bf;font-size:20px;padding-top:4px}
+.home-composer-bottom small{font-size:10px;margin-left:7px;color:#969da7}
+.home-composer-bottom button{width:34px;height:34px;border:0;border-radius:50%;background:#f1f2f4;color:#151515;font-size:22px;font-weight:700;cursor:pointer}
+.home-disclaimer{font-size:9px;color:#727984;text-align:center;margin:12px 0 0}
+.main-content.page-home>.home-screen{display:flex!important}
+.main-content.page-home>.page-topbar,.main-content.page-home>section:not(.home-screen),.main-content.page-home>.metrics,.main-content.page-home>.content-grid,.main-content.page-home>footer{display:none!important}
+.main-content.page-section>.home-screen{display:none!important}
+.main-content.page-section>.page-active{display:block!important;margin:74px auto 30px;width:min(calc(100% - 32px),1120px)}
+.main-content.page-section>.page-topbar.page-active{display:flex!important}
+.main-content.page-section>.metrics.page-active,.main-content.page-section>.content-grid.page-active{display:grid!important}
+.main-content.page-section>footer.page-active{display:block!important}
+.main-content.page-section>.agent-workspace.page-active{min-height:auto}
+.main-content.page-section>.agent-workspace.page-active .agent-layout{grid-template-columns:190px minmax(0,1fr)}
+body.menu-open:after{content:"";position:fixed;inset:0;background:#000b;z-index:120}
+.sidebar-new-chat{width:100%;cursor:pointer}
+@media(max-width:1100px){
+ .sidebar{width:min(300px,86vw);transform:translateX(-105%);padding-top:70px}
+ body.menu-open .sidebar{transform:translateX(0)}
+ body.sidebar-collapsed .sidebar{transform:translateX(-105%)}
+ .menu-toggle{left:16px;top:14px}
+ .main-content{margin:0!important}
+ .home-screen{padding:16px 16px 18px}
+ .home-top{justify-content:center;padding-left:45px;padding-right:0}
+ .home-mode{display:none}
+ .home-center{margin:auto auto 24px}
+ .home-composer{margin-bottom:4px}
+ .main-content.page-section>.page-active{margin:70px auto 22px}
+}
+@media(max-width:520px){
+ .home-center h1{font-size:30px}
+ .home-subtitle{font-size:13px}
+ .home-suggestion{padding:13px 14px}
+ .home-suggestion strong{font-size:12px}
+ .home-suggestion small{font-size:10px}
+ .home-composer{border-radius:25px}
+}
