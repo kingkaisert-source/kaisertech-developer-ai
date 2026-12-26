@@ -63,6 +63,34 @@
       setStatus("Ingia kwanza ili kufungua ukurasa huu.", "warning");
     }
   };
+  const showAuthPanel = (name) => {
+    document.querySelectorAll("[data-auth-tab]").forEach((button) => {
+      if (button.matches("button.auth-tab")) {
+        const active = button.dataset.authTab === name;
+        button.classList.toggle("is-active", active);
+        button.setAttribute("aria-selected", String(active));
+      }
+    });
+    if (signInForm) signInForm.hidden = name !== "signin";
+    if (signUpForm) signUpForm.hidden = name !== "signup";
+    if (recoveryForm && name !== "recovery" && !recoveryForm.hidden) recoveryForm.hidden = true;
+  };
+  document.querySelectorAll("[data-auth-tab]").forEach((button) => {
+    button.addEventListener("click", () => showAuthPanel(button.dataset.authTab));
+  });
+  document.querySelectorAll("[data-auth-open]").forEach((link) => {
+    link.addEventListener("click", () => showAuthPanel(link.dataset.authOpen));
+  });
+  document.querySelectorAll("[data-password-toggle]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const input = document.getElementById(button.dataset.passwordToggle);
+      if (!input) return;
+      const visible = input.type === "password";
+      input.type = visible ? "text" : "password";
+      button.textContent = visible ? "Ficha" : "Onyesha";
+      button.setAttribute("aria-label", visible ? "Ficha nenosiri" : "Onyesha nenosiri");
+    });
+  });
   const configured = Boolean(config.url && config.anonKey);
   if (!configured) {
     setStatus("Supabase bado haijaunganishwa. Weka Project URL na publishable/anon key kwenye web/supabase-config.js.", "warning");
@@ -117,7 +145,7 @@
     setStatus("Inatengeneza akaunti...", "info");
     const { data, error } = await client.auth.signUp({
       email, password,
-      options: { data: { display_name: name }, emailRedirectTo: location.origin + location.pathname }
+      options: { data: { display_name: name }, emailRedirectTo: location.origin + location.pathname + location.search + "#account-access" }
     });
     setBusy(signUpForm, false);
     if (error) { setStatus("Usajili umeshindikana: " + error.message, "error"); return; }
@@ -127,7 +155,7 @@
       setStatus("Akaunti imetengenezwa na umeingia.", "success");
       location.hash = "user-dashboard";
     } else {
-      setStatus("Akaunti imeanzishwa. Fungua barua pepe yako kuthibitisha kabla ya kuingia.", "success");
+      signUpForm.reset();\n      showAuthPanel("signin");\n      setStatus("Akaunti imeanzishwa. Fungua barua pepe yako kuthibitisha kabla ya kuingia.", "success");
     }
   });
   if (resetButton) resetButton.addEventListener("click", async () => {
@@ -161,7 +189,7 @@
     location.hash = "home";
   });
   client.auth.onAuthStateChange((event, session) => {
-    if (event === "PASSWORD_RECOVERY" && recoveryForm) { recoveryForm.hidden = false; setStatus("Weka nenosiri jipya kwa akaunti yako.", "info"); }
+    if (event === "PASSWORD_RECOVERY" && recoveryForm) { showAuthPanel("recovery"); recoveryForm.hidden = false; setStatus("Weka nenosiri jipya kwa akaunti yako.", "info"); }
     currentSession = session;
     updateIdentity(session);
     if (event === "SIGNED_OUT") {
