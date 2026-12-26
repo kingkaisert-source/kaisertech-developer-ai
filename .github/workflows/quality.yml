@@ -1,7 +1,7 @@
 name: Ukaguzi wa ubora wa KTS
 on:
   push:
-    branches: [main, feat/bounded-agent-core, feat/complete-page-navigation]
+    branches: [main, feat/bounded-agent-core, feat/complete-page-navigation, feat/supabase-auth-local-ai]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -25,6 +25,8 @@ jobs:
       - name: Kagua syntax ya JavaScript
         run: |
           node --check web/app.js
+          node --check web/auth.js
+          node --check web/local-ai.js
           node --check web/project-intelligence.js
           node --check web/repository-intelligence.js
           node --check web/bounded-agent.js
@@ -34,5 +36,7 @@ jobs:
         run: node scripts/test-bounded-agent.cjs
       - name: Jaribu urambazaji na kurasa zote
         run: node scripts/test-navigation.cjs
+      - name: Jaribu Auth na Local AI Runtime
+        run: node scripts/test-auth-local-ai.cjs
       - name: Kagua muundo wa mradi
         run: node scripts/validate.mjs
