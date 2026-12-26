@@ -295,3 +295,6 @@ body.menu-open:after{content:"";position:fixed;inset:0;background:#02060bc7;z-in
   .sidebar .nav-label{display:block}
 }
 @media(prefers-reduced-motion:reduce){.sidebar,.main-content{transition:none}}
+
+.sidebar-new-chat{width:100%;font:inherit;text-align:left;cursor:pointer}
+.sidebar-new-chat kbd{font-family:inherit}
