@@ -7,6 +7,7 @@
   const signUpForm = document.getElementById("auth-signup");
   const resetButton = document.getElementById("auth-reset");
   const signOutButton = document.getElementById("auth-signout");
+  const recoveryForm = document.getElementById("auth-recovery");
   const userLabel = document.getElementById("auth-user-label");
   const userEmail = document.getElementById("auth-user-email");
   const protectedRoutes = new Set([
@@ -85,6 +86,8 @@
   window.KTSAuth = {
     configured: true,
     isAuthenticated: () => Boolean(currentSession),
+    isReady: () => initialized,
+    canAccess: (route) => !protectedRoutes.has(route) || Boolean(currentSession),
     getUser: () => currentSession ? currentSession.user : null,
     client
   };
@@ -136,6 +139,18 @@
     });
     setStatus(error ? "Imeshindikana kutuma ombi: " + error.message : "Ikiwa akaunti ipo, utapokea barua pepe ya kubadilisha nenosiri.", error ? "error" : "success");
   });
+  if (recoveryForm) recoveryForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const password = document.getElementById("auth-recovery-password").value;
+    if (password.length < 8) { setStatus("Nenosiri liwe na angalau herufi 8.", "warning"); return; }
+    setBusy(recoveryForm, true);
+    const { error } = await client.auth.updateUser({ password });
+    setBusy(recoveryForm, false);
+    if (error) { setStatus("Imeshindikana kubadilisha nenosiri: " + error.message, "error"); return; }
+    recoveryForm.hidden = true;
+    recoveryForm.reset();
+    setStatus("Nenosiri limebadilishwa. Sasa unaweza kuendelea kutumia akaunti yako.", "success");
+  });
   if (signOutButton) signOutButton.addEventListener("click", async () => {
     signOutButton.disabled = true;
     const { error } = await client.auth.signOut();
@@ -146,6 +161,7 @@
     location.hash = "home";
   });
   client.auth.onAuthStateChange((event, session) => {
+    if (event === "PASSWORD_RECOVERY" && recoveryForm) { recoveryForm.hidden = false; setStatus("Weka nenosiri jipya kwa akaunti yako.", "info"); }
     currentSession = session;
     updateIdentity(session);
     if (event === "SIGNED_OUT") {
