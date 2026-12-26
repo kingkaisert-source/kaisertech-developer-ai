@@ -79,7 +79,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const [targetId, title] = pageMap[route];
     const target = document.getElementById(targetId);
     if (!mainContent || !target) return false;
-    const page = target.closest("section, .metrics, .content-grid, footer") || target;
+    // Each route target is its own page root. Do not select an ancestor section:
+    // nested panels (such as Local AI) must not capture unrelated routes.
+    const page = target;
     Array.from(mainContent.children).forEach((child) => child.classList.remove("page-active"));
     const isHome = route === "home";
     mainContent.classList.toggle("page-home", isHome);
