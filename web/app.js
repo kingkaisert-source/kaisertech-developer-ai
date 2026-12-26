@@ -486,7 +486,7 @@ document.addEventListener("DOMContentLoaded", () => {
       agentMessages.appendChild(bubble);
       agentMessages.scrollTop = agentMessages.scrollHeight;
     };
-    agentForm.addEventListener("submit", (event) => {
+    agentForm.addEventListener("submit", async (event) => {
       event.preventDefault();
       const request = agentPrompt.value.trim();
       if (!request) return;
@@ -497,12 +497,43 @@ document.addEventListener("DOMContentLoaded", () => {
       if (projectInput) projectInput.value = request;
       const projectName = document.getElementById("project-name");
       if (projectName && projectName.value === "Mradi wangu wa website") projectName.value = "Mradi mpya wa KTS";
-      const localAI = window.KTSLocalAI;
-      if (localAI && localAI.isReady()) {
-        addAgentMessage("assistant", "KTS Developer", "Ninafikiria...");
-        localAI.chat(request).then((answer) => addAgentMessage("assistant", "KTS Local AI", answer)).catch((error) => addAgentMessage("assistant", "KTS Local AI", "Hitilafu ya runtime: " + error.message));
-      } else {
-        addAgentMessage("assistant", "KTS Developer", "Runtime ya AI ya ndani bado haijapakiwa. Fungua sehemu ya Local AI Runtime, kagua uwezo wa kifaa na pakia modeli kwanza. Maelezo yako yamehifadhiwa kwenye Project Builder.");
+
+      const sendButton = document.getElementById("agent-send");
+      if (sendButton) sendButton.disabled = true;
+      addAgentMessage("assistant", "Kaiser Developer Agent", "Ninaandaa jibu...");
+      try {
+        const localAI = window.KTSLocalAI;
+        if (localAI && localAI.isReady()) {
+          const answer = await localAI.chat(request);
+          addAgentMessage("assistant", "KTS Local AI", answer);
+        } else {
+          const auth = window.KTSAuth;
+          if (!auth || !auth.configured || !auth.client) {
+            throw new Error("Huduma ya AI inahitaji akaunti ya KTS. Fungua sehemu ya Akaunti, kisha ingia.");
+          }
+          const sessionResult = await auth.client.auth.getSession();
+          const session = sessionResult && sessionResult.data && sessionResult.data.session;
+          if (!session || !session.access_token) {
+            throw new Error("Ingia kwenye akaunti yako ya KTS ili kutumia Gemini AI.");
+          }
+          const config = window.KTS_SUPABASE_CONFIG || {};
+          const response = await fetch("/api/chat", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Authorization": "Bearer " + session.access_token,
+              "apikey": config.anonKey || ""
+            },
+            body: JSON.stringify({ message: request })
+          });
+          const result = await response.json().catch(() => ({}));
+          if (!response.ok) throw new Error(result.error || "Ombi la AI halikufanikiwa.");
+          addAgentMessage("assistant", "KTS Gemini AI", result.answer);
+        }
+      } catch (error) {
+        addAgentMessage("assistant", "KTS Developer", error && error.message ? error.message : "Hitilafu isiyotarajiwa imetokea.");
+      } finally {
+        if (sendButton) sendButton.disabled = false;
       }
       // Keep the conversation on Home; the user can open Project Builder from the menu.
     });
