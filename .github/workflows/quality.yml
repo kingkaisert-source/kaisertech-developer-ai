@@ -1,7 +1,7 @@
 name: Ukaguzi wa ubora wa KTS
 on:
   push:
-    branches: [main, feat/bounded-agent-core]
+    branches: [main, feat/bounded-agent-core, feat/complete-page-navigation]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -11,8 +11,6 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - name: Sanidi muundo wa Git wa SHA-256
-        run: git config --global init.defaultObjectFormat sha256
       - name: Pakua repository
         uses: actions/checkout@v4
         with:
@@ -27,9 +25,12 @@ jobs:
           node --check web/project-intelligence.js
           node --check web/repository-intelligence.js
           node --check web/bounded-agent.js
+          node --check web/app.js
       - name: Jaribu Project Intelligence Engine
         run: node scripts/test-project-intelligence.cjs
       - name: Jaribu Bounded Agent Core
         run: node scripts/test-bounded-agent.cjs
+      - name: Jaribu urambazaji na kurasa zote
+        run: node scripts/test-navigation.cjs
       - name: Kagua muundo wa mradi
         run: node scripts/validate.mjs
