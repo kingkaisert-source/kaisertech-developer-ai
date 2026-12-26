@@ -52,7 +52,7 @@
     <button class="menu-toggle" type="button" aria-label="Fungua menyu" aria-controls="kts-navigation" aria-expanded="false"><span aria-hidden="true">☰</span></button>
     <main class="main-content" id="overview">
       <section class="home-screen" id="home">
-        <div class="home-top"><span class="home-brand"><span class="home-brand-mark">K</span>Kaiser Developer Agent</span><div class="home-account-actions"><span class="home-mode">KTS · Local-first</span><a href="#account-access" class="account-entry-link account-entry-login">Ingia</a><a href="#account-access" class="account-entry-link account-entry-register">Jisajili</a></div></div>
+        <div class="home-top"><span class="home-brand"><span class="home-brand-mark">K</span>Kaiser Developer Agent</span><div class="home-account-actions"><span class="home-mode">KTS · Local-first</span><a href="#account-access" class="account-entry-link account-entry-login">Ingia</a><a href="#account-access" class="account-entry-link account-entry-register" data-auth-open="signup">Jisajili</a></div></div>
         <div class="home-center" id="home-welcome">
           <p class="home-eyebrow">KAISERTECHSOLUTION</p>
           <h1>Karibu kwenye<br><span>Kaiser Developer Agent</span></h1>
@@ -245,27 +245,54 @@
         </div>
         <p class="editor-warning">Tahadhari: kichunguzi hutoa dalili tu; hakithibitishi kuwa siri ni halisi au kuwa mradi hauna udhaifu. Usichague folder lenye mafaili binafsi usiyotaka kuchambuliwa.</p>
       </section>
-      <section class="card account-access" id="account-access">
-        <p class="eyebrow">AKAUNTI SALAMA · SUPABASE AUTH</p><h2>Akaunti ya KaiserTechSolution</h2>
-        <p class="subtext">Tumia barua pepe na nenosiri. Uthibitishaji unafanywa na Supabase; nenosiri halihifadhiwi na KTS.</p>
+      <section class="card account-access auth-page" id="account-access">
+        <div class="auth-brand-row">
+          <div class="auth-brand-mark" aria-hidden="true">K</div>
+          <div><p class="eyebrow">KAISERTECHSOLUTION</p><h2>Akaunti yako ya KTS</h2></div>
+        </div>
+        <p class="auth-intro">Ingia ili kuendelea na miradi yako, au jisajili bure kuanza kutumia Kaiser Developer Agent.</p>
         <div class="auth-status" id="account-status" role="status" aria-live="polite">Inakagua usanidi wa Supabase...</div>
-        <div class="auth-grid">
-          <form id="auth-signin" class="auth-form"><h3>Ingia</h3>
-            <label>Barua pepe<input id="auth-email" type="email" autocomplete="email" required placeholder="jina@example.com"></label>
-            <label>Nenosiri<input id="auth-password" type="password" autocomplete="current-password" minlength="8" required placeholder="Angalau herufi 8"></label>
-            <button type="submit">Ingia kwenye akaunti</button>
-            <button type="button" class="secondary-button" id="auth-reset">Sahau nenosiri?</button>
+        <div class="auth-card">
+          <div class="auth-tabs" role="tablist" aria-label="Chagua aina ya akaunti">
+            <button type="button" class="auth-tab is-active" id="auth-tab-signin" role="tab" aria-selected="true" aria-controls="auth-signin" data-auth-tab="signin">Ingia</button>
+            <button type="button" class="auth-tab" id="auth-tab-signup" role="tab" aria-selected="false" aria-controls="auth-signup" data-auth-tab="signup">Jisajili</button>
+          </div>
+          <form id="auth-signin" class="auth-form auth-panel" role="tabpanel" aria-labelledby="auth-tab-signin">
+            <div><h3>Karibu tena</h3><p class="auth-form-hint">Tumia barua pepe na nenosiri lako kuingia.</p></div>
+            <label for="auth-email">Barua pepe</label>
+            <input id="auth-email" name="email" type="email" autocomplete="email" required placeholder="mfano@email.com">
+            <div class="auth-label-row"><label for="auth-password">Nenosiri</label><button type="button" class="auth-text-button" data-auth-tab="signup">Tengeneza akaunti</button></div>
+            <div class="auth-password-wrap"><input id="auth-password" name="password" type="password" autocomplete="current-password" minlength="8" required placeholder="Ingiza nenosiri"><button type="button" class="password-visibility" data-password-toggle="auth-password" aria-label="Onyesha nenosiri">Onyesha</button></div>
+            <button class="auth-submit" type="submit"><span>Ingia kwenye akaunti</span><span aria-hidden="true">→</span></button>
+            <button type="button" class="auth-forgot" id="auth-reset">Umesahau nenosiri?</button>
           </form>
-          <form id="auth-signup" class="auth-form"><h3>Tengeneza akaunti</h3>
-            <label>Jina lako<input id="auth-name" type="text" autocomplete="name" maxlength="60" required placeholder="Jina la kuonyesha"></label>
-            <label>Barua pepe<input id="auth-new-email" type="email" autocomplete="email" required placeholder="jina@example.com"></label>
-            <label>Nenosiri jipya<input id="auth-new-password" type="password" autocomplete="new-password" minlength="8" required placeholder="Angalau herufi 8"></label>
-            <button type="submit">Jisajili</button>
+          <form id="auth-signup" class="auth-form auth-panel" role="tabpanel" aria-labelledby="auth-tab-signup" hidden>
+            <div><h3>Fungua akaunti mpya</h3><p class="auth-form-hint">Ni bure kujiunga na KaiserTechSolution.</p></div>
+            <label for="auth-name">Jina la kuonyesha</label>
+            <input id="auth-name" name="name" type="text" autocomplete="name" maxlength="60" required placeholder="Jina lako">
+            <label for="auth-new-email">Barua pepe</label>
+            <input id="auth-new-email" name="email" type="email" autocomplete="email" required placeholder="mfano@email.com">
+            <label for="auth-new-password">Nenosiri</label>
+            <div class="auth-password-wrap"><input id="auth-new-password" name="new-password" type="password" autocomplete="new-password" minlength="8" required placeholder="Angalau herufi 8"><button type="button" class="password-visibility" data-password-toggle="auth-new-password" aria-label="Onyesha nenosiri">Onyesha</button></div>
+            <label for="auth-confirm-password">Thibitisha nenosiri</label>
+            <div class="auth-password-wrap"><input id="auth-confirm-password" name="confirm-password" type="password" autocomplete="new-password" minlength="8" required placeholder="Rudia nenosiri"><button type="button" class="password-visibility" data-password-toggle="auth-confirm-password" aria-label="Onyesha nenosiri">Onyesha</button></div>
+            <button class="auth-submit" type="submit"><span>Tengeneza akaunti</span><span aria-hidden="true">→</span></button>
+            <p class="auth-terms">Kwa kujisajili, unakubali kutumia huduma kwa uwajibikaji. Tutatuma kiungo cha uthibitisho kwenye barua pepe yako.</p>
+            <button type="button" class="auth-forgot" data-auth-tab="signin">Tayari una akaunti? Ingia</button>
+          </form>
+          <form id="auth-recovery" class="auth-form auth-panel" role="tabpanel" hidden>
+            <div><h3>Weka nenosiri jipya</h3><p class="auth-form-hint">Chagua nenosiri jipya lenye angalau herufi 8.</p></div>
+            <label for="auth-recovery-password">Nenosiri jipya</label>
+            <div class="auth-password-wrap"><input id="auth-recovery-password" type="password" autocomplete="new-password" minlength="8" required><button type="button" class="password-visibility" data-password-toggle="auth-recovery-password" aria-label="Onyesha nenosiri">Onyesha</button></div>
+            <button class="auth-submit" type="submit"><span>Hifadhi nenosiri jipya</span><span aria-hidden="true">→</span></button>
           </form>
         </div>
-        <form id="auth-recovery" class="auth-form" hidden><h3>Weka nenosiri jipya</h3><label>Nenosiri jipya<input id="auth-recovery-password" type="password" autocomplete="new-password" minlength="8" required></label><button type="submit">Hifadhi nenosiri jipya</button></form>
-        <div class="auth-session"><div><strong id="auth-user-label">Hujaingia</strong><small id="auth-user-email">Hakuna session inayotumika.</small></div><button type="button" class="secondary-button" id="auth-signout" disabled>Toka</button></div>
-        <p class="editor-warning">Usalama: weka tu Supabase Project URL na publishable/anon key kwenye faili la usanidi wa umma. Kamwe usiweke service_role key hapa.</p>
+        <div class="auth-session">
+          <div class="auth-session-avatar" aria-hidden="true">✓</div>
+          <div class="auth-session-copy"><strong id="auth-user-label">Hujaingia</strong><small id="auth-user-email">Hakuna session inayotumika.</small></div>
+          <button type="button" class="secondary-button" id="auth-signout" disabled>Toka</button>
+        </div>
+        <p class="auth-security-note"><span aria-hidden="true">🔒</span> Uthibitishaji unalindwa na Supabase. KTS haihifadhi nenosiri lako.</p>
       </section>
       <footer>KAISERTECHSOLUTION · <span id="year"></span> · Kiolesura cha majaribio; injini ya AI bado haijaunganishwa.</footer>
     </main>
