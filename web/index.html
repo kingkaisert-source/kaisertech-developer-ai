@@ -79,7 +79,7 @@
 <section class="local-ai-panel card" id="local-ai-panel">
           <div class="section-heading"><div><p class="eyebrow">AI YA NDANI · WEBGPU</p><h3>Local AI Runtime</h3></div><span class="tag planned" id="local-ai-badge">Haijapimwa</span></div>
           <p class="subtext">Modeli inapakuliwa mara ya kwanza na kuendeshwa ndani ya kivinjari. Mazungumzo hayaendi kwa API ya AI ya cloud. WebGPU na hifadhi ya kutosha vinahitajika.</p>
-          <div class="local-ai-controls"><button type="button" id="local-ai-check" class="secondary-button">Kagua uwezo wa kifaa</button><button type="button" id="local-ai-load">Pakia modeli ya ndani (~945 MB)</button><button type="button" id="local-ai-stop" class="secondary-button" disabled>Simamisha modeli</button></div>
+          <div class="local-ai-controls"><button type="button" id="local-ai-check" class="secondary-button">Kagua uwezo wa kifaa</button><button type="button" id="local-ai-load">Pakia modeli ya ndani (~1 GB)</button><button type="button" id="local-ai-stop" class="secondary-button" disabled>Simamisha modeli</button></div>
           <div class="local-ai-progress" id="local-ai-status" role="status" aria-live="polite">Modeli: Qwen2.5-Coder 0.5B · Q4 · inasubiri ukaguzi wa kifaa.</div>
           <div class="local-ai-meter"><span id="local-ai-progress-bar"></span></div>
           <p class="editor-warning">Tahadhari: matumizi ya RAM, GPU, betri na joto yanaweza kuwa makubwa. Kifaa kisipounga mkono WebGPU, runtime itakataa kupakia modeli badala ya kutumia cloud.</p>
@@ -263,6 +263,7 @@
             <button type="submit">Jisajili</button>
           </form>
         </div>
+        <form id="auth-recovery" class="auth-form" hidden><h3>Weka nenosiri jipya</h3><label>Nenosiri jipya<input id="auth-recovery-password" type="password" autocomplete="new-password" minlength="8" required></label><button type="submit">Hifadhi nenosiri jipya</button></form>
         <div class="auth-session"><div><strong id="auth-user-label">Hujaingia</strong><small id="auth-user-email">Hakuna session inayotumika.</small></div><button type="button" class="secondary-button" id="auth-signout" disabled>Toka</button></div>
         <p class="editor-warning">Usalama: weka tu Supabase Project URL na publishable/anon key kwenye faili la usanidi wa umma. Kamwe usiweke service_role key hapa.</p>
       </section>
