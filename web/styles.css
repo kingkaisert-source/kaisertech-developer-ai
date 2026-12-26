@@ -427,3 +427,6 @@ body.menu-open:after{pointer-events:auto}
 .local-ai-meter{height:7px;border-radius:9px;overflow:hidden;background:#222c38}
 .local-ai-meter span{display:block;width:0;height:100%;background:#79dfc1;transition:width .2s}
 @media(max-width:680px){.auth-grid{grid-template-columns:1fr}.auth-session{align-items:flex-start}.local-ai-controls>*{flex:1 1 100%}}
+
+/* Entry points za akaunti zionekane moja kwa moja kwenye ukurasa wa mwanzo. */
+.home-account-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.account-entry-link{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:7px 14px;border:1px solid var(--line);border-radius:9px;color:var(--text);text-decoration:none;font-weight:700;font-size:12px}.account-entry-login{background:var(--panel2)}.account-entry-register{background:var(--accent);border-color:var(--accent);color:#07151a}.account-entry-link:hover{filter:brightness(1.08)}@media(max-width:560px){.home-top{align-items:flex-start;gap:12px}.home-account-actions{justify-content:flex-end}.home-mode{display:none}.account-entry-link{min-height:34px;padding:6px 11px}}
