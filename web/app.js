@@ -416,6 +416,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const greeting = document.getElementById("user-greeting");
     const summaryName = document.getElementById("user-summary-name");
     const avatar = document.getElementById("user-avatar");
+    const profileName = document.getElementById("profile-page-name");
+    const profileAvatar = document.getElementById("profile-page-avatar");
+    if (profileName) profileName.textContent = name || "Mtumiaji wa KTS";
+    if (profileAvatar) profileAvatar.textContent = (name || "U").charAt(0).toUpperCase();
     if (greeting) greeting.textContent = name ? "Karibu, " + name : "Karibu";
     if (summaryName) summaryName.textContent = name || "Mtumiaji wa KTS";
     if (avatar) avatar.textContent = (name || "U").charAt(0).toUpperCase();
@@ -467,7 +471,7 @@ document.addEventListener("DOMContentLoaded", () => {
         agentPrompt.focus();
       }
       agentMessages.scrollTop = 0;
-      if (typeof showPage === "function") showPage("home");
+      if (typeof navigateTo === "function") navigateTo("home");
       if (isMobileMenu()) closeMobileMenu();
     });
   }
