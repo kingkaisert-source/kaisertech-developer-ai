@@ -1,7 +1,7 @@
 name: Ukaguzi wa ubora wa KTS
 on:
   push:
-    branches: [main]
+    branches: [main, feat/bounded-agent-core]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -16,8 +16,7 @@ jobs:
       - name: Pakua repository
         uses: actions/checkout@v4
         with:
-          # Tumia ref ya branch kwa push; kwa PR tumia SHA halisi ya head.
-          ref: ${{ github.event.pull_request.head.sha || github.ref }}
+          ref: ${{ github.event.pull_request.head.ref || github.ref }}
       - name: Weka Node.js
         uses: actions/setup-node@v4
         with:
@@ -27,7 +26,10 @@ jobs:
           node --check web/app.js
           node --check web/project-intelligence.js
           node --check web/repository-intelligence.js
+          node --check web/bounded-agent.js
       - name: Jaribu Project Intelligence Engine
         run: node scripts/test-project-intelligence.cjs
+      - name: Jaribu Bounded Agent Core
+        run: node scripts/test-bounded-agent.cjs
       - name: Kagua muundo wa mradi
         run: node scripts/validate.mjs

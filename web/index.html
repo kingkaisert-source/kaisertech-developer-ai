@@ -13,26 +13,34 @@
 </head>
 <body>
   <div class="app-shell">
-    <aside class="sidebar">
-      <a class="brand" href="#" aria-label="Mwanzo wa KaiserTech Developer AI">
-        <span class="brand-mark">K</span><span>KaiserTech<span class="muted">Developer AI</span></span>
-      </a>
-      <button class="menu-toggle" type="button" aria-label="Fungua menyu" aria-controls="kts-navigation" aria-expanded="false"><span aria-hidden="true">☰</span><span class="menu-toggle-label">Menyu</span></button>
-      <p class="nav-label">ENEO LA KAZI</p>
-      <nav id="kts-navigation" aria-label="Menyu kuu">
-        <a class="nav-item active" href="#home">Home</a>
-        <a class="nav-item" href="#agent-workspace">AI Developer</a>
-        <a class="nav-item" href="#user-dashboard">Dashboard</a>
-        <a class="nav-item" href="#profile">Profile</a>
-        <a class="nav-item" href="#user-settings">Settings</a>
-        <a class="nav-item" href="#examples">Mifano ya kazi</a>
-        <a class="nav-item" href="#about">Kuhusu KTS</a>
-        <a class="nav-item account-action" href="#account-access">Ingia</a>
-        <a class="nav-item account-action" href="#account-access">Toka</a>
-      </nav>
-      <div class="sidebar-note">
-        <span class="status-dot"></span> Mfumo wa AI ya ndani
-        <p>Bidhaa inalenga kufanya kazi bila kutegemea API za AI za kulipia.</p>
+    <aside class="sidebar" id="kts-sidebar" aria-label="Paneli ya urambazaji">
+      <div class="sidebar-top">
+        <a class="brand" href="#home" aria-label="Mwanzo wa KaiserTech Developer AI">
+          <span class="brand-mark">K</span><span>KaiserTech<span class="muted">Developer AI</span></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-label="Fungua menyu" aria-controls="kts-navigation" aria-expanded="false"><span aria-hidden="true">☰</span></button>
+      </div>
+      <button class="sidebar-new-chat" id="new-chat" type="button"><span aria-hidden="true">＋</span><span>Mazungumzo mapya</span><kbd>↵</kbd></button>
+      <a class="sidebar-search" href="#agent-workspace"><span aria-hidden="true">⌕</span><span>Fungua AI Developer</span></a>
+      <div class="sidebar-scroll">
+        <p class="nav-label">WORKSPACE</p>
+        <nav id="kts-navigation" aria-label="Menyu kuu">
+          <a class="nav-item active" href="#home"><span class="nav-icon" aria-hidden="true">⌂</span><span>Mwanzo</span></a>
+          <a class="nav-item" href="#agent-workspace"><span class="nav-icon" aria-hidden="true">✳</span><span>AI Developer</span></a>
+          <a class="nav-item" href="#project-builder"><span class="nav-icon" aria-hidden="true">▦</span><span>Project Builder</span></a>
+          <a class="nav-item" href="#repository-scanner"><span class="nav-icon" aria-hidden="true">⌘</span><span>Repository Scanner</span></a>
+          <a class="nav-item" href="#website-studio"><span class="nav-icon" aria-hidden="true">▧</span><span>Website Studio</span></a>
+          <p class="nav-label nav-label-spaced">AKAUNTI</p>
+          <a class="nav-item" href="#user-dashboard"><span class="nav-icon" aria-hidden="true">◉</span><span>Dashibodi</span></a>
+          <a class="nav-item" href="#profile"><span class="nav-icon" aria-hidden="true">♙</span><span>Wasifu</span></a>
+          <a class="nav-item" href="#user-settings"><span class="nav-icon" aria-hidden="true">⚙</span><span>Mipangilio</span></a>
+          <a class="nav-item" href="#examples"><span class="nav-icon" aria-hidden="true">◇</span><span>Mifano ya kazi</span></a>
+          <a class="nav-item" href="#about"><span class="nav-icon" aria-hidden="true">ⓘ</span><span>Kuhusu KTS</span></a>
+        </nav>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="sidebar-runtime"><span class="status-dot"></span><span><strong>Local-first</strong><small>Hakuna API ya AI ya kulipia</small></span></div>
+        <a class="sidebar-profile" href="#user-settings"><span class="profile-avatar" id="sidebar-avatar">U</span><span class="profile-copy"><strong id="sidebar-profile-name">Mtumiaji wa KTS</strong><small>Wasifu wa kifaa hiki</small></span><span class="profile-more" aria-hidden="true">•••</span></a>
       </div>
     </aside>
 

@@ -218,3 +218,83 @@ body.menu-open .sidebar{transform:translateX(0)}
 
 /* Keep profile and settings visible as in-page Home sections */
 .user-dashboard,.user-settings{display:block!important}
+
+
+/* KTS ChatGPT-inspired navigation drawer */
+.sidebar{
+  position:fixed;inset:0 auto 0 0;width:270px;height:100dvh;padding:16px 12px 12px;
+  display:flex;flex-direction:column;gap:12px;overflow:hidden;background:#10151d;
+  border-right:1px solid #2a3039;z-index:100;transform:translateX(0);
+  transition:transform .22s ease;box-shadow:12px 0 36px #0003
+}
+.sidebar-top{display:flex;align-items:center;justify-content:space-between;min-height:42px;padding:0 4px}
+.sidebar .brand{padding:0;gap:10px;font-size:14px}
+.sidebar .brand-mark{width:34px;height:34px;border-radius:10px}
+.menu-toggle{
+  display:inline-flex!important;position:fixed;left:222px;top:17px;z-index:125;
+  width:36px;height:36px;padding:0;align-items:center;justify-content:center;
+  border:1px solid #343b46;border-radius:9px;background:#1b2028;color:#eef1f5;
+  font-size:0;box-shadow:0 2px 10px #0002
+}
+.menu-toggle span[aria-hidden="true"]{font-size:21px;line-height:1}
+.sidebar-new-chat,.sidebar-search{
+  min-height:40px;display:flex;align-items:center;gap:11px;padding:9px 11px;
+  border:1px solid #343b46;border-radius:9px;color:#e8edf4;text-decoration:none;
+  font-size:12px;font-weight:650;background:#1b222c
+}
+.sidebar-new-chat:hover,.sidebar-search:hover{background:#252e3a;border-color:#465263}
+.sidebar-new-chat>span:first-child{font-size:20px;line-height:1;color:#8debd2}
+.sidebar-new-chat kbd{margin-left:auto;color:#8994a3;font-size:10px;background:#111720;border:1px solid #303946;border-radius:5px;padding:2px 5px}
+.sidebar-search{background:transparent;border-color:transparent;color:#aeb8c6;font-weight:500}
+.sidebar-search>span:first-child{font-size:20px;line-height:1}
+.sidebar-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.sidebar .nav-label{display:block;margin:14px 10px 8px;font-size:9px;letter-spacing:.13em;color:#7f8a99}
+.sidebar .nav-label-spaced{margin-top:23px}
+.sidebar nav{display:grid;gap:3px;overflow:visible}
+.sidebar .nav-item{
+  display:flex;align-items:center;gap:12px;width:100%;padding:10px 11px;
+  border:1px solid transparent;border-radius:8px;color:#b8c1cd;
+  text-decoration:none;font-size:12px;white-space:normal
+}
+.sidebar .nav-item:hover{background:#1d2530;color:#f2f5f8}
+.sidebar .nav-item.active{background:#242d39;color:#fff;border-color:#303b49;box-shadow:none}
+.nav-icon{width:17px;text-align:center;color:#9aa8b8;font-size:16px;line-height:1}
+.sidebar-bottom{padding-top:10px;border-top:1px solid #2a3039}
+.sidebar-runtime{display:flex;align-items:center;gap:10px;padding:9px 10px;color:#b9c3ce}
+.sidebar-runtime .status-dot{flex:0 0 7px;margin:0;background:#6bd5a6;box-shadow:0 0 10px #6bd5a655}
+.sidebar-runtime strong,.sidebar-runtime small{display:block}
+.sidebar-runtime strong{font-size:11px;font-weight:650}
+.sidebar-runtime small{font-size:9px;color:#84909e;margin-top:2px}
+.sidebar-profile{display:flex;align-items:center;gap:10px;padding:10px;border-radius:9px;color:#e8edf4;text-decoration:none}
+.sidebar-profile:hover{background:#202833}
+.profile-avatar{width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:#315c57;color:#d8fff3;font-weight:800;font-size:12px}
+.profile-copy{min-width:0;flex:1}
+.profile-copy strong,.profile-copy small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.profile-copy strong{font-size:11px}.profile-copy small{font-size:9px;color:#8e9aa8;margin-top:2px}
+.profile-more{font-size:12px;letter-spacing:2px;color:#8e9aa8}
+.main-content{margin-left:270px;max-width:none;padding:26px clamp(18px,4vw,58px) 28px;transition:margin-left .22s ease}
+body.sidebar-collapsed .sidebar{transform:translateX(-105%)}
+body.sidebar-collapsed .main-content{margin-left:0}
+body.sidebar-collapsed .menu-toggle{left:14px}
+body.menu-open:after{content:"";position:fixed;inset:0;background:#02060bc7;z-index:90}
+:root[data-theme="light"] .sidebar{background:#fff;border-color:#dfe4ea}
+:root[data-theme="light"] .sidebar-new-chat{background:#f2f5f7;border-color:#dce2e8;color:#202b39}
+:root[data-theme="light"] .sidebar-search{color:#566273}
+:root[data-theme="light"] .sidebar .nav-item{color:#4d5969}
+:root[data-theme="light"] .sidebar .nav-item.active,:root[data-theme="light"] .sidebar .nav-item:hover{background:#edf1f4;color:#172033}
+:root[data-theme="light"] .sidebar-bottom{border-color:#e0e5eb}
+:root[data-theme="light"] .sidebar-profile{color:#172033}
+:root[data-theme="light"] .menu-toggle{background:#fff;color:#172033;border-color:#d5dbe2}
+@media(max-width:1100px){
+  .sidebar{width:min(300px,86vw);padding:16px 12px 12px;transform:translateX(-105%)}
+  body.menu-open .sidebar{transform:translateX(0)}
+  body.sidebar-collapsed .sidebar{transform:translateX(-105%)}
+  .menu-toggle{left:auto;right:14px;top:13px}
+  body.sidebar-collapsed .menu-toggle{left:auto}
+  .main-content,body.sidebar-collapsed .main-content{margin-left:0;padding:66px 14px 24px}
+  .sidebar .nav-label{display:block}
+}
+@media(prefers-reduced-motion:reduce){.sidebar,.main-content{transition:none}}
+
+.sidebar-new-chat{width:100%;font:inherit;text-align:left;cursor:pointer}
+.sidebar-new-chat kbd{font-family:inherit}
