@@ -140,6 +140,8 @@
     const name = document.getElementById("auth-name").value.trim();
     const email = document.getElementById("auth-new-email").value.trim();
     const password = document.getElementById("auth-new-password").value;
+    const confirmPassword = document.getElementById("auth-confirm-password").value;
+    if (password !== confirmPassword) { setStatus("Nenosiri uliloandika halifanani. Hakikisha sehemu zote mbili zinafanana.", "warning"); document.getElementById("auth-confirm-password").focus(); return; }
     if (password.length < 8) { setStatus("Nenosiri liwe na angalau herufi 8.", "warning"); return; }
     setBusy(signUpForm, true);
     setStatus("Inatengeneza akaunti...", "info");
@@ -155,7 +157,9 @@
       setStatus("Akaunti imetengenezwa na umeingia.", "success");
       location.hash = "user-dashboard";
     } else {
-      signUpForm.reset();\n      showAuthPanel("signin");\n      setStatus("Akaunti imeanzishwa. Fungua barua pepe yako kuthibitisha kabla ya kuingia.", "success");
+      signUpForm.reset();
+      showAuthPanel("signin");
+      setStatus("Akaunti imeanzishwa. Fungua barua pepe yako kuthibitisha kabla ya kuingia.", "success");
     }
   });
   if (resetButton) resetButton.addEventListener("click", async () => {
