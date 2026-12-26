@@ -14,10 +14,13 @@ for (const api of ["signInWithPassword","signUp","resetPasswordForEmail","signOu
 for (const forbidden of ["service_role","serviceRole","SUPABASE_SERVICE_KEY"]) {
   if (config.includes(forbidden) || auth.includes(forbidden)) throw new Error("Secret server key haipaswi kuwepo kwenye browser source.");
 }
-if (!auth.includes("protectedRoutes") || !auth.includes("sessionStorage")) throw new Error("Route guard haijajengwa.");
+if (!auth.includes("protectedRoutes") || !auth.includes("sessionStorage") || !auth.includes("PASSWORD_RECOVERY") || !auth.includes("updateUser")) throw new Error("Route guard/password recovery haijajengwa.");
+const app = fs.readFileSync("web/app.js","utf8");
+if (!app.includes("auth.canAccess(route)") || !app.includes("kts-auth-return-route")) throw new Error("Router haijaunganishwa na ulinzi wa Supabase.");
 for (const marker of ["navigator.gpu","CreateMLCEngine","Qwen2.5-Coder-0.5B-Instruct-q4f32_1-MLC","chat.completions.create"]) {
   if (!ai.includes(marker)) throw new Error("Local AI capability haipo: " + marker);
 }
 if (!ai.includes("Hakuna cloud AI") && !ai.includes("cloud")) throw new Error("Lazima ielezwe kuwa inference ni local-only.");
+if (!html.includes("auth-recovery") || !html.includes("local-ai-progress-bar")) throw new Error("Recovery form au progress UI haipo.");
 if (!quality.includes("test-auth-local-ai.cjs")) throw new Error("Auth/AI tests hazijaunganishwa kwenye CI.");
 console.log("Auth/Local AI static tests passed: Supabase flows, route guard, no service key, WebGPU runtime.");
