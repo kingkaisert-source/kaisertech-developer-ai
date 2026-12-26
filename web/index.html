@@ -16,17 +16,16 @@
     <aside class="sidebar" id="kts-sidebar" aria-label="Paneli ya urambazaji">
       <div class="sidebar-top">
         <a class="brand" href="#home" aria-label="Mwanzo wa KaiserTech Developer AI">
-          <span class="brand-mark">K</span><span>KaiserTech<span class="muted">Developer AI</span></span>
+          <span class="brand-mark">K</span><span>Kaiser<span class="muted">Developer Agent</span></span>
         </a>
-        <button class="menu-toggle" type="button" aria-label="Fungua menyu" aria-controls="kts-navigation" aria-expanded="false"><span aria-hidden="true">☰</span></button>
       </div>
       <button class="sidebar-new-chat" id="new-chat" type="button"><span aria-hidden="true">＋</span><span>Mazungumzo mapya</span><kbd>↵</kbd></button>
       <a class="sidebar-search" href="#agent-workspace"><span aria-hidden="true">⌕</span><span>Fungua AI Developer</span></a>
       <div class="sidebar-scroll">
-        <p class="nav-label">WORKSPACE</p>
+        <p class="nav-label">PAGES / WORKSPACE</p>
         <nav id="kts-navigation" aria-label="Menyu kuu">
-          <a class="nav-item active" href="#home"><span class="nav-icon" aria-hidden="true">⌂</span><span>Mwanzo</span></a>
-          <a class="nav-item" href="#agent-workspace"><span class="nav-icon" aria-hidden="true">✳</span><span>AI Developer</span></a>
+          <a class="nav-item active" href="#home"><span class="nav-icon" aria-hidden="true">⌂</span><span>Home</span></a>
+          <a class="nav-item" href="#agent-workspace"><span class="nav-icon" aria-hidden="true">✳</span><span>Kaiser Developer Agent</span></a>
           <a class="nav-item" href="#project-builder"><span class="nav-icon" aria-hidden="true">▦</span><span>Project Builder</span></a>
           <a class="nav-item" href="#repository-scanner"><span class="nav-icon" aria-hidden="true">⌘</span><span>Repository Scanner</span></a>
           <a class="nav-item" href="#website-studio"><span class="nav-icon" aria-hidden="true">▧</span><span>Website Studio</span></a>
@@ -44,26 +43,48 @@
       </div>
     </aside>
 
+    <button class="menu-toggle" type="button" aria-label="Fungua menyu" aria-controls="kts-navigation" aria-expanded="false"><span aria-hidden="true">☰</span></button>
     <main class="main-content" id="overview">
-      <header class="topbar" id="home">
-        <div><p class="eyebrow">KAISERTECHSOLUTION</p><h1>Home</h1></div>
-        <span class="pill">Website kwa kila Mtanzania</span>
-      </header>
-
-      <section class="welcome card home-hero">
-        <div class="hero-copy">
-          <p class="eyebrow">KARIBU KWENYE KAISERTECH DEVELOPER AI</p>
-          <h2>Wazo lako. <span class="accent">Website yako.</span><br>Teknolojia kwa kila mtu.</h2>
-          <p class="subtext">Jenga, panga na boresha uwepo wako wa kidijitali kwa zana nyepesi zilizoundwa kwa mahitaji ya Tanzania.</p>
-          <div class="hero-actions"><a class="hero-cta" href="#agent-workspace">Anza kujenga</a><a class="hero-secondary" href="#examples">Tazama mifano</a></div>
+      <section class="home-screen" id="home">
+        <div class="home-top"><span class="home-brand"><span class="home-brand-mark">K</span>Kaiser Developer Agent</span><span class="home-mode">KTS · Local-first</span></div>
+        <div class="home-center" id="home-welcome">
+          <p class="home-eyebrow">KAISERTECHSOLUTION</p>
+          <h1>Karibu kwenye<br><span>Kaiser Developer Agent</span></h1>
+          <p class="home-subtitle">Tunaanza na wazo lako. Unataka kujenga nini leo?</p>
+          <div class="home-suggestion"><span class="suggestion-icon">✦</span><div><strong>Geuza wazo lako kuwa mradi</strong><small>Eleza website, app au mfumo unaotaka kujenga.</small></div><span class="suggestion-arrow">↗</span></div>
         </div>
-        <div class="kts-glow-mark" aria-label="Nembo ya KTS Glow"><span>KTS</span><small>GLOW</small></div>
+        <div class="home-conversation" id="agent-messages" aria-live="polite">
+          <div class="agent-message assistant"><strong>Kaiser Developer Agent</strong><p>Karibu! Eleza unachotaka kujenga. Nitakusaidia kupanga hatua na kukuelekeza kwenye zana husika. AI ya ndani bado haijaunganishwa.</p></div>
+        </div>
+        <form class="home-composer" id="agent-form">
+          <label class="sr-only" for="agent-prompt">Andika maelekezo kwa Kaiser Developer Agent</label>
+          <textarea id="agent-prompt" rows="1" placeholder="Uliza Kaiser Developer Agent..." required></textarea>
+          <div class="home-composer-bottom"><span>＋ <small>Enter kutuma · Shift+Enter mstari mpya</small></span><button id="agent-send" type="submit" aria-label="Tuma maelekezo">↑</button></div>
+        </form>
+        <p class="home-disclaimer">Kaiser Developer Agent · Hali ya sasa: zana za uchambuzi na kupanga kazi. Local AI runtime bado haijaunganishwa.</p>
       </section>
+      <header class="topbar page-topbar" id="page-topbar"><div><p class="eyebrow">KAISERTECHSOLUTION · KTS</p><h1 id="page-title">Kaiser Developer Agent</h1></div><span class="pill">Local-first · Kiswahili</span></header>
 
-      <section class="card home-intro">
-        <p class="eyebrow">KTS GLOW IDENTITY</p>
-        <h2>Muonekano wa kisasa. Rahisi kutumia. Umejengwa kwa Tanzania.</h2>
-        <p class="subtext">KaiserTechSolution inalenga kuwasaidia watu binafsi, wabunifu na biashara kupata suluhisho za kidijitali bila ugumu usio wa lazima.</p>
+<section class="agent-workspace card" id="agent-workspace">
+        <div class="agent-heading">
+          <div><p class="eyebrow">KAISERTECH DEVELOPER AGENT</p><h2>AI Developer Workspace</h2><p class="subtext">Andika kazi unayotaka agent ikusaidie kuipanga na kuijenga.</p></div>
+          <span class="runtime-state"><i></i> Runtime haijaunganishwa</span>
+        </div>
+        <div class="agent-layout">
+          <aside class="agent-projects">
+            <span class="mini-label">WORKSPACE</span>
+            <button class="project-chip active" type="button">＋ Mradi mpya</button>
+            <div class="project-hint">Miradi yako itaonekana hapa baada ya kuifungua.</div>
+            <span class="mini-label">ZANA</span>
+            <a href="#project-builder">Project Builder</a>
+            <a href="#repository-scanner">Repository Scanner</a>
+            <a href="#workbench">Code Editor</a>
+          </aside>
+          <div class="agent-main">
+            <div class="agent-chat-head"><div class="agent-avatar">K</div><div><strong>KTS Developer</strong><small>Msanidi msaidizi · Kiswahili</small></div><span class="tag planned">Local AI: haipo</span></div>
+            <p class="agent-disclaimer">Hali ya sasa: kiolesura na zana za rule-based. Uzalishaji wa code kwa AI, uhariri wa repository na utekelezaji wa agent vitawashwa baada ya kuunganisha local model runtime salama.</p>
+          </div>
+        </div>
       </section>
 
       <section class="card examples-section" id="examples">
@@ -103,35 +124,6 @@
         <p class="editor-warning">Hii ni profile ya ndani ya kifaa; bado hakuna usajili, login au akaunti ya mtandaoni.</p>
       </section>
 
-      <section class="agent-workspace card" id="agent-workspace">
-        <div class="agent-heading">
-          <div><p class="eyebrow">KAISERTECH DEVELOPER AGENT</p><h2>AI Developer Workspace</h2><p class="subtext">Andika kazi unayotaka agent ikusaidie kuipanga na kuijenga.</p></div>
-          <span class="runtime-state"><i></i> Runtime haijaunganishwa</span>
-        </div>
-        <div class="agent-layout">
-          <aside class="agent-projects">
-            <span class="mini-label">WORKSPACE</span>
-            <button class="project-chip active" type="button">＋ Mradi mpya</button>
-            <div class="project-hint">Miradi yako itaonekana hapa baada ya kuifungua.</div>
-            <span class="mini-label">ZANA</span>
-            <a href="#project-builder">Project Builder</a>
-            <a href="#repository-scanner">Repository Scanner</a>
-            <a href="#workbench">Code Editor</a>
-          </aside>
-          <div class="agent-main">
-            <div class="agent-chat-head"><div class="agent-avatar">K</div><div><strong>KTS Developer</strong><small>Msanidi msaidizi · Kiswahili</small></div><span class="tag planned">Local AI: haipo</span></div>
-            <div class="agent-messages" id="agent-messages" aria-live="polite">
-              <div class="agent-message assistant"><strong>KTS Developer</strong><p>Karibu. Eleza website au programu unayotaka kujenga. Kwa sasa ninaweza kukupeleka kwenye Project Builder na zana za uchambuzi; modeli ya AI ya ndani bado haijaunganishwa, kwa hiyo sitajifanya kuwa nimezalisha majibu ya AI.</p></div>
-            </div>
-            <form class="agent-composer" id="agent-form">
-              <label class="sr-only" for="agent-prompt">Maelekezo kwa Developer Agent</label>
-              <textarea id="agent-prompt" rows="3" placeholder="Mfano: Nijengee website ya duka la nguo yenye bidhaa na WhatsApp..." required></textarea>
-              <div class="composer-footer"><span>Enter kutuma · Shift+Enter mstari mpya</span><button id="agent-send" type="submit">Tuma kazi ↗</button></div>
-            </form>
-            <p class="agent-disclaimer">Hali ya sasa: kiolesura na zana za rule-based. Uzalishaji wa code kwa AI, uhariri wa repository na utekelezaji wa agent vitawashwa baada ya kuunganisha local model runtime salama.</p>
-          </div>
-        </div>
-      </section>
 
       <section class="metrics" aria-label="Hali ya mradi">
         <article class="card metric"><span class="metric-label">Runtime ya AI</span><strong>Haijaunganishwa</strong><small>Kiunganishi cha modeli za ndani kinapangwa</small></article>

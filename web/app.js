@@ -57,11 +57,50 @@ document.addEventListener("DOMContentLoaded", () => {
   const year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
 
-  const links = document.querySelectorAll(".nav-item");
-  links.forEach((link) => link.addEventListener("click", () => {
-    links.forEach((item) => item.classList.remove("active"));
-    link.classList.add("active");
+  const mainContent = document.querySelector(".main-content");
+  const pageTitle = document.getElementById("page-title");
+  const pageMap = {
+    home: ["home", "Kaiser Developer Agent"],
+    "agent-workspace": ["agent-workspace", "Kaiser Developer Agent"],
+    "project-builder": ["project-builder", "Project Builder"],
+    "repository-scanner": ["repository-scanner", "Repository Scanner"],
+    "website-studio": ["website-studio", "Website Studio"],
+    "user-dashboard": ["user-dashboard", "Dashibodi"],
+    profile: ["user-settings", "Wasifu"],
+    "user-settings": ["user-settings", "Mipangilio"],
+    examples: ["examples", "Mifano ya kazi"],
+    about: ["about", "Kuhusu KTS"],
+    workbench: ["workbench", "Code Editor"],
+    "account-access": ["account-access", "Akaunti"]
+  };
+  const showPage = (key) => {
+    const config = pageMap[key] || pageMap.home;
+    const target = document.getElementById(config[0]);
+    if (!mainContent || !target) return;
+    const page = target.closest("section, .metrics, .content-grid, footer") || target;
+    Array.from(mainContent.children).forEach((child) => child.classList.remove("page-active"));
+    mainContent.classList.toggle("page-home", config[0] === "home");
+    mainContent.classList.toggle("page-section", config[0] !== "home");
+    if (config[0] !== "home") {
+      page.classList.add("page-active");
+      const header = document.getElementById("page-topbar");
+      if (header) header.classList.add("page-active");
+      if (pageTitle) pageTitle.textContent = config[1];
+    }
+    document.querySelectorAll(".nav-item").forEach((item) => item.classList.toggle("active", item.getAttribute("href") === "#" + key));
+    window.scrollTo({top:0,behavior:"auto"});
+  };
+  const navLinks = document.querySelectorAll(".sidebar nav a.nav-item, .sidebar-search");
+  navLinks.forEach((link) => link.addEventListener("click", (event) => {
+    const key = (link.getAttribute("href") || "#home").slice(1);
+    if (!pageMap[key]) return;
+    event.preventDefault();
+    showPage(key);
+    if (isMobileMenu()) closeMobileMenu();
+    if (key === "home") history.replaceState(null, "", location.pathname + location.search);
+    else history.replaceState(null, "", "#" + key);
   }));
+  showPage("home");
 
   const taskInput = document.getElementById("task-input");
   const planButton = document.getElementById("plan-button");
@@ -400,12 +439,15 @@ document.addEventListener("DOMContentLoaded", () => {
     const welcomeMessage = agentMessages.firstElementChild ? agentMessages.firstElementChild.cloneNode(true) : null;
     newChatButton.addEventListener("click", () => {
       agentMessages.replaceChildren();
+      document.body.classList.remove("conversation-started");
       if (welcomeMessage) agentMessages.appendChild(welcomeMessage.cloneNode(true));
       if (agentPrompt) {
         agentPrompt.value = "";
         agentPrompt.focus();
       }
       agentMessages.scrollTop = 0;
+      if (typeof showPage === "function") showPage("home");
+      if (isMobileMenu()) closeMobileMenu();
     });
   }
   if (agentForm && agentPrompt && agentMessages) {
@@ -424,6 +466,7 @@ document.addEventListener("DOMContentLoaded", () => {
       event.preventDefault();
       const request = agentPrompt.value.trim();
       if (!request) return;
+      document.body.classList.add("conversation-started");
       addAgentMessage("user", "Wewe", request);
       agentPrompt.value = "";
       const projectInput = document.getElementById("project-requirements");
@@ -431,8 +474,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const projectName = document.getElementById("project-name");
       if (projectName && projectName.value === "Mradi wangu wa website") projectName.value = "Mradi mpya wa KTS";
       addAgentMessage("assistant", "KTS Developer", "Nimepokea maelekezo yako kwenye kiolesura hiki. Hata hivyo, local AI runtime bado haijaunganishwa, kwa hiyo siwezi kutengeneza au kurekebisha code kwa kutumia AI bado. Nimehamisha maelezo yako kwenye Project Builder. Fungua sehemu ya Mjenzi wa usanifu wa website kisha bonyeza “Tengeneza blueprint” ili kupata mpango wa awali unaotumia kanuni zilizowekwa.");
-      const builder = document.getElementById("project-builder");
-      if (builder) builder.scrollIntoView({behavior:"smooth", block:"start"});
+      // Keep the conversation on Home; the user can open Project Builder from the menu.
     });
     agentPrompt.addEventListener("keydown", (event) => {
       if (event.key === "Enter" && !event.shiftKey) {
