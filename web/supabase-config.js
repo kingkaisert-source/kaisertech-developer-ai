@@ -1,8 +1,7 @@
 /* KTS Supabase public client configuration.
- * Weka Project URL na publishable/anon key kutoka Supabase Dashboard.
- * HII NI CONFIG YA BROWSER: usiweke service_role/secret key kamwe.
+ * Publishable key ni salama kutumika kwenye browser; usiweke service_role/secret key.
  */
 window.KTS_SUPABASE_CONFIG = {
-  url: "",
-  anonKey: ""
+  url: "https://qqhvavzjwmlgyhisudgs.supabase.co",
+  anonKey: "sb_publishable_XXhttTmduKAl0wXqnSMNGg_2DEOzg3w"
 };
