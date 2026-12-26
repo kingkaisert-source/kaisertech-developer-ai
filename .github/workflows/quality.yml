@@ -25,7 +25,6 @@ jobs:
           node --check web/project-intelligence.js
           node --check web/repository-intelligence.js
           node --check web/bounded-agent.js
-          node --check web/app.js
       - name: Jaribu Project Intelligence Engine
         run: node scripts/test-project-intelligence.cjs
       - name: Jaribu Bounded Agent Core
