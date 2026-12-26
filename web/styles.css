@@ -392,3 +392,23 @@ body.menu-open:after{content:"";position:fixed;inset:0;background:#000b;z-index:
 
 .conversation-started .home-center{display:none}
 .conversation-started .home-conversation{flex:1;max-height:none;min-height:120px}
+
+/* Navigation and profile usability refinements */
+body.menu-open{overflow:hidden}
+body.menu-open:after{pointer-events:auto}
+.sidebar{height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
+.sidebar-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+.sidebar-bottom{flex:0 0 auto;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+.profile-page .user-summary{align-items:center}
+.profile-page .user-summary p{margin:5px 0 0;color:var(--muted,#9aa4b2);font-size:13px}
+.nav-item:focus-visible,.menu-toggle:focus-visible,.sidebar-new-chat:focus-visible,.sidebar-search:focus-visible{outline:2px solid #82dfc5;outline-offset:2px}
+@media(max-width:1100px){
+  .sidebar{width:min(340px,86vw);max-width:calc(100vw - 48px);padding-left:14px;padding-right:14px}
+  body.menu-open .sidebar{transform:translateX(0)}
+  body.menu-open .menu-toggle{z-index:145}
+}
+@media(max-width:520px){
+  .sidebar{padding-top:max(62px,calc(env(safe-area-inset-top) + 54px))}
+  .sidebar .nav-item{min-height:44px;font-size:13px}
+  .sidebar-bottom{padding-bottom:max(14px,env(safe-area-inset-bottom))}
+}
