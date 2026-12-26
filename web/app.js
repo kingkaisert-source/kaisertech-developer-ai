@@ -2,31 +2,47 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
-  // Hamburger navigation: accessible, mobile-first, and keyboard friendly.
+  // ChatGPT-style responsive navigation: persistent sidebar on desktop, drawer on mobile.
   const menuToggle = document.querySelector(".menu-toggle");
   const sidebar = document.querySelector(".sidebar");
-  const closeMenu = () => {
+  const isMobileMenu = () => window.matchMedia("(max-width: 1100px)").matches;
+  const syncMenuState = () => {
+    if (!menuToggle) return;
+    const open = isMobileMenu()
+      ? document.body.classList.contains("menu-open")
+      : !document.body.classList.contains("sidebar-collapsed");
+    menuToggle.setAttribute("aria-expanded", String(open));
+    menuToggle.setAttribute("aria-label", open ? "Funga menyu" : "Fungua menyu");
+    const icon = menuToggle.querySelector('[aria-hidden="true"]');
+    if (icon) icon.textContent = open ? "×" : "☰";
+  };
+  const closeMobileMenu = () => {
     document.body.classList.remove("menu-open");
-    if (menuToggle) {
-      menuToggle.setAttribute("aria-expanded", "false");
-      menuToggle.setAttribute("aria-label", "Fungua menyu");
-      const icon = menuToggle.querySelector('[aria-hidden="true"]');
-      if (icon) icon.textContent = "☰";
-    }
+    syncMenuState();
   };
   if (menuToggle && sidebar) {
     menuToggle.addEventListener("click", () => {
-      const isOpen = document.body.classList.toggle("menu-open");
-      menuToggle.setAttribute("aria-expanded", String(isOpen));
-      menuToggle.setAttribute("aria-label", isOpen ? "Funga menyu" : "Fungua menyu");
-      const icon = menuToggle.querySelector('[aria-hidden="true"]');
-      if (icon) icon.textContent = isOpen ? "×" : "☰";
+      if (isMobileMenu()) {
+        document.body.classList.toggle("menu-open");
+      } else {
+        document.body.classList.toggle("sidebar-collapsed");
+      }
+      syncMenuState();
     });
-    sidebar.querySelectorAll("nav a").forEach((link) => link.addEventListener("click", closeMenu));
-    document.addEventListener("click", (event) => { if (document.body.classList.contains("menu-open") && !sidebar.contains(event.target) && !menuToggle.contains(event.target)) closeMenu(); });
+    sidebar.querySelectorAll("nav a, .sidebar-new-chat, .sidebar-search, .sidebar-profile").forEach((link) => {
+      link.addEventListener("click", () => {
+        if (isMobileMenu()) closeMobileMenu();
+      });
+    });
+    document.addEventListener("click", (event) => {
+      if (isMobileMenu() && document.body.classList.contains("menu-open") &&
+          !sidebar.contains(event.target) && !menuToggle.contains(event.target)) closeMobileMenu();
+    });
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") closeMenu();
+      if (event.key === "Escape" && isMobileMenu()) closeMobileMenu();
     });
+    window.addEventListener("resize", syncMenuState);
+    syncMenuState();
   }
 
   const demoLogin = document.getElementById("demo-login");
