@@ -298,3 +298,19 @@ body.menu-open:after{content:"";position:fixed;inset:0;background:#02060bc7;z-in
 
 .sidebar-new-chat{width:100%;font:inherit;text-align:left;cursor:pointer}
 .sidebar-new-chat kbd{font-family:inherit}
+
+/* Kaiser Developer Agent-first home */
+.topbar{align-items:center;margin-bottom:18px}
+.topbar h1{font-size:clamp(22px,3vw,30px);letter-spacing:-.035em}
+.agent-workspace{margin:0 0 18px;border-color:#34516a;box-shadow:0 18px 55px #0002}
+.agent-heading{padding:20px 22px 16px}
+.agent-heading h2{font-size:clamp(20px,2.4vw,27px);letter-spacing:-.03em}
+.agent-main{min-width:0}
+.agent-chat-head{position:sticky;top:0;z-index:1}
+.sidebar .nav-label{margin-top:25px}
+@media(max-width:650px){
+ .topbar{padding:4px 2px;margin-bottom:12px}
+ .topbar h1{font-size:21px}
+ .agent-workspace{margin-bottom:12px}
+ .agent-heading{padding:15px 14px 12px}
+}
