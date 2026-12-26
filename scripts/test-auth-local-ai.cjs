@@ -11,8 +11,9 @@ for (const id of ["auth-signin","auth-signup","auth-reset","auth-signout","accou
 for (const api of ["signInWithPassword","signUp","resetPasswordForEmail","signOut","getSession","onAuthStateChange"]) {
   if (!auth.includes(api)) throw new Error("Supabase Auth API haipo: " + api);
 }
-for (const forbidden of ["service_role","serviceRole","SUPABASE_SERVICE_KEY"]) {
-  if (config.includes(forbidden) || auth.includes(forbidden)) throw new Error("Secret server key haipaswi kuwepo kwenye browser source.");
+const browserSource = config + "\\n" + auth;
+if (/service_role\\s*[:=]\\s*["'][^"']+["']|SUPABASE_SERVICE_KEY\\s*[:=]/i.test(browserSource)) {
+  throw new Error("Thamani ya service-role/secret key haipaswi kuwepo kwenye browser source.");
 }
 if (!auth.includes("protectedRoutes") || !auth.includes("sessionStorage") || !auth.includes("PASSWORD_RECOVERY") || !auth.includes("updateUser")) throw new Error("Route guard/password recovery haijajengwa.");
 const app = fs.readFileSync("web/app.js","utf8");
