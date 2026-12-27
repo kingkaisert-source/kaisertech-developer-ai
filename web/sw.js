@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_VERSION = "kts-offline-shell-v1";
+const CACHE_VERSION = "kts-offline-shell-v2";
 const APP_ASSETS = [
   "./",
   "./index.html",
