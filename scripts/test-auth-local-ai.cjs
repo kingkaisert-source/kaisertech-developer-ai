@@ -18,10 +18,16 @@ if (/service_role\\s*[:=]\\s*["'][^"']+["']|SUPABASE_SERVICE_KEY\\s*[:=]/i.test(
 if (!auth.includes("protectedRoutes") || !auth.includes("sessionStorage") || !auth.includes("PASSWORD_RECOVERY") || !auth.includes("updateUser")) throw new Error("Route guard/password recovery haijajengwa.");
 const app = fs.readFileSync("web/app.js","utf8");
 if (!app.includes("auth.canAccess(route)") || !app.includes("kts-auth-return-route")) throw new Error("Router haijaunganishwa na ulinzi wa Supabase.");
-for (const marker of ["navigator.gpu","CreateMLCEngine","Qwen2.5-Coder-0.5B-Instruct-q4f32_1-MLC","chat.completions.create"]) {
+for (const marker of ["navigator.gpu","CreateMLCEngine","Qwen2.5-Coder-0.5B-Instruct-q4f32_1-MLC","chat.completions.create","navigator.storage.persist"]) {
   if (!ai.includes(marker)) throw new Error("Local AI capability haipo: " + marker);
 }
 if (!ai.includes("Hakuna cloud AI") && !ai.includes("cloud")) throw new Error("Lazima ielezwe kuwa inference ni local-only.");
 if (!html.includes("auth-recovery") || !html.includes("local-ai-progress-bar")) throw new Error("Recovery form au progress UI haipo.");
 if (!quality.includes("test-auth-local-ai.cjs")) throw new Error("Auth/AI tests hazijaunganishwa kwenye CI.");
-console.log("Auth/Local AI static tests passed: Supabase flows, route guard, no service key, WebGPU runtime.");
+const sw = fs.readFileSync("web/sw.js", "utf8");
+const manifest = fs.readFileSync("web/manifest.webmanifest", "utf8");
+if (app.includes('fetch("/api/chat"') || /Gemini API haikupatikana/.test(app)) throw new Error("Chat bado inategemea au ina fallback ya AI ya cloud.");
+if (!html.includes('rel="manifest"') || !app.includes('navigator.serviceWorker.register("./sw.js"')) throw new Error("PWA manifest au Service Worker haijasajiliwa.");
+if (!sw.includes("CACHE_VERSION") || !sw.includes("esm.sh") || !sw.includes("generativelanguage.googleapis.com")) throw new Error("Offline cache policy haipo au domain za AI hazijadhibitiwa.");
+if (!manifest.includes('"display": "standalone"')) throw new Error("PWA manifest si standalone.");
+console.log("Auth/Local AI static tests passed: auth boundary, local-only chat, WebGPU runtime, PWA offline shell.");
