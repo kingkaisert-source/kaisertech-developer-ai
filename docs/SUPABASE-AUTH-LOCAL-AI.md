@@ -46,3 +46,16 @@ Kifaa kisipokuwa na WebGPU, UI huonyesha sababu na haitatumia cloud fallback. OP
 - CI kwenye GitHub Actions.
 - Supabase credentials/configuration hazipo kwenye branch kwa sasa.
 - Runtime haiwezi kuthibitishwa kikamilifu bila browser yenye WebGPU na kupakua modeli kwenye kifaa halisi.
+
+
+## 4. Offline-first implementation (tawi la majaribio)
+
+- `web/sw.js` huhifadhi app shell ya KTS na JavaScript modules kutoka CDN zilizoidhinishwa pekee (`esm.sh` kwa WebLLM na `cdn.jsdelivr.net` kwa Supabase client).
+- Maombi ya API, Supabase Auth, na Google AI endpoints hayahifadhiwi kwenye cache.
+- WebLLM hutumia Cache API yake kuhifadhi model artifacts; Service Worker haitanakili uzito mkubwa wa modeli kwenye app-shell cache.
+- Chat hutumia `KTSLocalAI` pekee; hakuna fallback ya Gemini/OpenAI/cloud.
+- PWA inaweza kufunguka offline baada ya shell na modules ku-cache. Modeli lazima iwe imepakuliwa kikamilifu kabla ya Airplane Mode.
+
+**Vizuizi vinavyojulikana:** WebLLM inahitaji WebGPU; tawi hili halina runtime ya WASM/CPU iliyounganishwa. Supabase Auth inabaki online-only. Cache inaweza kufutwa na mtumiaji au mfumo wa Android, hivyo programu itaonyesha kosa linaloeleweka badala ya kudai modeli ipo.
+
+**Uthibitisho unaohitajika:** sakinisha PWA kwenye OPPO A92, pakua runtime/modeli, funga na fungua tena app, washa Airplane Mode, kisha thibitisha chat, mazungumzo na project local storage. Hadi jaribio hilo lipite, offline support ni utekelezaji wa awali, si uthibitisho wa mwisho.
