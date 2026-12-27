@@ -25,9 +25,12 @@ if (!ai.includes("Hakuna cloud AI") && !ai.includes("cloud")) throw new Error("L
 if (!html.includes("auth-recovery") || !html.includes("local-ai-progress-bar")) throw new Error("Recovery form au progress UI haipo.");
 if (!quality.includes("test-auth-local-ai.cjs")) throw new Error("Auth/AI tests hazijaunganishwa kwenye CI.");
 const sw = fs.readFileSync("web/sw.js", "utf8");
+const cloudRoute = fs.readFileSync("web/api/chat.js", "utf8");
 const manifest = fs.readFileSync("web/manifest.webmanifest", "utf8");
 if (app.includes('fetch("/api/chat"') || /Gemini API haikupatikana/.test(app)) throw new Error("Chat bado inategemea au ina fallback ya AI ya cloud.");
 if (!html.includes('rel="manifest"') || !app.includes('navigator.serviceWorker.register("./sw.js"')) throw new Error("PWA manifest au Service Worker haijasajiliwa.");
+if (cloudRoute.includes("generativelanguage.googleapis.com") || cloudRoute.includes("GEMINI_API_KEY") || !cloudRoute.includes("status(410)")) throw new Error("Legacy cloud AI endpoint haijazimwa.");
 if (!sw.includes("CACHE_VERSION") || !sw.includes("esm.sh") || !sw.includes("generativelanguage.googleapis.com")) throw new Error("Offline cache policy haipo au domain za AI hazijadhibitiwa.");
-if (!manifest.includes('"display": "standalone"')) throw new Error("PWA manifest si standalone.");
+const manifestData = JSON.parse(manifest);
+if (manifestData.display !== "standalone") throw new Error("PWA manifest si standalone.");
 console.log("Auth/Local AI static tests passed: auth boundary, local-only chat, WebGPU runtime, PWA offline shell.");
