@@ -38,8 +38,9 @@
     loading = true; setButtons(); progress(0); badge("Inapakia");
     if (!await check()) { loading = false; setButtons(); return; }
     try {
-      status("Inapakia WebLLM runtime. Mara ya kwanza inahitaji intaneti kupakua runtime na modeli " + MODEL_SIZE + ".");
+      status(navigator.onLine ? "Inapakua WebLLM runtime na modeli mara ya kwanza. Baada ya cache kukamilika, unaweza kutumia KTS bila intaneti." : "Huna intaneti. KTS itajaribu kutumia runtime iliyohifadhiwa kwenye cache.");
       const module = await import("https://esm.sh/@mlc-ai/web-llm@0.2.89");
+      try { if (navigator.storage && navigator.storage.persist) await navigator.storage.persist(); } catch (_) {}
       engine = await module.CreateMLCEngine(MODEL_ID, {
         initProgressCallback: (report) => {
           const value = report && Number(report.progress);
@@ -48,7 +49,7 @@
         }
       });
       progress(100); badge("Modeli iko tayari");
-      status("Modeli ya ndani imepakiwa. Majibu yatatengenezwa kwenye kifaa hiki.");
+      status("Modeli ya ndani imepakiwa. Majibu yatatengenezwa kwenye kifaa hiki; hakuna API ya AI ya mtandaoni.");
     } catch (error) {
       engine = null; badge("Imeshindwa");
       status("Modeli haikupakiwa: " + error.message + ". Hakuna cloud AI itakayotumika.");
