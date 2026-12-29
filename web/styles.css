@@ -632,3 +632,22 @@ body.menu-open:after{pointer-events:auto}
 
 .ai-mode-settings{display:inline-block;margin-left:7px;color:#8de2c5;text-decoration:none;font-size:10px}
 .ai-mode-settings:hover{text-decoration:underline}
+
+
+/* KTS brand identity and startup screen */
+.brand-logo{object-fit:contain;display:block;flex:0 0 auto}
+.brand .brand-mark.brand-logo{width:40px;height:40px;border-radius:12px;background:transparent}
+.home-brand .home-brand-mark.brand-logo{width:34px;height:34px;border-radius:10px;background:transparent}
+.kts-splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 38%,#19362e 0%,#101b1b 42%,#080d11 100%);color:#f3faf6;opacity:1;visibility:visible;transition:opacity .38s ease,visibility .38s ease}
+.kts-splash.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+.kts-splash-card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;animation:kts-splash-enter .55s ease both}
+.kts-splash-logo{width:clamp(76px,20vw,104px);height:auto;filter:drop-shadow(0 12px 28px #53d3ad30)}
+.kts-splash-wordmark{font-size:clamp(25px,6vw,34px);font-weight:850;letter-spacing:.16em;color:#f5faf7}
+.kts-splash-wordmark span{color:#83e1c2}
+.kts-splash-card p{margin:0;color:#9aafa5;font-size:10px;letter-spacing:.24em;font-weight:750}
+.kts-splash-loader{width:42px;height:4px;margin-top:16px;overflow:hidden;border-radius:8px;background:#ffffff20;position:relative}
+.kts-splash-loader:after{content:"";position:absolute;inset:0 auto 0 -45%;width:45%;border-radius:8px;background:#83e1c2;animation:kts-loading 1.05s ease-in-out infinite}
+.kts-splash-card small{color:#83958d;font-size:11px}
+@keyframes kts-loading{to{left:105%}}
+@keyframes kts-splash-enter{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.kts-splash,.kts-splash-card{animation:none;transition:none}.kts-splash-loader:after{animation:none;left:0;width:100%}}
