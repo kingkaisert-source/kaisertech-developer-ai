@@ -1,11 +1,21 @@
 {
-  "name": "KaiserTech Developer Agent",
+  "name": "KaiserTech Developer AI",
   "short_name": "KTS Agent",
-  "description": "Mazingira ya Kiswahili ya kutengeneza website kwa kutumia AI ya ndani.",
+  "description": "KaiserTech Developer AI — programu ya kutengeneza na kusimamia miradi kwa Kiswahili.",
   "lang": "sw-TZ",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#101827",
-  "theme_color": "#101827"
+  "theme_color": "#101827",
+  "id": "./",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "./icons/kts-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }
