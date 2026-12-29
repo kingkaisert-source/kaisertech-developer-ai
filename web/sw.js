@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_VERSION = "kts-offline-shell-v3";
+const CACHE_VERSION = "kts-offline-shell-v4";
 const APP_ASSETS = [
   "./",
   "./index.html",
@@ -13,7 +13,9 @@ const APP_ASSETS = [
   "./supabase-config.js?v=1",
   "./manifest.webmanifest",
   "./pwa.css?v=1",
-  "./pwa.js?v=1",
+  "./pwa.js?v=2",
+  "./branding.js?v=1",
+  "./icons/kts-logo.svg",
   "./icons/kts-icon.svg"
 ];
 const RUNTIME_HOSTS = new Set(["esm.sh", "cdn.jsdelivr.net"]);
