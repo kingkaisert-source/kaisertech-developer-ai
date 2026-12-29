@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="tile" x1="70" y1="40" x2="430" y2="480" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8af0d1"/><stop offset="1" stop-color="#36a98d"/>
+    </linearGradient>
+    <linearGradient id="cut" x1="140" y1="110" x2="385" y2="402" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#10252a"/><stop offset="1" stop-color="#071116"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+  </defs>
+  <rect x="34" y="34" width="444" height="444" rx="116" fill="#02090d" opacity=".48" filter="url(#shadow)"/>
+  <rect x="38" y="38" width="436" height="436" rx="112" fill="#101b24"/>
+  <rect x="58" y="58" width="396" height="396" rx="98" fill="url(#tile)"/>
+  <path d="M143 118h74v118l122-118h94L285 250l151 144h-98L217 276v118h-74z" fill="url(#cut)"/>
+  <path d="M350 118h66v66h-66z" rx="12" fill="#a9c6ff"/>
+  <path d="M350 118h66v8h-66z" fill="#d8e6ff" opacity=".65"/>
+</svg>
