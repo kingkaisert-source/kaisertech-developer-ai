@@ -7,14 +7,14 @@
   <meta name="description" content="KaiserTech Developer AI — mazingira ya Kiswahili ya kutengeneza programu kwa kutumia AI ya ndani.">
   <title>KaiserTech Developer AI</title>
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="stylesheet" href="./styles.css?v=189e398">
+  <link rel="stylesheet" href="./styles.css?v=gemini-modes-1">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
   <script src="./supabase-config.js?v=1" defer></script>
   <script src="./auth.js?v=1" defer></script>
   <script src="./local-ai.js?v=2" defer></script>
   <script src="./project-intelligence.js?v=189e398" defer></script>
   <script src="./repository-intelligence.js?v=189e398" defer></script>
-  <script src="./app.js?v=189e398" defer></script>
+  <script src="./app.js?v=gemini-modes-1" defer></script>
 </head>
 <body>
   <div class="app-shell">
@@ -70,9 +70,18 @@
         <form class="home-composer" id="agent-form">
           <label class="sr-only" for="agent-prompt">Andika maelekezo kwa Kaiser Developer Agent</label>
           <textarea id="agent-prompt" rows="1" maxlength="12000" placeholder="Tuma ujumbe kwa Kaiser Developer Agent..." required></textarea>
-          <div class="home-composer-bottom"><span class="composer-hint"><span class="composer-plus">＋</span><small>Enter kutuma · Shift+Enter mstari mpya</small></span><button id="agent-send" type="submit" aria-label="Tuma ujumbe"><span aria-hidden="true">↑</span></button></div>
+          <div class="home-composer-bottom">
+            <label class="ai-mode-picker" for="ai-mode">AI Mode
+              <select id="ai-mode" aria-label="Chagua aina ya AI">
+                <option value="gemini">Gemini API · Bure</option>
+                <option value="local">Local AI · Offline</option>
+              </select>
+            </label>
+            <span class="composer-hint"><small id="ai-mode-hint">Inahitaji intaneti na kuingia kwenye akaunti.</small></span>
+            <button id="agent-send" type="submit" aria-label="Tuma ujumbe"><span aria-hidden="true">↑</span></button>
+          </div>
         </form>
-        <p class="home-disclaimer">Kaiser Developer Agent · AI inaendeshwa ndani ya kifaa. Hakuna Gemini, OpenAI au cloud AI.</p>
+        <p class="home-disclaimer">Gemini Free Tier ina vikomo vya matumizi; Local AI hufanya kazi bila intaneti baada ya modeli kupakiwa.</p>
       </section>
       <header class="topbar page-topbar" id="page-topbar"><div><p class="eyebrow">KAISERTECHSOLUTION · KTS</p><h1 id="page-title">Kaiser Developer Agent</h1></div><span class="pill">Local AI · Offline-first · Kiswahili</span></header>
 
