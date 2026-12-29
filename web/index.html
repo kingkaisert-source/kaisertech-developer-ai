@@ -12,8 +12,8 @@
   <meta name="description" content="KaiserTech Developer AI — mazingira ya Kiswahili ya kutengeneza programu kwa kutumia AI ya ndani.">
   <title>KaiserTech Developer AI</title>
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="stylesheet" href="./styles.css?v=gemini-modes-1">
-  <link rel="stylesheet" href="./pwa.css?v=1">
+  <link rel="stylesheet" href="./styles.css?v=brand-splash-1">
+  <link rel="stylesheet" href="./pwa.css?v=2">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
   <script src="./supabase-config.js?v=1" defer></script>
   <script src="./auth.js?v=1" defer></script>
@@ -21,14 +21,24 @@
   <script src="./project-intelligence.js?v=189e398" defer></script>
   <script src="./repository-intelligence.js?v=189e398" defer></script>
   <script src="./app.js?v=gemini-modes-1" defer></script>
-  <script src="./pwa.js?v=1" defer></script>
+  <script src="./pwa.js?v=2" defer></script>
+  <script src="./boot.js?v=1" defer></script>
 </head>
 <body>
+  <div class="kts-splash" id="kts-splash" role="status" aria-live="polite" aria-label="KTS Agent inaanza" >
+    <div class="kts-splash-card">
+      <img class="kts-splash-logo" src="./icons/kts-icon.svg" alt="" width="88" height="88">
+      <div class="kts-splash-wordmark">KTS <span>AGENT</span></div>
+      <p>KAISERTECHSOLUTION</p>
+      <span class="kts-splash-loader" aria-hidden="true"></span>
+      <small>Inaandaa mazingira ya kazi…</small>
+    </div>
+  </div>
   <div class="app-shell">
     <aside class="sidebar" id="kts-sidebar" aria-label="Paneli ya urambazaji">
       <div class="sidebar-top">
         <a class="brand" href="#home" aria-label="Mwanzo wa KaiserTech Developer AI">
-          <span class="brand-mark">K</span><span>Kaiser<span class="muted">Developer Agent</span></span>
+          <img class="brand-mark brand-logo" src="./icons/kts-icon.svg" alt=""><span>Kaiser<span class="muted">Developer Agent</span></span>
         </a>
       </div>
       <button class="sidebar-new-chat" id="new-chat" type="button"><span aria-hidden="true">＋</span><span>Mazungumzo mapya</span><kbd>↵</kbd></button>
@@ -60,7 +70,7 @@
     <button class="menu-toggle" type="button" aria-label="Fungua menyu" aria-controls="kts-navigation" aria-expanded="false"><span aria-hidden="true">☰</span></button>
     <main class="main-content" id="overview">
       <section class="home-screen" id="home">
-        <div class="home-top"><span class="home-brand"><span class="home-brand-mark">K</span>Kaiser Developer Agent</span><div class="home-account-actions"><span class="home-mode">KTS · Local AI</span><a href="#account-access" class="account-entry-link account-entry-login">Ingia</a><a href="#account-access" class="account-entry-link account-entry-register" data-auth-open="signup">Jisajili</a></div></div>
+        <div class="home-top"><span class="home-brand"><img class="home-brand-mark brand-logo" src="./icons/kts-icon.svg" alt="">Kaiser Developer Agent</span><div class="home-account-actions"><span class="home-mode">KTS · Local AI</span><a href="#account-access" class="account-entry-link account-entry-login">Ingia</a><a href="#account-access" class="account-entry-link account-entry-register" data-auth-open="signup">Jisajili</a></div></div>
         <div class="home-center" id="home-welcome">
           <p class="home-eyebrow"><span class="welcome-pulse"></span> KAISERTECHSOLUTION · AI DEVELOPER</p>
           <h1>Habari!<br><span>Unataka kujenga nini leo?</span></h1>
