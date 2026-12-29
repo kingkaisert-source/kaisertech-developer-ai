@@ -1,0 +1,11 @@
+{
+  "name": "KaiserTech Developer Agent",
+  "short_name": "KTS Agent",
+  "description": "Mazingira ya Kiswahili ya kutengeneza website kwa kutumia AI ya ndani.",
+  "lang": "sw-TZ",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101827",
+  "theme_color": "#101827"
+}

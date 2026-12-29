@@ -1,7 +1,7 @@
 name: Ukaguzi wa ubora wa KTS
 on:
   push:
-    branches: [main, feat/bounded-agent-core, feat/complete-page-navigation, feat/supabase-auth-local-ai]
+    branches: [main, feat/bounded-agent-core, feat/complete-page-navigation, feat/supabase-auth-local-ai, feat/offline-first-ai, fix/adreno-16kb-runtime-guard]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -27,6 +27,7 @@ jobs:
           node --check web/app.js
           node --check web/auth.js
           node --check web/local-ai.js
+          node --check web/sw.js
           node --check web/project-intelligence.js
           node --check web/repository-intelligence.js
           node --check web/bounded-agent.js

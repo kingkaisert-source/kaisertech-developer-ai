@@ -6,11 +6,12 @@
   <meta name="theme-color" content="#101827">
   <meta name="description" content="KaiserTech Developer AI — mazingira ya Kiswahili ya kutengeneza programu kwa kutumia AI ya ndani.">
   <title>KaiserTech Developer AI</title>
+  <link rel="manifest" href="./manifest.webmanifest">
   <link rel="stylesheet" href="./styles.css?v=189e398">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
   <script src="./supabase-config.js?v=1" defer></script>
   <script src="./auth.js?v=1" defer></script>
-  <script src="./local-ai.js?v=1" defer></script>
+  <script src="./local-ai.js?v=2" defer></script>
   <script src="./project-intelligence.js?v=189e398" defer></script>
   <script src="./repository-intelligence.js?v=189e398" defer></script>
   <script src="./app.js?v=189e398" defer></script>
@@ -44,7 +45,7 @@
         </nav>
       </div>
       <div class="sidebar-bottom">
-        <div class="sidebar-runtime"><span class="status-dot"></span><span><strong>Gemini API + Local AI</strong><small>API salama kupitia backend ya KTS</small></span></div>
+        <div class="sidebar-runtime"><span class="status-dot"></span><span><strong>Local AI pekee</strong><small>Inference ndani ya kifaa</small></span></div>
         <a class="sidebar-profile" href="#user-settings"><span class="profile-avatar" id="sidebar-avatar">U</span><span class="profile-copy"><strong id="sidebar-profile-name">Mtumiaji wa KTS</strong><small>Akaunti ya KTS</small></span><span class="profile-more" aria-hidden="true">•••</span></a>
       </div>
     </aside>
@@ -52,7 +53,7 @@
     <button class="menu-toggle" type="button" aria-label="Fungua menyu" aria-controls="kts-navigation" aria-expanded="false"><span aria-hidden="true">☰</span></button>
     <main class="main-content" id="overview">
       <section class="home-screen" id="home">
-        <div class="home-top"><span class="home-brand"><span class="home-brand-mark">K</span>Kaiser Developer Agent</span><div class="home-account-actions"><span class="home-mode">KTS · Gemini API</span><a href="#account-access" class="account-entry-link account-entry-login">Ingia</a><a href="#account-access" class="account-entry-link account-entry-register" data-auth-open="signup">Jisajili</a></div></div>
+        <div class="home-top"><span class="home-brand"><span class="home-brand-mark">K</span>Kaiser Developer Agent</span><div class="home-account-actions"><span class="home-mode">KTS · Local AI</span><a href="#account-access" class="account-entry-link account-entry-login">Ingia</a><a href="#account-access" class="account-entry-link account-entry-register" data-auth-open="signup">Jisajili</a></div></div>
         <div class="home-center" id="home-welcome">
           <p class="home-eyebrow"><span class="welcome-pulse"></span> KAISERTECHSOLUTION · AI DEVELOPER</p>
           <h1>Habari!<br><span>Unataka kujenga nini leo?</span></h1>
@@ -64,26 +65,26 @@
           </div>
         </div>
         <div class="home-conversation" id="agent-messages" aria-live="polite">
-          <div class="agent-message assistant"><strong>Kaiser Developer Agent</strong><p>Karibu! Eleza unachotaka kujenga. Gemini AI itakusaidia kupanga, kueleza na kuandika code. Ingia kwenye akaunti yako ili kuanza.</p></div>
+          <div class="agent-message assistant"><strong>Kaiser Developer Agent</strong><p>Karibu! Eleza unachotaka kujenga. AI ya ndani itakusaidia kupanga, kueleza na kuandika code. Pakia modeli kwanza ili kuanza.</p></div>
         </div>
         <form class="home-composer" id="agent-form">
           <label class="sr-only" for="agent-prompt">Andika maelekezo kwa Kaiser Developer Agent</label>
           <textarea id="agent-prompt" rows="1" maxlength="12000" placeholder="Tuma ujumbe kwa Kaiser Developer Agent..." required></textarea>
           <div class="home-composer-bottom"><span class="composer-hint"><span class="composer-plus">＋</span><small>Enter kutuma · Shift+Enter mstari mpya</small></span><button id="agent-send" type="submit" aria-label="Tuma ujumbe"><span aria-hidden="true">↑</span></button></div>
         </form>
-        <p class="home-disclaimer">Kaiser Developer Agent · Gemini API hutumika kupitia backend salama; Local AI ni chaguo la ziada pale modeli inapopakiwa.</p>
+        <p class="home-disclaimer">Kaiser Developer Agent · AI inaendeshwa ndani ya kifaa. Hakuna Gemini, OpenAI au cloud AI.</p>
       </section>
-      <header class="topbar page-topbar" id="page-topbar"><div><p class="eyebrow">KAISERTECHSOLUTION · KTS</p><h1 id="page-title">Kaiser Developer Agent</h1></div><span class="pill">Gemini API + Local AI · Kiswahili</span></header>
+      <header class="topbar page-topbar" id="page-topbar"><div><p class="eyebrow">KAISERTECHSOLUTION · KTS</p><h1 id="page-title">Kaiser Developer Agent</h1></div><span class="pill">Local AI · Offline-first · Kiswahili</span></header>
 
 <section class="agent-workspace card" id="agent-workspace">
         <div class="agent-heading">
           <div><p class="eyebrow">KAISERTECH DEVELOPER AGENT</p><h2>AI Developer Workspace</h2><p class="subtext">Andika kazi unayotaka agent ikusaidie kuipanga na kuijenga.</p></div>
-          <span class="runtime-state"><i></i> Gemini API · Inahitaji kuingia</span>
+          <span class="runtime-state"><i></i> Local AI · Inahitaji modeli kupakiwa</span>
         </div>
 <section class="local-ai-panel card" id="local-ai-panel">
           <div class="section-heading"><div><p class="eyebrow">AI YA NDANI · WEBGPU</p><h3>Local AI Runtime</h3></div><span class="tag planned" id="local-ai-badge">Haijapimwa</span></div>
-          <p class="subtext">Modeli inapakuliwa mara ya kwanza na kuendeshwa ndani ya kivinjari. Mazungumzo hayaendi kwa API ya AI ya cloud. WebGPU na hifadhi ya kutosha vinahitajika.</p>
-          <div class="local-ai-controls"><button type="button" id="local-ai-check" class="secondary-button">Kagua uwezo wa kifaa</button><button type="button" id="local-ai-load">Pakia modeli ya ndani (~1 GB)</button><button type="button" id="local-ai-stop" class="secondary-button" disabled>Simamisha modeli</button></div>
+          <p class="subtext">Modeli inapakuliwa mara ya kwanza na kuendeshwa ndani ya kivinjari. Mazungumzo hayaendi kwa API ya AI ya cloud. WebGPU na angalau takriban GB 2.5 za nafasi ya browser storage zinahitajika kwa jaribio salama. Cache ya modeli haitafutwa unapoisimamisha.</p>
+          <div class="local-ai-controls"><button type="button" id="local-ai-check" class="secondary-button">Kagua uwezo wa kifaa</button><button type="button" id="local-ai-load">Pakia modeli ya ndani (~1 GB + runtime/cache)</button><button type="button" id="local-ai-stop" class="secondary-button" disabled>Simamisha modeli</button></div>
           <div class="local-ai-progress" id="local-ai-status" role="status" aria-live="polite">Modeli: Qwen2.5-Coder 0.5B · Q4 · inasubiri ukaguzi wa kifaa.</div>
           <div class="local-ai-meter"><span id="local-ai-progress-bar"></span></div>
           <p class="editor-warning">Tahadhari: matumizi ya RAM, GPU, betri na joto yanaweza kuwa makubwa. Kifaa kisipounga mkono WebGPU, runtime itakataa kupakia modeli badala ya kutumia cloud.</p>
@@ -99,8 +100,8 @@
             <a href="#workbench">Code Editor</a>
           </aside>
           <div class="agent-main">
-            <div class="agent-chat-head"><div class="agent-avatar">K</div><div><strong>KTS Developer</strong><small>Msanidi msaidizi · Kiswahili</small></div><span class="tag">Gemini API · Local AI ya ziada</span></div>
-            <p class="agent-disclaimer">Gemini AI inaweza kusaidia kuandika na kuchambua code kupitia backend salama. Local AI inabaki kuwa chaguo la ndani ikiwa modeli imepakiwa; uhariri wa repository na utekelezaji wa code bado unahitaji udhibiti na majaribio tofauti.</p>
+            <div class="agent-chat-head"><div class="agent-avatar">K</div><div><strong>KTS Developer</strong><small>Msanidi msaidizi · Kiswahili</small></div><span class="tag">Local AI · Hakuna cloud fallback</span></div>
+            <p class="agent-disclaimer">Majibu yanatengenezwa na modeli ya ndani baada ya kupakuliwa. Chat haitegemei API ya AI ya mtandaoni; uhariri wa repository na utekelezaji wa code bado unahitaji udhibiti na majaribio tofauti.</p>
           </div>
         </div>
       </section>

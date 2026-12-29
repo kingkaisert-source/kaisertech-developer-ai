@@ -65,3 +65,10 @@ Wakala wa AI wa kuandika code, runtime ya modeli za ndani, backend salama, sandb
 ## Supabase Auth na Local AI Runtime
 
 Tazama [mwongozo wa Supabase Auth na Local AI](docs/SUPABASE-AUTH-LOCAL-AI.md). Login hutumia Supabase Auth pekee; inference ya modeli hutokea ndani ya browser kupitia WebLLM/WebGPU baada ya kupakua modeli mara ya kwanza. Project URL na publishable/anon key bado zinahitaji kuwekwa na mmiliki wa Supabase project.
+
+
+## KTS Offline AI — tawi la majaribio
+
+Tawi `feat/offline-first-ai` linaandaa matumizi ya Local AI bila huduma ya AI ya wingu. Baada ya kufungua programu ukiwa mtandaoni, Service Worker huhifadhi app shell na runtime modules zilizoidhinishwa; WebLLM huhifadhi uzito wa modeli kwenye cache yake. Chat inaelekezwa kwenye Local AI pekee.
+
+**Mipaka muhimu:** upakuaji wa kwanza wa runtime/modeli unahitaji intaneti. WebLLM ya sasa inahitaji WebGPU; hakuna fallback ya WASM/CPU iliyothibitishwa kwenye tawi hili. Supabase Auth bado ni huduma ya mtandaoni na haitoi login offline. Offline mode ya chat haimaanishi kuwa usajili, uthibitishaji wa barua pepe, kusawazisha data au deployment vinafanya kazi offline. Jaribio la Airplane Mode kwenye OPPO A92 bado linahitajika kabla ya kudai offline readiness.
