@@ -8,7 +8,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="KTS Agent">
-  <link rel="apple-touch-icon" href="./icons/kts-icon.svg">
+  <link rel="icon" type="image/svg+xml" href="./icons/kts-logo.svg">
+  <link rel="apple-touch-icon" href="./icons/kts-logo.svg">
   <meta name="description" content="KaiserTech Developer AI — mazingira ya Kiswahili ya kutengeneza programu kwa kutumia AI ya ndani.">
   <title>KaiserTech Developer AI</title>
   <link rel="manifest" href="./manifest.webmanifest">
@@ -21,14 +22,20 @@
   <script src="./project-intelligence.js?v=189e398" defer></script>
   <script src="./repository-intelligence.js?v=189e398" defer></script>
   <script src="./app.js?v=gemini-modes-1" defer></script>
-  <script src="./pwa.js?v=1" defer></script>
+  <script src="./pwa.js?v=2" defer></script>
+  <script src="./branding.js?v=1" defer></script>
 </head>
 <body>
+  <div class="kts-splash" id="kts-splash" role="status" aria-live="polite" aria-label="KTS Agent inafunguka">
+    <div class="kts-splash-brand"><img src="./icons/kts-logo.svg" alt="" width="88" height="88"><span>KTS Agent</span></div>
+    <div class="kts-splash-progress" aria-hidden="true"><span></span></div>
+    <p>Inaandaa mazingira yako ya kazi…</p>
+  </div>
   <div class="app-shell">
     <aside class="sidebar" id="kts-sidebar" aria-label="Paneli ya urambazaji">
       <div class="sidebar-top">
         <a class="brand" href="#home" aria-label="Mwanzo wa KaiserTech Developer AI">
-          <span class="brand-mark">K</span><span>Kaiser<span class="muted">Developer Agent</span></span>
+          <img class="brand-mark" src="./icons/kts-logo.svg" alt=""><span>Kaiser<span class="muted">Developer Agent</span></span>
         </a>
       </div>
       <button class="sidebar-new-chat" id="new-chat" type="button"><span aria-hidden="true">＋</span><span>Mazungumzo mapya</span><kbd>↵</kbd></button>
@@ -52,7 +59,7 @@
         </nav>
       </div>
       <div class="sidebar-bottom">
-        <div class="sidebar-runtime"><span class="status-dot"></span><span><strong>Local AI pekee</strong><small>Inference ndani ya kifaa</small></span></div>
+        <div class="sidebar-runtime"><span class="status-dot"></span><span><strong>Gemini API + Local AI</strong><small>Inference ndani ya kifaa</small></span></div>
         <a class="sidebar-profile" href="#user-settings"><span class="profile-avatar" id="sidebar-avatar">U</span><span class="profile-copy"><strong id="sidebar-profile-name">Mtumiaji wa KTS</strong><small>Akaunti ya KTS</small></span><span class="profile-more" aria-hidden="true">•••</span></a>
       </div>
     </aside>
@@ -60,7 +67,7 @@
     <button class="menu-toggle" type="button" aria-label="Fungua menyu" aria-controls="kts-navigation" aria-expanded="false"><span aria-hidden="true">☰</span></button>
     <main class="main-content" id="overview">
       <section class="home-screen" id="home">
-        <div class="home-top"><span class="home-brand"><span class="home-brand-mark">K</span>Kaiser Developer Agent</span><div class="home-account-actions"><span class="home-mode">KTS · Local AI</span><a href="#account-access" class="account-entry-link account-entry-login">Ingia</a><a href="#account-access" class="account-entry-link account-entry-register" data-auth-open="signup">Jisajili</a></div></div>
+        <div class="home-top"><span class="home-brand"><img class="home-brand-mark" src="./icons/kts-logo.svg" alt="">Kaiser Developer Agent</span><div class="home-account-actions"><span class="home-mode">KTS · Gemini + Local AI</span><a href="#account-access" class="account-entry-link account-entry-login">Ingia</a><a href="#account-access" class="account-entry-link account-entry-register" data-auth-open="signup">Jisajili</a></div></div>
         <div class="home-center" id="home-welcome">
           <p class="home-eyebrow"><span class="welcome-pulse"></span> KAISERTECHSOLUTION · AI DEVELOPER</p>
           <h1>Habari!<br><span>Unataka kujenga nini leo?</span></h1>
@@ -168,7 +175,7 @@
 
 
       <section class="metrics" aria-label="Hali ya mradi">
-        <article class="card metric"><span class="metric-label">Runtime ya AI</span><strong>Haijaunganishwa</strong><small>Kiunganishi cha modeli za ndani kinapangwa</small></article>
+        <article class="card metric"><span class="metric-label">Local AI Runtime</span><strong>Haijapakiwa</strong><small>Gemini API inahitaji intaneti na akaunti; Local AI inahitaji modeli na WebGPU inayolingana.</small></article>
         <article class="card metric"><span class="metric-label">Eneo la kazi</span><strong>Msingi</strong><small>Kiolesura cha mwanzo kipo</small></article>
         <article class="card metric"><span class="metric-label">Utekelezaji</span><strong>Umezuiwa</strong><small>Hakuna kuendesha amri moja kwa moja</small></article>
       </section>
@@ -268,7 +275,7 @@
       </section>
       <section class="card account-access auth-page" id="account-access">
         <div class="auth-brand-row">
-          <div class="auth-brand-mark" aria-hidden="true">K</div>
+          <img class="auth-brand-mark" src="./icons/kts-logo.svg" alt="" width="48" height="48">
           <div><p class="eyebrow">KAISERTECHSOLUTION</p><h2>Akaunti yako ya KTS</h2></div>
         </div>
         <p class="auth-intro">Ingia ili kuendelea na miradi yako, au jisajili bure kuanza kutumia Kaiser Developer Agent.</p>
