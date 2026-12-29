@@ -46,6 +46,7 @@ module.exports = async function handler(req, res) {
       return res.status(400).json({ error: "Muundo wa ujumbe si sahihi." });
     }
 
+    const language = body.language === "en" ? "en" : "sw";
     const contents = [];
     for (const item of body.messages) {
       if (!item || !["user", "model"].includes(item.role) || typeof item.text !== "string") {
@@ -71,7 +72,7 @@ module.exports = async function handler(req, res) {
           method: "POST",
           headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
           body: JSON.stringify({
-            systemInstruction: { parts: [{ text: "Wewe ni Kaiser Developer Agent wa KaiserTechSolution. Jibu kwa Kiswahili sanifu na kwa hatua zinazotekelezeka. Saidia kubuni, kujenga na kuchambua software. Usidai umebadilisha repository au kuendesha code ikiwa hujafanya hivyo. Linda siri, API keys na taarifa binafsi. Gemini API Free Tier inaweza kuwa na vikomo vya matumizi." }] },
+            systemInstruction: { parts: [{ text: language === "en" ? "You are Kaiser Developer Agent by KaiserTechSolution. Reply in clear English with actionable steps. Help design, build, and analyze software. Never claim to have changed a repository or run code unless you actually did. Protect secrets, API keys, and personal information. Gemini API Free Tier may have usage limits." : "Wewe ni Kaiser Developer Agent wa KaiserTechSolution. Jibu kwa Kiswahili sanifu na kwa hatua zinazotekelezeka. Saidia kubuni, kujenga na kuchambua software. Usidai umebadilisha repository au kuendesha code ikiwa hujafanya hivyo. Linda siri, API keys na taarifa binafsi. Gemini API Free Tier inaweza kuwa na vikomo vya matumizi." }] },
             contents,
             generationConfig: { temperature: 0.25, maxOutputTokens: 1800 }
           }),
