@@ -27,7 +27,7 @@ if (!quality.includes("test-auth-local-ai.cjs")) throw new Error("Auth/AI tests 
 const sw = fs.readFileSync("web/sw.js", "utf8");
 const cloudRoute = fs.readFileSync("web/api/chat.js", "utf8");
 const manifest = fs.readFileSync("web/manifest.webmanifest", "utf8");
-if (!app.includes('fetch("/api/chat"') || !app.includes('selectedMode === "local"') || !app.includes('selectedMode === "gemini"')) throw new Error("Chat lazima iunge mkono Gemini API na Local AI kama modes mbili.");
+if (!app.includes('fetch("/api/chat"') || !app.includes('modeControl.value === "local"') || !app.includes('? "local" : "gemini"')) throw new Error("Chat lazima iunge mkono Gemini API na Local AI kama modes mbili.");
 if (!html.includes('id="ai-mode"') || !html.includes('value="gemini"') || !html.includes('value="local"')) throw new Error("Kichaguzi cha Gemini/Local AI hakipo.");
 if (!html.includes('rel="manifest"') || !app.includes('navigator.serviceWorker.register("./sw.js"')) throw new Error("PWA manifest au Service Worker haijasajiliwa.");
 for (const marker of ["GEMINI_API_KEY","x-goog-api-key","/auth/v1/user","generateContent","gemini-3.8-flash","status(429)","MAX_MESSAGES"]) {
