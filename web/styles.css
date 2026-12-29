@@ -632,3 +632,19 @@ body.menu-open:after{pointer-events:auto}
 
 .ai-mode-settings{display:inline-block;margin-left:7px;color:#8de2c5;text-decoration:none;font-size:10px}
 .ai-mode-settings:hover{text-decoration:underline}
+
+/* KTS identity system and accessible startup splash */
+.brand-mark,.home-brand-mark,.auth-brand-mark{display:block;object-fit:contain;background:transparent!important;padding:0;border:0}
+.sidebar .brand-mark{width:38px;height:38px;border-radius:11px;box-shadow:0 0 22px #72e0c128}
+.home-brand-mark{width:34px;height:34px;border-radius:10px;box-shadow:0 0 20px #72e0c124}
+.auth-brand-mark{width:48px;height:48px;border-radius:14px;box-shadow:0 8px 24px #36b99530}
+.kts-splash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(ellipse at 50% 42%,#142b2c 0%,#0b1119 48%,#080b10 100%);opacity:1;visibility:visible;transition:opacity .28s ease,visibility .28s ease}
+.kts-splash.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+.kts-splash-brand{display:flex;flex-direction:column;align-items:center;gap:15px;color:#f2f8f6;font-size:clamp(22px,5vw,30px);font-weight:750;letter-spacing:-.035em}
+.kts-splash-brand img{width:88px;height:88px;filter:drop-shadow(0 12px 30px #4cc9a855);animation:kts-logo-enter .65s cubic-bezier(.2,.8,.2,1) both}
+.kts-splash-progress{width:132px;height:3px;overflow:hidden;border-radius:99px;background:#25343a}
+.kts-splash-progress span{display:block;width:42%;height:100%;border-radius:inherit;background:linear-gradient(90deg,#4bbd9d,#a6f2d7);animation:kts-loading 1.1s ease-in-out infinite}
+.kts-splash p{margin:0;color:#9aabb1;font-size:12px;letter-spacing:.02em}
+@keyframes kts-loading{0%{transform:translateX(-110%)}100%{transform:translateX(340%)}}
+@keyframes kts-logo-enter{from{opacity:0;transform:translateY(8px) scale(.88)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.kts-splash,.kts-splash-brand img{animation:none;transition:none}.kts-splash-progress span{animation:none;width:100%}}
