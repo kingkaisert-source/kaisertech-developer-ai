@@ -462,6 +462,25 @@ document.addEventListener("DOMContentLoaded", () => {
   const agentPrompt = document.getElementById("agent-prompt");
   const agentMessages = document.getElementById("agent-messages");
   const newChatButton = document.getElementById("new-chat");
+  const aiModeControl = document.getElementById("ai-mode");
+  const aiModeHint = document.getElementById("ai-mode-hint");
+  const updateAIModeHint = () => {
+    if (!aiModeHint || !aiModeControl) return;
+    aiModeHint.textContent = aiModeControl.value === "local"
+      ? "Bila intaneti baada ya modeli kupakiwa."
+      : "Inahitaji intaneti na kuingia kwenye akaunti.";
+  };
+  if (aiModeControl) {
+    try {
+      const savedMode = localStorage.getItem("kts-ai-mode");
+      if (savedMode === "local" || savedMode === "gemini") aiModeControl.value = savedMode;
+    } catch (_) {}
+    updateAIModeHint();
+    aiModeControl.addEventListener("change", () => {
+      try { localStorage.setItem("kts-ai-mode", aiModeControl.value); } catch (_) {}
+      updateAIModeHint();
+    });
+  }
   if (agentMessages && newChatButton) {
     const welcomeMessage = agentMessages.firstElementChild ? agentMessages.firstElementChild.cloneNode(true) : null;
     newChatButton.addEventListener("click", () => {
@@ -564,16 +583,56 @@ document.addEventListener("DOMContentLoaded", () => {
       if (sendButton) sendButton.disabled = true;
       const pendingMessage = addAgentMessage("assistant", "Kaiser Developer Agent", "Ninaandaa jibu...", { transient: true });
       const localAI = window.KTSLocalAI;
+      const modeControl = document.getElementById("ai-mode");
+      const selectedMode = modeControl && modeControl.value === "local" ? "local" : "gemini";
       try {
-        if (!localAI || !localAI.isReady()) {
-          throw new Error("AI ya ndani haijapakiwa. Pakua runtime na modeli ukiwa na intaneti mara ya kwanza, kisha KTS itafanya kazi offline.");
+        let answer;
+        if (selectedMode === "local") {
+          if (!localAI || !localAI.isReady()) {
+            throw new Error("Local AI haijapakiwa. Fungua AI Mode na pakia modeli ikiwa kifaa chako kinaendana.");
+          }
+          answer = await localAI.chat(request);
+          pendingMessage.remove();
+          addAgentMessage("assistant", "KTS Local AI · Kwenye kifaa", answer);
+        } else {
+          const auth = window.KTSAuth;
+          if (!auth || !auth.client) throw new Error("Huduma ya akaunti haijaanza. Pakia upya ukurasa na ujaribu tena.");
+          const { data } = await auth.client.auth.getSession();
+          const accessToken = data && data.session && data.session.access_token;
+          if (!accessToken) throw new Error("Ingia kwenye akaunti yako ya KTS ili kutumia Gemini API.");
+          const history = Array.from(agentMessages.querySelectorAll(".agent-message"))
+            .filter(node => !node.dataset.transient)
+            .slice(-20)
+            .map(node => ({
+              role: node.classList.contains("user") ? "user" : "model",
+              text: node.querySelector("p")?.textContent || ""
+            }))
+            .filter(item => item.text);
+          const response = await fetch("/api/chat", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Authorization": "Bearer " + accessToken
+            },
+            body: JSON.stringify({ messages: history })
+          });
+          const payload = await response.json().catch(() => ({}));
+          if (!response.ok) {
+            const messages = {
+              401: "Session yako imeisha. Ingia tena kwenye akaunti ya KTS.",
+              429: "Umefikia kikomo cha matumizi ya Gemini Free Tier. Subiri quota irejeshwe kisha ujaribu tena.",
+              503: "Gemini haipatikani kwa sasa. Jaribu tena baada ya muda."
+            };
+            throw new Error(messages[response.status] || payload.error || "Ombi la Gemini halikufanikiwa.");
+          }
+          answer = payload.reply;
+          if (typeof answer !== "string" || !answer.trim()) throw new Error("Gemini haikurudisha jibu linalosomeka.");
+          pendingMessage.remove();
+          addAgentMessage("assistant", "KTS Gemini API · Free Tier", answer);
         }
-        const answer = await localAI.chat(request);
-        pendingMessage.remove();
-        addAgentMessage("assistant", "KTS Local AI · Kwenye kifaa", answer);
       } catch (error) {
         pendingMessage.remove();
-        addAgentMessage("assistant", "KTS Developer", error && error.message ? error.message : "Local AI haipatikani. Hakuna huduma ya AI ya mtandaoni itakayotumika.");
+        addAgentMessage("assistant", "KTS Developer", error && error.message ? error.message : "Ombi halikufanikiwa. Jaribu tena.");
       } finally {
         if (sendButton) sendButton.disabled = false;
       }

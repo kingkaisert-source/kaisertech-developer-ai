@@ -27,6 +27,7 @@ jobs:
           node --check web/app.js
           node --check web/auth.js
           node --check web/local-ai.js
+          node --check web/api/chat.js
           node --check web/sw.js
           node --check web/project-intelligence.js
           node --check web/repository-intelligence.js

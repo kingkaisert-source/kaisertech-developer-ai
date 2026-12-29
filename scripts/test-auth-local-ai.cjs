@@ -27,9 +27,13 @@ if (!quality.includes("test-auth-local-ai.cjs")) throw new Error("Auth/AI tests 
 const sw = fs.readFileSync("web/sw.js", "utf8");
 const cloudRoute = fs.readFileSync("web/api/chat.js", "utf8");
 const manifest = fs.readFileSync("web/manifest.webmanifest", "utf8");
-if (app.includes('fetch("/api/chat"') || /Gemini API haikupatikana/.test(app)) throw new Error("Chat bado inategemea au ina fallback ya AI ya cloud.");
+if (!app.includes('fetch("/api/chat"') || !app.includes('modeControl.value === "local"') || !app.includes('? "local" : "gemini"')) throw new Error("Chat lazima iunge mkono Gemini API na Local AI kama modes mbili.");
+if (!html.includes('id="ai-mode"') || !html.includes('value="gemini"') || !html.includes('value="local"')) throw new Error("Kichaguzi cha Gemini/Local AI hakipo.");
 if (!html.includes('rel="manifest"') || !app.includes('navigator.serviceWorker.register("./sw.js"')) throw new Error("PWA manifest au Service Worker haijasajiliwa.");
-if (cloudRoute.includes("generativelanguage.googleapis.com") || cloudRoute.includes("GEMINI_API_KEY") || !cloudRoute.includes("status(410)")) throw new Error("Legacy cloud AI endpoint haijazimwa.");
+for (const marker of ["GEMINI_API_KEY","x-goog-api-key","/auth/v1/user","generateContent","gemini-3.8-flash","status(429)","MAX_MESSAGES"]) {
+  if (!cloudRoute.includes(marker)) throw new Error("Gemini API proxy/security haipo: " + marker);
+}
+if (cloudRoute.includes("console.log") || cloudRoute.includes("console.error")) throw new Error("Endpoint haipaswi kuandika taarifa za maombi/siri kwenye log.");
 if (!sw.includes("CACHE_VERSION") || !sw.includes("esm.sh") || !sw.includes("generativelanguage.googleapis.com")) throw new Error("Offline cache policy haipo au domain za AI hazijadhibitiwa.");
 const manifestData = JSON.parse(manifest);
 if (manifestData.display !== "standalone") throw new Error("PWA manifest si standalone.");
