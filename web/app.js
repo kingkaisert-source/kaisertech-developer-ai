@@ -462,6 +462,25 @@ document.addEventListener("DOMContentLoaded", () => {
   const agentPrompt = document.getElementById("agent-prompt");
   const agentMessages = document.getElementById("agent-messages");
   const newChatButton = document.getElementById("new-chat");
+  const aiModeControl = document.getElementById("ai-mode");
+  const aiModeHint = document.getElementById("ai-mode-hint");
+  const updateAIModeHint = () => {
+    if (!aiModeHint || !aiModeControl) return;
+    aiModeHint.textContent = aiModeControl.value === "local"
+      ? "Bila intaneti baada ya modeli kupakiwa."
+      : "Inahitaji intaneti na kuingia kwenye akaunti.";
+  };
+  if (aiModeControl) {
+    try {
+      const savedMode = localStorage.getItem("kts-ai-mode");
+      if (savedMode === "local" || savedMode === "gemini") aiModeControl.value = savedMode;
+    } catch (_) {}
+    updateAIModeHint();
+    aiModeControl.addEventListener("change", () => {
+      try { localStorage.setItem("kts-ai-mode", aiModeControl.value); } catch (_) {}
+      updateAIModeHint();
+    });
+  }
   if (agentMessages && newChatButton) {
     const welcomeMessage = agentMessages.firstElementChild ? agentMessages.firstElementChild.cloneNode(true) : null;
     newChatButton.addEventListener("click", () => {
