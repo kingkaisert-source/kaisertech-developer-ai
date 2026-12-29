@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_VERSION = "kts-offline-shell-v2";
+const CACHE_VERSION = "kts-offline-shell-v3";
 const APP_ASSETS = [
   "./",
   "./index.html",
@@ -11,7 +11,10 @@ const APP_ASSETS = [
   "./project-intelligence.js?v=189e398",
   "./repository-intelligence.js?v=189e398",
   "./supabase-config.js?v=1",
-  "./manifest.webmanifest"
+  "./manifest.webmanifest",
+  "./pwa.css?v=1",
+  "./pwa.js?v=1",
+  "./icons/kts-icon.svg"
 ];
 const RUNTIME_HOSTS = new Set(["esm.sh", "cdn.jsdelivr.net"]);
 const BLOCKED_HOSTS = new Set(["generativelanguage.googleapis.com"]);
