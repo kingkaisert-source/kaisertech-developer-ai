@@ -437,6 +437,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (settingTheme) settingTheme.value = saved.theme === "light" ? "light" : "dark";
     if (settingCompact) settingCompact.checked = Boolean(saved.compact);
     applyUserSettings(saved);
+    if (window.KTSLanguage) window.KTSLanguage.apply(saved.language || "sw");
   };
   loadUserSettings();
   // Apply theme immediately when changed; persist it independently of the Save button.
