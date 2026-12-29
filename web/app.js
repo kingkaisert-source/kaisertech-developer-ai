@@ -433,7 +433,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let saved = {};
     try { saved = JSON.parse(localStorage.getItem(settingsKey) || "{}"); } catch (_) {}
     if (settingName) settingName.value = saved.name || "";
-    if (settingLanguage) settingLanguage.value = "sw";
+    if (settingLanguage) settingLanguage.value = saved.language === "en" ? "en" : "sw";
     if (settingTheme) settingTheme.value = saved.theme === "light" ? "light" : "dark";
     if (settingCompact) settingCompact.checked = Boolean(saved.compact);
     applyUserSettings(saved);
@@ -461,12 +461,14 @@ document.addEventListener("DOMContentLoaded", () => {
     const settings = {
       name: settingName ? settingName.value.trim() : "",
       theme: settingTheme ? settingTheme.value : "dark",
-      compact: Boolean(settingCompact && settingCompact.checked)
+      compact: Boolean(settingCompact && settingCompact.checked),
+      language: settingLanguage && settingLanguage.value === "en" ? "en" : "sw"
     };
     try {
       localStorage.setItem(settingsKey, JSON.stringify(settings));
       applyUserSettings(settings);
-      if (settingsStatus) settingsStatus.textContent = "Settings zimehifadhiwa kwenye kifaa hiki.";
+      if (window.KTSLanguage) window.KTSLanguage.apply(settings.language);
+      if (settingsStatus) settingsStatus.textContent = settings.language === "en" ? "Settings saved on this device." : "Settings zimehifadhiwa kwenye kifaa hiki.";
     } catch (_) {
       if (settingsStatus) settingsStatus.textContent = "Imeshindikana kuhifadhi settings kwenye browser.";
     }
@@ -634,7 +636,7 @@ document.addEventListener("DOMContentLoaded", () => {
               "Content-Type": "application/json",
               "Authorization": "Bearer " + accessToken
             },
-            body: JSON.stringify({ messages: history })
+            body: JSON.stringify({ messages: history, language: window.KTSLanguage ? window.KTSLanguage.get() : "sw" })
           });
           const payload = await response.json().catch(() => ({}));
           if (!response.ok) {
