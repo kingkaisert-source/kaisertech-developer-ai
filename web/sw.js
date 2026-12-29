@@ -4,7 +4,7 @@ const CACHE_VERSION = "kts-offline-shell-v4";
 const APP_ASSETS = [
   "./",
   "./index.html",
-  "./styles.css?v=189e398",
+  "./styles.css?v=brand-splash-1",
   "./app.js?v=189e398",
   "./auth.js?v=1",
   "./local-ai.js?v=2",
