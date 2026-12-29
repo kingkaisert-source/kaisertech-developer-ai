@@ -59,7 +59,7 @@ Ukurasa wa kawaida wa kivinjari hauwezi kuendesha kwa usalama amri yoyote ya mfu
 
 Kiolesura kina eneo la kazi la kivinjari, kihariri cha faili za ndani, kichunguzi cha kanuni chache za HTML/CSS/JavaScript, mtengenezaji wa website tuli wa HTML, na KTS Project Builder inayozalisha blueprint ya JSON yenye mahitaji, usanifu, awamu na maswali ya ufafanuzi. Project Builder ni rule-based; si modeli ya AI. Vipengele hivi havitekelezi code ya mtumiaji wala kuandika moja kwa moja kwenye GitHub.
 
-Wakala wa AI wa kuandika code, runtime ya modeli za ndani, backend salama, sandbox ya majaribio na muunganiko wa moja kwa moja wa repository bado **havijatekelezwa**. Kila kipengele kitaitwa kimekamilika baada ya majaribio yanayolingana kupita.
+Wakala wa kujitegemea wa kuandika na kutekeleza code, backend ya utekelezaji salama, sandbox ya majaribio na muunganiko wa moja kwa moja wa repository bado **havijatekelezwa**. Gemini API proxy ipo kwenye `web/api/chat.js`; inahitaji `GEMINI_API_KEY` (au `GOOGLE_API_KEY`) kwenye Vercel na session halali ya Supabase. Local AI runtime ipo kwenye `web/local-ai.js`, lakini ulinganifu wa OPPO A92 haujathibitishwa. Kila kipengele kitaitwa kimekamilika baada ya majaribio yanayolingana kupita.
 
 
 ## Supabase Auth na Local AI Runtime
