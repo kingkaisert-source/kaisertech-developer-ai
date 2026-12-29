@@ -76,8 +76,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const checkForUpdates = async () => {
     try {
-      const registration = await navigator.serviceWorker.getRegistration("./");
-      if (registration) await registration.update();
+      const registration = await navigator.serviceWorker.ready;
+      await registration.update();
     } catch (_) {
       // Offline or browser policy: the installed version remains usable.
     }
