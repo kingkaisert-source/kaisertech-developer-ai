@@ -413,7 +413,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const settingsStatus = document.getElementById("settings-status");
   const applyUserSettings = (settings) => {
     const name = (settings.name || "").trim();
-    document.documentElement.dataset.theme = settings.theme === "light" ? "light" : "dark";
+    const theme = settings.theme === "light" ? "light" : "dark";
+    document.documentElement.dataset.theme = theme;
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    if (themeColor) themeColor.setAttribute("content", theme === "light" ? "#f4f7fa" : "#101827");
     document.documentElement.classList.toggle("compact-mode", Boolean(settings.compact));
     const greeting = document.getElementById("user-greeting");
     const summaryName = document.getElementById("user-summary-name");
@@ -436,6 +439,23 @@ document.addEventListener("DOMContentLoaded", () => {
     applyUserSettings(saved);
   };
   loadUserSettings();
+  // Apply theme immediately when changed; persist it independently of the Save button.
+  if (settingTheme) settingTheme.addEventListener("change", () => {
+    let current = {};
+    try { current = JSON.parse(localStorage.getItem(settingsKey) || "{}"); } catch (_) {}
+    const next = {
+      name: settingName ? settingName.value.trim() : (current.name || ""),
+      theme: settingTheme.value === "light" ? "light" : "dark",
+      compact: Boolean(settingCompact ? settingCompact.checked : current.compact)
+    };
+    applyUserSettings(next);
+    try {
+      localStorage.setItem(settingsKey, JSON.stringify(next));
+      if (settingsStatus) settingsStatus.textContent = "Theme imebadilishwa na kuhifadhiwa kwenye kifaa hiki.";
+    } catch (_) {
+      if (settingsStatus) settingsStatus.textContent = "Theme imebadilishwa, lakini browser haijaweza kuihifadhi.";
+    }
+  });
   const saveSettingsButton = document.getElementById("save-settings");
   if (saveSettingsButton) saveSettingsButton.addEventListener("click", () => {
     const settings = {
