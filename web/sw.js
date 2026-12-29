@@ -1,11 +1,11 @@
 "use strict";
 
-const CACHE_VERSION = "kts-offline-shell-v4";
+const CACHE_VERSION = "kts-offline-shell-v5";
 const APP_ASSETS = [
   "./",
   "./index.html",
-  "./styles.css?v=gemini-modes-1",
-  "./app.js?v=gemini-modes-1",
+  "./styles.css?v=responsive-theme-1",
+  "./app.js?v=responsive-theme-1",
   "./auth.js?v=1",
   "./local-ai.js?v=2",
   "./project-intelligence.js?v=189e398",
