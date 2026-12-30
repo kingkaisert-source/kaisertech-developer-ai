@@ -22,6 +22,8 @@ for (const marker of ["navigator.gpu","CreateMLCEngine","Qwen2.5-Coder-0.5B-Inst
   if (!ai.includes(marker)) throw new Error("Local AI capability haipo: " + marker);
 }
 if (!ai.includes("Hakuna cloud AI") && !ai.includes("cloud")) throw new Error("Lazima ielezwe kuwa inference ni local-only.");
+if (!ai.includes("!lastCheck || !lastCheck.canLoad")) throw new Error("Kitufe cha kupakua lazima kibaki kimezimwa hadi ukaguzi wa GPU na storage uthibitishwe.");
+if (!html.includes('id="local-ai-load" disabled')) throw new Error("Kitufe cha kupakua lazima kianze kikiwa kimezimwa kabla ya ukaguzi.");
 if (!html.includes("auth-recovery") || !html.includes("local-ai-progress-bar")) throw new Error("Recovery form au progress UI haipo.");
 if (!quality.includes("test-auth-local-ai.cjs")) throw new Error("Auth/AI tests hazijaunganishwa kwenye CI.");
 const sw = fs.readFileSync("web/sw.js", "utf8");
