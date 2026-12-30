@@ -1,37 +1,53 @@
 <!doctype html>
 <html lang="sw">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101827"><meta name="description" content="Mipangilio ya KaiserTech Developer AI">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="Mipangilio ya KaiserTech Developer AI">
+<link rel="manifest" href="./manifest.webmanifest">
 <title>Settings | KaiserTech Developer AI</title>
-<link rel="stylesheet" href="./styles.css"><script src="./language.js?v=1" defer></script><script src="./app.js" defer></script>
+<link rel="stylesheet" href="./styles.css?v=settings-ui-1">
+<link rel="stylesheet" href="./pwa.css?v=3">
+<script src="./language.js?v=2" defer></script>
+<script src="./app.js?v=settings-2" defer></script>
+<script src="./pwa.js?v=4" defer></script>
 </head>
-<body>
+<body class="settings-page">
 <div class="app-shell">
-<aside class="sidebar">
+<aside class="sidebar" aria-label="Urambazaji wa KTS">
 <a class="brand" href="./index.html"><span class="brand-mark">K</span><span>KaiserTech<span class="muted">Developer AI</span></span></a>
-<button class="menu-toggle" type="button" aria-label="Fungua menyu" aria-controls="kts-navigation" aria-expanded="false"><span aria-hidden="true">☰</span><span class="menu-toggle-label">Menyu</span></button>
 <p class="nav-label">AKAUNTI</p>
 <nav id="kts-navigation" aria-label="Urambazaji mkuu">
 <a class="nav-item" href="./index.html">Eneo la kazi</a>
 <a class="nav-item" href="./dashboard.html">Dashibodi</a>
-<a class="nav-item active" href="./settings.html">Settings</a>
+<a class="nav-item active" href="./settings.html" aria-current="page">Mipangilio</a>
 </nav>
-<div class="sidebar-note"><span class="status-dot"></span> Mipangilio ya kifaa<p>Hifadhi mabadiliko kwenye browser hii.</p></div>
+<div class="sidebar-note"><span class="status-dot"></span> Mipangilio ya kifaa<p>Mapendeleo haya yanahifadhiwa kwenye browser hii pekee.</p></div>
 </aside>
-<main class="main-content">
-<header class="topbar"><div><p class="eyebrow">KAISERTECHSOLUTION / PREFERENCES</p><h1>Settings</h1></div><a class="pill" href="./dashboard.html">Dashibodi ↗</a></header>
-<section class="card user-settings" id="user-settings">
-<div class="section-heading"><div><p class="eyebrow">MAPENDELEO YA MTUMIAJI</p><h2>Mipangilio ya kiolesura</h2></div><span class="tag">Kwenye kifaa hiki</span></div>
+<main class="main-content settings-main">
+<header class="topbar settings-topbar">
+<div><p class="eyebrow">KAISERTECHSOLUTION / PREFERENCES</p><h1>Mipangilio</h1><p class="settings-intro">Dhibiti mwonekano na namna KTS inavyokufanyia kazi.</p></div>
+<a class="pill" href="./index.html">Rudi kwenye kazi ↗</a>
+</header>
+<section class="card user-settings settings-card" id="user-settings">
+<div class="settings-hero"><div class="settings-hero-icon" aria-hidden="true">⚙</div><div><p class="eyebrow">MAPENDELEO YAKO</p><h2>Mipangilio ya kiolesura</h2><p>Badilisha lugha, mandhari na mpangilio wa ukurasa.</p></div><span class="tag">Kifaa hiki</span></div>
+<div class="settings-section-title"><h3>Wasifu wa kuonyesha</h3><p>Jina hili litaonekana kwenye kiolesura cha KTS.</p></div>
 <div class="settings-grid">
-<label>Jina la kuonyesha<input id="setting-name" maxlength="40" placeholder="Andika jina lako"></label>
-<label>Lugha ya kiolesura<select id="setting-language"><option value="sw">Kiswahili</option><option value="en">English</option></select></label>
-<label>Muonekano<select id="setting-theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
-<label class="setting-toggle"><input id="setting-compact" type="checkbox"> Muonekano mfupi</label>
+<label class="settings-field"><span>Jina la kuonyesha</span><input id="setting-name" maxlength="40" autocomplete="nickname" placeholder="Andika jina lako"></label>
+<label class="settings-field"><span>Lugha ya kiolesura</span><select id="setting-language"><option value="sw">Kiswahili</option><option value="en">English</option></select></label>
 </div>
-<div class="button-row"><button id="save-settings" type="button">Hifadhi settings</button><button id="reset-settings" class="secondary-button" type="button">Rejesha default</button><span id="settings-status" role="status" aria-live="polite">Settings huhifadhiwa kwenye browser yako.</span></div>
-<p class="editor-warning">Lugha ya kiolesura huhifadhiwa kwenye browser ya kifaa hiki.</p>
+<div class="settings-section-title"><h3>Muonekano</h3><p>Chagua mandhari inayokufaa na nafasi ya vipengele.</p></div>
+<div class="settings-grid">
+<label class="settings-field"><span>Mandhari</span><select id="setting-theme"><option value="dark">Dark — Giza</option><option value="light">Light — Mwanga</option></select></label>
+<label class="settings-toggle-card" for="setting-compact"><span class="toggle-copy"><strong>Muonekano mfupi</strong><small>Punguza nafasi kati ya paneli ili kuona maudhui mengi.</small></span><input id="setting-compact" type="checkbox"><span class="toggle-track" aria-hidden="true"></span></label>
+</div>
+<div class="settings-actions"><button id="save-settings" type="button">Hifadhi mabadiliko</button><button id="reset-settings" class="secondary-button" type="button">Rejesha default</button></div>
+<p class="settings-status" id="settings-status" role="status" aria-live="polite">Settings huhifadhiwa kwenye browser yako.</p>
+<div class="settings-footnote"><span aria-hidden="true">ⓘ</span><span>Mapendeleo haya ni ya browser/kifaa hiki. Hayabadilishi nenosiri, akaunti au taarifa za watumiaji wengine.</span></div>
 </section>
 <footer>KAISERTECHSOLUTION · <span id="year"></span></footer>
-</main></div>
-</body></html>
+</main>
+</div>
+</body>
+</html>
