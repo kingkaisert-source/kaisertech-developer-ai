@@ -1,12 +1,12 @@
 "use strict";
 
-const CACHE_VERSION = "kts-offline-shell-v8";
+const CACHE_VERSION = "kts-offline-shell-v9";
 const APP_ASSETS = [
   "./",
   "./index.html",
   "./settings.html",
   "./styles.css?v=settings-ui-1",
-  "./app.js?v=settings-2",
+  "./app.js?v=kts-cloud-ai-3",
   "./language.js?v=2",
   "./auth.js?v=1",
   "./local-ai.js?v=2",
