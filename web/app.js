@@ -404,15 +404,21 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
 
-  // User dashboard settings are stored locally; this is not an authenticated account.
+  // User preferences are local to this browser/device; no account data is changed here.
   const settingsKey = "kts-user-settings";
   const settingName = document.getElementById("setting-name");
   const settingLanguage = document.getElementById("setting-language");
   const settingTheme = document.getElementById("setting-theme");
   const settingCompact = document.getElementById("setting-compact");
   const settingsStatus = document.getElementById("settings-status");
+  const readUserSettings = () => {
+    try {
+      const value = JSON.parse(localStorage.getItem(settingsKey) || "{}");
+      return value && typeof value === "object" ? value : {};
+    } catch (_) { return {}; }
+  };
   const applyUserSettings = (settings) => {
-    const name = (settings.name || "").trim();
+    const name = String(settings.name || "").trim().slice(0, 40);
     const theme = settings.theme === "light" ? "light" : "dark";
     document.documentElement.dataset.theme = theme;
     const themeColor = document.querySelector('meta[name="theme-color"]');
@@ -423,62 +429,67 @@ document.addEventListener("DOMContentLoaded", () => {
     const avatar = document.getElementById("user-avatar");
     const profileName = document.getElementById("profile-page-name");
     const profileAvatar = document.getElementById("profile-page-avatar");
-    if (profileName) profileName.textContent = name || "Mtumiaji wa KTS";
-    if (profileAvatar) profileAvatar.textContent = (name || "U").charAt(0).toUpperCase();
+    const sidebarName = document.getElementById("sidebar-profile-name");
+    const sidebarAvatar = document.getElementById("sidebar-avatar");
+    const displayName = name || "Mtumiaji wa KTS";
+    const initial = (name || "U").charAt(0).toUpperCase();
+    if (profileName) profileName.textContent = displayName;
+    if (profileAvatar) profileAvatar.textContent = initial;
     if (greeting) greeting.textContent = name ? "Karibu, " + name : "Karibu";
-    if (summaryName) summaryName.textContent = name || "Mtumiaji wa KTS";
-    if (avatar) avatar.textContent = (name || "U").charAt(0).toUpperCase();
+    if (summaryName) summaryName.textContent = displayName;
+    if (avatar) avatar.textContent = initial;
+    if (sidebarName) sidebarName.textContent = displayName;
+    if (sidebarAvatar) sidebarAvatar.textContent = initial;
+  };
+  const persistUserSettings = (next, successMessage) => {
+    try {
+      localStorage.setItem(settingsKey, JSON.stringify(next));
+      applyUserSettings(next);
+      if (window.KTSLanguage) window.KTSLanguage.apply(next.language === "en" ? "en" : "sw");
+      if (settingsStatus) settingsStatus.textContent = successMessage ||
+        (next.language === "en" ? "Settings saved on this device." : "Settings zimehifadhiwa kwenye kifaa hiki.");
+      return true;
+    } catch (_) {
+      if (settingsStatus) settingsStatus.textContent = "Imeshindikana kuhifadhi settings. Hakikisha browser ina nafasi ya kutosha.";
+      return false;
+    }
   };
   const loadUserSettings = () => {
-    let saved = {};
-    try { saved = JSON.parse(localStorage.getItem(settingsKey) || "{}"); } catch (_) {}
-    if (settingName) settingName.value = saved.name || "";
+    const saved = readUserSettings();
+    if (settingName) settingName.value = String(saved.name || "").slice(0, 40);
     if (settingLanguage) settingLanguage.value = saved.language === "en" ? "en" : "sw";
     if (settingTheme) settingTheme.value = saved.theme === "light" ? "light" : "dark";
     if (settingCompact) settingCompact.checked = Boolean(saved.compact);
     applyUserSettings(saved);
-    if (window.KTSLanguage) window.KTSLanguage.apply(saved.language || "sw");
+    if (window.KTSLanguage) window.KTSLanguage.apply(saved.language === "en" ? "en" : "sw");
   };
   loadUserSettings();
-  // Apply theme immediately when changed; persist it independently of the Save button.
+  const collectSettings = () => ({
+    ...readUserSettings(),
+    name: settingName ? settingName.value.trim().slice(0, 40) : "",
+    language: settingLanguage && settingLanguage.value === "en" ? "en" : "sw",
+    theme: settingTheme && settingTheme.value === "light" ? "light" : "dark",
+    compact: Boolean(settingCompact && settingCompact.checked)
+  });
   if (settingTheme) settingTheme.addEventListener("change", () => {
-    let current = {};
-    try { current = JSON.parse(localStorage.getItem(settingsKey) || "{}"); } catch (_) {}
-    const next = {
-      name: settingName ? settingName.value.trim() : (current.name || ""),
-      theme: settingTheme.value === "light" ? "light" : "dark",
-      compact: Boolean(settingCompact ? settingCompact.checked : current.compact)
-    };
-    applyUserSettings(next);
-    try {
-      localStorage.setItem(settingsKey, JSON.stringify(next));
-      if (settingsStatus) settingsStatus.textContent = "Theme imebadilishwa na kuhifadhiwa kwenye kifaa hiki.";
-    } catch (_) {
-      if (settingsStatus) settingsStatus.textContent = "Theme imebadilishwa, lakini browser haijaweza kuihifadhi.";
-    }
+    persistUserSettings(collectSettings(), "Theme imebadilishwa na kuhifadhiwa kwenye kifaa hiki.");
+  });
+  if (settingCompact) settingCompact.addEventListener("change", () => {
+    persistUserSettings(collectSettings(), "Muonekano umebadilishwa na kuhifadhiwa kwenye kifaa hiki.");
   });
   const saveSettingsButton = document.getElementById("save-settings");
   if (saveSettingsButton) saveSettingsButton.addEventListener("click", () => {
-    const settings = {
-      name: settingName ? settingName.value.trim() : "",
-      theme: settingTheme ? settingTheme.value : "dark",
-      compact: Boolean(settingCompact && settingCompact.checked),
-      language: settingLanguage && settingLanguage.value === "en" ? "en" : "sw"
-    };
-    try {
-      localStorage.setItem(settingsKey, JSON.stringify(settings));
-      applyUserSettings(settings);
-      if (window.KTSLanguage) window.KTSLanguage.apply(settings.language);
-      if (settingsStatus) settingsStatus.textContent = settings.language === "en" ? "Settings saved on this device." : "Settings zimehifadhiwa kwenye kifaa hiki.";
-    } catch (_) {
-      if (settingsStatus) settingsStatus.textContent = "Imeshindikana kuhifadhi settings kwenye browser.";
-    }
+    persistUserSettings(collectSettings());
   });
   const resetSettingsButton = document.getElementById("reset-settings");
   if (resetSettingsButton) resetSettingsButton.addEventListener("click", () => {
-    try { localStorage.removeItem(settingsKey); } catch (_) {}
-    loadUserSettings();
-    if (settingsStatus) settingsStatus.textContent = "Settings za mwanzo zimerejeshwa.";
+    try {
+      localStorage.removeItem(settingsKey);
+      loadUserSettings();
+      if (settingsStatus) settingsStatus.textContent = "Settings za mwanzo zimerejeshwa.";
+    } catch (_) {
+      if (settingsStatus) settingsStatus.textContent = "Imeshindikana kurejesha settings.";
+    }
   });
 
   const agentForm = document.getElementById("agent-form");
