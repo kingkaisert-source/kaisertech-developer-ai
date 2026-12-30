@@ -655,7 +655,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const messages = {
               401: "Session yako imeisha. Ingia tena kwenye akaunti ya KTS.",
               429: "Umefikia kikomo cha matumizi ya AI ya mtandaoni. Subiri kisha ujaribu tena.",
-              503: "Gemini haipatikani kwa sasa. Jaribu tena baada ya muda."
+              503: "Huduma ya AI haipatikani kwa sasa. Jaribu tena baada ya muda."
             };
             throw new Error(messages[response.status] || payload.error || "Ombi la AI halikufanikiwa.");
           }
