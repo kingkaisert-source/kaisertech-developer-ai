@@ -18,7 +18,7 @@
   const formatGB = (bytes) => (bytes / (1024 ** 3)).toFixed(2) + " GB";
   const setButtons = () => {
     const loadButton = el("local-ai-load"), stopButton = el("local-ai-stop");
-    if (loadButton) loadButton.disabled = loading || Boolean(engine) || Boolean(lastCheck && !lastCheck.canLoad);
+    if (loadButton) loadButton.disabled = loading || Boolean(engine) || !lastCheck || !lastCheck.canLoad;
     if (stopButton) stopButton.disabled = loading || !engine;
   };
   const inspectStorage = async () => {
