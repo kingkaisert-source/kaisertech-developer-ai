@@ -1,12 +1,12 @@
 "use strict";
 
-const CACHE_VERSION = "kts-offline-shell-v7";
+const CACHE_VERSION = "kts-offline-shell-v8";
 const APP_ASSETS = [
   "./",
   "./index.html",
-  "./styles.css?v=responsive-theme-1",
+  "./styles.css?v=settings-ui-1",
   "./app.js?v=responsive-theme-2",
-  "./language.js?v=1",
+  "./language.js?v=2",
   "./auth.js?v=1",
   "./local-ai.js?v=2",
   "./project-intelligence.js?v=189e398",
@@ -14,7 +14,7 @@ const APP_ASSETS = [
   "./supabase-config.js?v=1",
   "./manifest.webmanifest",
   "./pwa.css?v=2",
-  "./pwa.js?v=3",
+  "./pwa.js?v=4",
   "./branding.js?v=1",
   "./icons/kts-logo.svg",
   "./icons/kts-icon.svg"
