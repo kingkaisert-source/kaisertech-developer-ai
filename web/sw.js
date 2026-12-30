@@ -4,8 +4,9 @@ const CACHE_VERSION = "kts-offline-shell-v8";
 const APP_ASSETS = [
   "./",
   "./index.html",
+  "./settings.html",
   "./styles.css?v=settings-ui-1",
-  "./app.js?v=responsive-theme-2",
+  "./app.js?v=settings-2",
   "./language.js?v=2",
   "./auth.js?v=1",
   "./local-ai.js?v=2",
