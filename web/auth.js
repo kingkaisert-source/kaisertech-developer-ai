@@ -38,6 +38,18 @@
     if (userLabel) userLabel.textContent = user ? name : "Hujaingia";
     if (userEmail) userEmail.textContent = user ? email : "Hakuna session inayotumika.";
     if (signOutButton) signOutButton.disabled = !user;
+    // Keep the Home header in sync with the authoritative Supabase session.
+    const homeSignIn = document.querySelector(".home-account-actions .account-entry-login");
+    const homeSignUp = document.querySelector(".home-account-actions .account-entry-register");
+    [homeSignIn, homeSignUp].forEach((link) => {
+      if (!link) return;
+      link.hidden = Boolean(user);
+      link.setAttribute("aria-hidden", String(Boolean(user)));
+      if (user) link.setAttribute("tabindex", "-1");
+      else link.removeAttribute("tabindex");
+    });
+    const homeMode = document.querySelector(".home-account-actions .home-mode");
+    if (homeMode) homeMode.textContent = user ? "Akaunti imeunganishwa" : "KTS AI · Cloud + Local";
     const sideName = document.getElementById("sidebar-profile-name");
     const sideAvatar = document.getElementById("sidebar-avatar");
     const profileName = document.getElementById("profile-page-name");
