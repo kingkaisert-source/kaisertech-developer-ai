@@ -1,7 +1,7 @@
 "use strict";
 
 /*
- * KTS Gemini Free Tier proxy.
+ * KTS huduma ya AI ya mtandaoni proxy.
  * GEMINI_API_KEY remains server-side in Vercel Environment Variables.
  * A valid KTS Supabase session is required before the Gemini key is used.
  */
@@ -23,7 +23,7 @@ module.exports = async function handler(req, res) {
   }
 
   const apiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY;
-  if (!apiKey) return res.status(503).json({ error: "GEMINI_API_KEY haijawekwa kwenye Vercel Environment Variables." });
+  if (!apiKey) return res.status(503).json({ error: "Huduma ya AI ya mtandaoni haijasanidiwa kwenye Vercel." });
 
   const authorization = req.headers && req.headers.authorization;
   const token = typeof authorization === "string" && authorization.startsWith("Bearer ")
@@ -85,20 +85,20 @@ module.exports = async function handler(req, res) {
 
     const result = await geminiResponse.json().catch(() => ({}));
     if (!geminiResponse.ok) {
-      if (geminiResponse.status === 429) return res.status(429).json({ error: "Kikomo cha Gemini Free Tier kimefikiwa. Angalia AI Studio Rate Limits au subiri quota irejeshwe." });
-      if (geminiResponse.status === 503 || geminiResponse.status === 502) return res.status(503).json({ error: "Gemini ina msongamano kwa sasa. Jaribu tena baadaye." });
-      if (geminiResponse.status === 400 || geminiResponse.status === 404) return res.status(502).json({ error: "Gemini imekataa ombi au modeli haipatikani. Kagua GEMINI_MODEL kwenye Vercel." });
-      return res.status(502).json({ error: "Huduma ya Gemini imeshindwa kujibu. Hakuna taarifa ya siri iliyorejeshwa." });
+      if (geminiResponse.status === 429) return res.status(429).json({ error: "Kikomo cha huduma ya AI ya mtandaoni kimefikiwa. Angalia AI Studio Rate Limits au subiri quota irejeshwe." });
+      if (geminiResponse.status === 503 || geminiResponse.status === 502) return res.status(503).json({ error: "Huduma ya AI ina msongamano kwa sasa. Jaribu tena baadaye." });
+      if (geminiResponse.status === 400 || geminiResponse.status === 404) return res.status(502).json({ error: "Huduma ya AI haikukubali ombi au modeli haipatikani. Kagua usanidi wa Vercel." });
+      return res.status(502).json({ error: "Huduma ya AI imeshindwa kujibu. Hakuna taarifa ya siri iliyorejeshwa." });
     }
     const reply = result.candidates && result.candidates[0] && result.candidates[0].content
       && result.candidates[0].content.parts
       ? result.candidates[0].content.parts.map(part => part.text || "").join("\n").trim() : "";
-    if (!reply) return res.status(502).json({ error: "Gemini haikutoa jibu la maandishi." });
+    if (!reply) return res.status(502).json({ error: "AI haikutoa jibu la maandishi." });
     return res.status(200).json({ reply, model });
   } catch (error) {
     const message = error && error.name === "AbortError"
-      ? "Ombi la Gemini limechukua muda mrefu. Jaribu tena."
-      : "Imeshindikana kuwasiliana na Gemini au kuthibitisha akaunti. Jaribu tena baadaye.";
+      ? "Ombi la AI limechukua muda mrefu. Jaribu tena."
+      : "Imeshindikana kuwasiliana na huduma ya AI au kuthibitisha akaunti. Jaribu tena baadaye.";
     return res.status(502).json({ error: message });
   }
 };

@@ -1,115 +1,104 @@
 "use strict";
 
+/*
+ * KTS huduma ya AI ya mtandaoni proxy.
+ * GEMINI_API_KEY remains server-side in Vercel Environment Variables.
+ * A valid KTS Supabase session is required before the Gemini key is used.
+ */
 const SUPABASE_URL = "https://qqhvavzjwmlgyhisudgs.supabase.co";
-const MODEL = "gemini-3.8-flash";
-const SYSTEM_INSTRUCTION = [
-  "Wewe ni Kaiser Developer Agent wa KaiserTechSolution (KTS).",
-  "Jibu kwa Kiswahili sanifu isipokuwa mtumiaji aombe lugha nyingine.",
-  "Saidia kwa uhandisi wa programu: eleza, panga, andika na kagua code.",
-  "Usidai umeendesha code, umebadilisha repository, au umechapisha mfumo bila uthibitisho.",
-  "Usiombe wala kurudia API keys, nywila, tokeni au siri. Tahadharisha mtumiaji akizibandika.",
-  "Toa majibu yanayotekelezeka, salama na yanayoendana na mazingira ya web/mobile."
-].join(" ");
-
-const requestCounts = new Map();
-function allowRequest(userId) {
-  const now = Date.now();
-  const windowMs = 5 * 60 * 1000;
-  const limit = 15;
-  const current = requestCounts.get(userId);
-  if (!current || now - current.startedAt >= windowMs) {
-    requestCounts.set(userId, { startedAt: now, count: 1 });
-    return true;
-  }
-  if (current.count >= limit) return false;
-  current.count += 1;
-  return true;
-}
+const SUPABASE_ANON_KEY = "sb_publishable_XXhttTmduKAl0wXqnSMNGg_2DEOzg3w";
+const DEFAULT_MODEL = "gemini-3.8-flash";
+const MAX_BODY_BYTES = 24000;
+const MAX_MESSAGES = 20;
 
 module.exports = async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
   res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("Referrer-Policy", "no-referrer");
+  res.setHeader("Vary", "Authorization");
 
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
-    return res.status(405).json({ error: "Njia hii inaruhusu POST pekee." });
+    return res.status(405).json({ error: "Njia hii inakubali POST pekee." });
   }
 
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) {
-    return res.status(503).json({ error: "Gemini API haijasanidiwa kwenye Vercel. Hakiki GEMINI_API_KEY kwenye Environment Variables." });
-  }
+  const apiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY;
+  if (!apiKey) return res.status(503).json({ error: "Huduma ya AI ya mtandaoni haijasanidiwa kwenye Vercel." });
 
-  const authorization = req.headers.authorization || "";
-  if (!authorization.startsWith("Bearer ")) {
-    return res.status(401).json({ error: "Ingia kwenye akaunti yako ya KTS kwanza." });
-  }
-
-  let body = req.body;
-  if (typeof body === "string") {
-    try { body = JSON.parse(body); } catch (_) { body = null; }
-  }
-  const prompt = body && typeof body.message === "string" ? body.message.trim() : "";
-  if (!prompt) return res.status(400).json({ error: "Andika ujumbe kabla ya kutuma." });
-  if (prompt.length > 12000) {
-    return res.status(413).json({ error: "Ujumbe ni mrefu sana. Punguza hadi herufi 12,000." });
-  }
+  const authorization = req.headers && req.headers.authorization;
+  const token = typeof authorization === "string" && authorization.startsWith("Bearer ")
+    ? authorization.slice(7).trim() : "";
+  if (!token || token.length > 8192) return res.status(401).json({ error: "Ingia kwenye akaunti ya KTS kwanza." });
 
   try {
     const authResponse = await fetch(SUPABASE_URL + "/auth/v1/user", {
-      method: "GET",
-      headers: {
-        "apikey": "sb_publishable_XXhttTmduKAl0wXqnSMNGg_2DEOzg3w",
-        "Authorization": authorization
-      },
-      signal: AbortSignal.timeout(10000)
+      headers: { apikey: SUPABASE_ANON_KEY, Authorization: "Bearer " + token },
+      signal: AbortSignal.timeout(8000)
     });
-    if (!authResponse.ok) {
-      return res.status(401).json({ error: "Session yako haijathibitishwa. Ingia tena kisha ujaribu." });
+    if (!authResponse.ok) return res.status(401).json({ error: "Session ya KTS si halali au imeisha. Ingia tena." });
+
+    const rawBody = typeof req.body === "string" ? req.body : JSON.stringify(req.body || {});
+    if (Buffer.byteLength(rawBody, "utf8") > MAX_BODY_BYTES) {
+      return res.status(413).json({ error: "Mazungumzo ni marefu sana. Anza mazungumzo mapya au punguza ujumbe." });
     }
-    const user = await authResponse.json();
-    if (!user || !user.id) return res.status(401).json({ error: "Akaunti haijathibitishwa." });
-    if (!allowRequest(user.id)) {
-      return res.status(429).json({ error: "Umetuma maombi mengi kwa muda mfupi. Subiri dakika chache ujaribu tena." });
+    const body = typeof req.body === "object" && req.body !== null ? req.body : JSON.parse(rawBody);
+    if (!Array.isArray(body.messages) || body.messages.length < 1 || body.messages.length > MAX_MESSAGES) {
+      return res.status(400).json({ error: "Muundo wa ujumbe si sahihi." });
     }
 
-    const geminiResponse = await fetch(
-      "https://generativelanguage.googleapis.com/v1beta/models/" + MODEL + ":generateContent",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-goog-api-key": apiKey
-        },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
-          contents: [{ role: "user", parts: [{ text: prompt }] }],
-          generationConfig: { temperature: 0.25, maxOutputTokens: 1400 }
-        }),
-        signal: AbortSignal.timeout(40000)
+    const language = body.language === "en" ? "en" : "sw";
+    const contents = [];
+    for (const item of body.messages) {
+      if (!item || !["user", "model"].includes(item.role) || typeof item.text !== "string") {
+        return res.status(400).json({ error: "Ujumbe una muundo usioruhusiwa." });
       }
-    );
-
-    const data = await geminiResponse.json().catch(() => ({}));
-    if (!geminiResponse.ok) {
-      const status = geminiResponse.status;
-      if (status === 429) return res.status(429).json({ error: "Kikomo cha matumizi ya Gemini kimefikiwa. Subiri kisha ujaribu tena." });
-      if (status === 400) return res.status(400).json({ error: "Gemini haikukubali ombi hili. Badilisha ujumbe ujaribu tena." });
-      if (status === 403 || status === 401) return res.status(502).json({ error: "Gemini imekataa API key au ruhusa zake. Hakiki key na API restrictions kwenye Google AI Studio." });
-      return res.status(502).json({ error: "Huduma ya Gemini haikupatikana kwa sasa. Jaribu tena baadaye." });
+      const text = item.text.trim().slice(0, 6000);
+      if (text) contents.push({ role: item.role, parts: [{ text }] });
+    }
+    if (!contents.length || contents[contents.length - 1].role !== "user") {
+      return res.status(400).json({ error: "Ujumbe wa mwisho lazima uwe wa mtumiaji." });
     }
 
-    const answer = (data.candidates || [])
-      .flatMap(candidate => candidate.content && candidate.content.parts || [])
-      .map(part => part.text || "")
-      .join("")
-      .trim();
-    if (!answer) return res.status(502).json({ error: "Gemini haikurudisha jibu la maandishi. Jaribu kuuliza upya." });
-    return res.status(200).json({ answer, model: MODEL });
+    const model = (process.env.GEMINI_MODEL || DEFAULT_MODEL).trim();
+    if (!/^[a-zA-Z0-9.-]{3,80}$/.test(model)) return res.status(500).json({ error: "Usanidi wa modeli si sahihi." });
+
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 25000);
+    let geminiResponse;
+    try {
+      geminiResponse = await fetch(
+        "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: language === "en" ? "You are Kaiser Developer Agent by KaiserTechSolution. Reply in clear English with actionable steps. Help design, build, and analyze software. Never claim to have changed a repository or run code unless you actually did. Protect secrets, API keys, and personal information. Gemini API Free Tier may have usage limits." : "Wewe ni Kaiser Developer Agent wa KaiserTechSolution. Jibu kwa Kiswahili sanifu na kwa hatua zinazotekelezeka. Saidia kubuni, kujenga na kuchambua software. Usidai umebadilisha repository au kuendesha code ikiwa hujafanya hivyo. Linda siri, API keys na taarifa binafsi. Gemini API Free Tier inaweza kuwa na vikomo vya matumizi." }] },
+            contents,
+            generationConfig: { temperature: 0.25, maxOutputTokens: 1800 }
+          }),
+          signal: controller.signal
+        }
+      );
+    } finally {
+      clearTimeout(timeout);
+    }
+
+    const result = await geminiResponse.json().catch(() => ({}));
+    if (!geminiResponse.ok) {
+      if (geminiResponse.status === 429) return res.status(429).json({ error: "Kikomo cha huduma ya AI ya mtandaoni kimefikiwa. Angalia AI Studio Rate Limits au subiri quota irejeshwe." });
+      if (geminiResponse.status === 503 || geminiResponse.status === 502) return res.status(503).json({ error: "Huduma ya AI ina msongamano kwa sasa. Jaribu tena baadaye." });
+      if (geminiResponse.status === 400 || geminiResponse.status === 404) return res.status(502).json({ error: "Huduma ya AI haikukubali ombi au modeli haipatikani. Kagua usanidi wa Vercel." });
+      return res.status(502).json({ error: "Huduma ya AI imeshindwa kujibu. Hakuna taarifa ya siri iliyorejeshwa." });
+    }
+    const reply = result.candidates && result.candidates[0] && result.candidates[0].content
+      && result.candidates[0].content.parts
+      ? result.candidates[0].content.parts.map(part => part.text || "").join("\n").trim() : "";
+    if (!reply) return res.status(502).json({ error: "AI haikutoa jibu la maandishi." });
+    return res.status(200).json({ reply, model });
   } catch (error) {
-    const timedOut = error && (error.name === "TimeoutError" || error.name === "AbortError");
-    return res.status(timedOut ? 504 : 502).json({
-      error: timedOut ? "Ombi limechukua muda mrefu. Jaribu tena." : "Imeshindikana kuwasiliana na huduma ya AI. Kagua intaneti ujaribu tena."
-    });
+    const message = error && error.name === "AbortError"
+      ? "Ombi la AI limechukua muda mrefu. Jaribu tena."
+      : "Imeshindikana kuwasiliana na huduma ya AI au kuthibitisha akaunti. Jaribu tena baadaye.";
+    return res.status(502).json({ error: message });
   }
 };

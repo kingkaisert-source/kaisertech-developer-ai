@@ -633,7 +633,7 @@ document.addEventListener("DOMContentLoaded", () => {
           if (!auth || !auth.client) throw new Error("Huduma ya akaunti haijaanza. Pakia upya ukurasa na ujaribu tena.");
           const { data } = await auth.client.auth.getSession();
           const accessToken = data && data.session && data.session.access_token;
-          if (!accessToken) throw new Error("Ingia kwenye akaunti yako ya KTS ili kutumia Gemini API.");
+          if (!accessToken) throw new Error("Ingia kwenye akaunti yako ya KTS ili kutumia AI ya mtandaoni.");
           const history = Array.from(agentMessages.querySelectorAll(".agent-message"))
             .filter(node => !node.dataset.transient)
             .slice(-20)
@@ -654,15 +654,15 @@ document.addEventListener("DOMContentLoaded", () => {
           if (!response.ok) {
             const messages = {
               401: "Session yako imeisha. Ingia tena kwenye akaunti ya KTS.",
-              429: "Umefikia kikomo cha matumizi ya Gemini Free Tier. Subiri quota irejeshwe kisha ujaribu tena.",
-              503: "Gemini haipatikani kwa sasa. Jaribu tena baada ya muda."
+              429: "Umefikia kikomo cha matumizi ya AI ya mtandaoni. Subiri kisha ujaribu tena.",
+              503: "Huduma ya AI haipatikani kwa sasa. Jaribu tena baada ya muda."
             };
-            throw new Error(messages[response.status] || payload.error || "Ombi la Gemini halikufanikiwa.");
+            throw new Error(messages[response.status] || payload.error || "Ombi la AI halikufanikiwa.");
           }
           answer = payload.reply;
-          if (typeof answer !== "string" || !answer.trim()) throw new Error("Gemini haikurudisha jibu linalosomeka.");
+          if (typeof answer !== "string" || !answer.trim()) throw new Error("AI haikurudisha jibu linalosomeka.");
           pendingMessage.remove();
-          addAgentMessage("assistant", "KTS Gemini API · Free Tier", answer);
+          addAgentMessage("assistant", "KaiserTech AI · Cloud", answer);
         }
       } catch (error) {
         pendingMessage.remove();
